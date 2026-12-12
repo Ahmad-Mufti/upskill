@@ -1,0 +1,20 @@
+# Architecture Decision Records (ADR)
+
+ADR mencatat keputusan teknis penting beserta konteks, alternatif, dan konsekuensinya. Template: [../templates/adr.md](../templates/adr.md).
+
+Aturan:
+- ADR tidak diedit setelah **Diterima**. Untuk mengubah keputusan, buat ADR baru, lalu tandai ADR lama sebagai *Digantikan oleh*.
+- Nomor urut empat digit, dan judulnya berupa kalimat perintah.
+
+| No | Keputusan | Status |
+|---|---|---|
+| [0001](0001-astro-mdx.md) | Gunakan Astro + MDX sebagai fondasi situs | Diusulkan |
+| [0002](0002-js-ts-end-to-end.md) | Gunakan JavaScript → TypeScript sebagai bahasa end-to-end | Diusulkan |
+| [0003](0003-tanpa-backend-v1.md) | Jalankan v1 tanpa backend; progress di localStorage | Diusulkan |
+| [0004](0004-playground-iframe-codemirror.md) | Playground: CodeMirror 6 + iframe sandbox | Diusulkan |
+| [0005](0005-sql-playground-browser.md) | SQL playground di browser dengan PGlite | Diusulkan |
+| [0006](0006-autograder-github-actions.md) | Autograder: template repo + GitHub Actions + Codespaces | Diusulkan |
+| [0007](0007-challenge-sebagai-folder.md) | Setiap challenge sebagai satu folder di `challenges/` | Diusulkan |
+| [0008](0008-recreate-1-1-visual-regression.md) | Recreate 1:1 diukur dengan visual regression | Diusulkan |
+| [0009](0009-lisensi.md) | Lisensi MIT (kode) + CC BY-SA 4.0 (materi) | Diusulkan |
+| [0010](0010-kebijakan-sumber.md) | Kebijakan sumber, kutipan & parafrase | Diusulkan |
