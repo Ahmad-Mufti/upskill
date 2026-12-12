@@ -1,4 +1,4 @@
-# Chip / Tag (Cip / Label)
+# Chip / Tag (Label Kecil)
 
 > Kategori: Data / Input · Pola APG: tergantung jenis (button, checkbox, listbox) · Prioritas: v1 · Level KMP: L2
 
@@ -60,7 +60,7 @@ Default, hover, focus, pressed, selected (filter), disabled. Chip filter yang te
 | Carbon | Tag | Tag read-only, dismissible, selectable, operational | <https://carbondesignsystem.com/components/tag/usage/> |
 | Primer | Label / Token | **Label** untuk status statis, **Token** untuk nilai yang bisa dihapus | <https://primer.style/product/components/label/> |
 | Atlassian | Tag / Lozenge | **Lozenge** untuk status, **Tag** untuk kategori yang bisa dihapus | <https://atlassian.design/components/tag> |
-| shadcn/ui | Badge | Varian visual, sedangkan semantik ditentukan pemakai | <https://ui.shadcn.com/docs/components/badge> |
+| shadcn/ui | Badge | Hanya varian visual; developer yang memakainya menentukan semantiknya | <https://ui.shadcn.com/docs/components/badge> |
 
 **Pelajaran:** Sistem yang matang **memecah** "chip" berdasarkan fungsinya, misalnya Label vs Token di Primer, atau Lozenge vs Tag di Atlassian. Alasannya, tampilan yang sama bisa membawa semantik yang sangat berbeda. Upskill memakai satu tampilan dasar dengan atribut `kind` yang menentukan semantiknya.
 

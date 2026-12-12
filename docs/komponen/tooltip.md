@@ -23,7 +23,7 @@ Tooltip adalah label teks **singkat** yang muncul saat elemen di-hover atau difo
 | **Bisa di-hover**: pointer boleh pindah ke tooltip tanpa tooltip hilang | Ada jeda tutup ±100–300 ms dan jembatan area |
 | **Persisten** sampai pemicu kehilangan hover/fokus atau ditutup | Tidak hilang sendiri karena timer |
 
-Jeda muncul ±500 ms untuk hover dan langsung untuk fokus keyboard. Di perangkat sentuh, tooltip muncul saat tekan lama, atau tidak sama sekali. Karena itu jangan bergantung pada tooltip.
+Saat elemen di-hover, tooltip muncul setelah jeda ±500 ms. Saat elemen difokus dengan keyboard, tooltip langsung muncul. Di perangkat sentuh, tooltip muncul saat elemen ditekan lama, atau tidak muncul sama sekali. Karena itu, jangan simpan informasi yang hanya bisa dibaca lewat tooltip.
 
 ## ARIA & semantik
 

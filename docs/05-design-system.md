@@ -2,7 +2,7 @@
 
 > Status: Draf v0.1 · Diperbarui 2026-12-12
 
-Upskill UI adalah design system **orisinal** milik platform. Ia punya tiga peran:
+Upskill UI adalah design system **orisinal** milik platform. Design system ini punya tiga peran:
 
 1. **Identitas visual situs Upskill**: semua halaman platform dibangun dengan Upskill UI.
 2. **Contoh solusi**: setiap komponen di [09-inventaris-komponen](09-inventaris-komponen.md) diimplementasikan di Upskill UI sebagai solusi tingkat 3 (Produksi).
@@ -142,7 +142,7 @@ Semua animasi **wajib** punya versi `prefers-reduced-motion: reduce`: durasi 0, 
 
 ## 8. State layer
 
-Interaksi ditandai dengan **lapisan transparan** berwarna `on-*` di atas komponen. Teknik ini ditiru konsepnya dari Material 3 karena terbukti konsisten di semua komponen dan tema.
+Interaksi ditandai dengan **lapisan transparan** berwarna `on-*` di atas komponen. Konsep teknik ini diambil dari Material 3 karena terbukti konsisten di semua komponen dan tema.
 
 | State | Opasitas lapisan | Catatan |
 |---|---|---|
@@ -180,7 +180,7 @@ Implementasinya memakai pseudo-element `::before` dengan `background: currentCol
 | Kontras tinggi | `prefers-contrast: more`, atau saat pengguna memilihnya |
 | Forced colors | `forced-colors: active`: memakai system colors, dengan border tetap terlihat |
 
-Tema diterapkan lewat atribut `data-theme` pada `<html>`. Skrip kecil yang memblokir render dipasang di `<head>` untuk mencegah kedipan.
+Tema diterapkan lewat atribut `data-theme` pada `<html>`. Skrip kecil yang memblokir render di `<head>` mencegah kedipan tema saat halaman dimuat.
 
 ## 12. Dokumentasi komponen
 

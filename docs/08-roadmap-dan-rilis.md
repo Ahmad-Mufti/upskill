@@ -4,7 +4,7 @@
 
 ## 1. Fase pembangunan platform
 
-Estimasi waktu di bawah mengasumsikan 1 pengembang utama dibantu AI, sekitar 20 jam per minggu. Fase boleh tumpang-tindih bila dependensinya terpenuhi.
+Estimasi waktu di bawah mengasumsikan 1 developer utama yang dibantu AI, sekitar 20 jam per minggu. Fase boleh tumpang-tindih bila dependensinya terpenuhi.
 
 | Fase | Nama | Hasil utama | Dependensi | Estimasi |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ Checklist ini dipakai **untuk platform Upskill sendiri** *dan* diajarkan sebagai
 - [ ] Inventaris data pribadi: apa yang dikumpulkan, untuk apa, berapa lama, dan disimpan di mana.
 - [ ] Dasar pemrosesan dan persetujuan sesuai UU No. 27/2022 tentang Pelindungan Data Pribadi.
 - [ ] Kebijakan privasi dan syarat layanan dalam Bahasa Indonesia.
-- [ ] Mekanisme pemenuhan hak subjek data: akses, koreksi, hapus.
+- [ ] Ada cara bagi pengguna untuk mengakses, mengoreksi, dan menghapus data pribadinya (hak subjek data).
 - [ ] Rencana tindakan bila terjadi kegagalan pelindungan data, termasuk kewajiban pemberitahuan.
 - [ ] Lisensi pihak ketiga tercatat (berkas NOTICE/atribusi). Lisensi kode dan konten sendiri jelas.
 - [ ] Jika menerima pembayaran: memakai penyedia berizin, rekonsiliasi berjalan, dan kebijakan pengembalian dana tersedia.

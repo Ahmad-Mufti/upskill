@@ -4,7 +4,7 @@
 
 ## Ringkasan
 
-Tombol yang hanya berisi ikon. Dipakai untuk aksi yang ikonnya dikenal luas: tutup (×), menu (☰), cari, favorit, atau lainnya. Jika maknanya mungkin ambigu, pakai Button dengan label teks. Icon button selalu membutuhkan **nama aksesibel** dan sebaiknya disertai **tooltip**.
+Icon button adalah tombol yang hanya berisi ikon. Komponen ini dipakai untuk aksi yang ikonnya dikenal luas: tutup (×), menu (☰), cari, favorit, atau lainnya. Jika maknanya mungkin ambigu, pakai Button dengan label teks. Icon button selalu membutuhkan **nama aksesibel** dan sebaiknya disertai **tooltip**.
 
 ## Anatomi
 

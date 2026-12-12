@@ -28,7 +28,7 @@ Backend dibangun di v2 sebagai capstone resmi ([10-capstone](../10-capstone-end-
 
 **Positif:** biaya nol, tidak menyimpan data pribadi (beban privasi minimal), dan permukaan serangan kecil.
 
-**Negatif:** progress bisa hilang jika cache browser dibersihkan (dimitigasi dengan pengingat cadangan), tidak ada sinkronisasi antarperangkat, dan klaim lencana tidak bisa diverifikasi oleh server.
+**Negatif:** progress bisa hilang jika cache browser dibersihkan (dikurangi dengan pengingat untuk mencadangkan data), tidak ada sinkronisasi antarperangkat, dan klaim lencana tidak bisa diverifikasi oleh server.
 
 **Pemicu evaluasi ulang:** permintaan sinkronisasi yang tinggi, atau kebutuhan verifikasi lencana untuk kemitraan.
 

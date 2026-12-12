@@ -34,7 +34,7 @@ Sama seperti Checkbox: selected/unselected × default/hover/focus/pressed/disabl
 
 ## ARIA & semantik
 
-- Pakai input native: `<fieldset><legend>…</legend><input type="radio" name="kirim" …></fieldset>`. Atribut `name` yang sama otomatis memberi perilaku panah di atas.
+- Pakai input native: `<fieldset><legend>…</legend><input type="radio" name="kirim" …></fieldset>`. Atribut `name` yang sama otomatis memberi perilaku tombol panah seperti di bagian Keyboard.
 - Implementasi kustom (`role="radiogroup"` + `role="radio"` + `aria-checked`) baru dipakai jika ada alasan kuat. Jika dipakai, implementasinya wajib memakai *roving tabindex*.
 
 ## Token

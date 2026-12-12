@@ -15,7 +15,7 @@ Pelajar harus bisa **memercayai** setiap kalimat di Upskill. Karena itu, setiap 
 
 ## 2. Kebijakan sumber, kutipan & parafrase
 
-Kebijakan ini lahir dari usulan pemilik untuk mengutip perkataan orang, alih-alih "mengarang kata-kata sendiri". Usulan tersebut kemudian disempurnakan dengan mempertimbangkan perbedaan konteks, hak cipta, dan konsistensi gaya. Keputusan resminya ada di [ADR 0010](adr/0010-kebijakan-sumber.md).
+Kebijakan ini lahir dari usulan pemilik untuk mengutip perkataan orang, alih-alih "mengarang kata-kata sendiri". Usulan itu kemudian disempurnakan dengan mempertimbangkan perbedaan konteks, hak cipta, dan konsistensi gaya. Keputusan resminya ada di [ADR 0010](adr/0010-kebijakan-sumber.md).
 
 ### 2.1 Fakta teknis selalu bersumber
 
@@ -38,7 +38,7 @@ Kebijakan ini lahir dari usulan pemilik untuk mengutip perkataan orang, alih-ali
 
 Kita **tidak** meniru struktur kalimat penulis yang dirujuk. Alasannya:
 
-1. **Plagiat tetap plagiat.** Parafrase yang hanya mengganti kata tapi mempertahankan struktur, urutan argumen, dan metafora penulis asli (*close paraphrasing*) tetap tergolong plagiat, dan untuk karya berhak cipta bisa menjadi pelanggaran.
+1. **Plagiat tetap plagiat.** Parafrase yang hanya mengganti kata tapi mempertahankan struktur, urutan argumen, dan metafora penulis asli (*close paraphrasing*) tetap tergolong plagiat. Untuk karya berhak cipta, parafrase seperti itu bisa menjadi pelanggaran.
 2. **Menyesatkan.** Meniru gaya bicara seseorang bisa menimbulkan kesan bahwa orang itu yang mengatakannya.
 3. **Konteks berbeda.** Penulis aslinya menulis untuk audiens, situasi, dan tujuan yang berbeda. Pelajar Upskill butuh urutan dan contoh yang sesuai dengan titik belajar mereka.
 4. **Konsistensi.** Puluhan sumber dengan gaya yang berbeda-beda akan membuat materi terasa tambal sulam.
@@ -46,7 +46,7 @@ Kita **tidak** meniru struktur kalimat penulis yang dirujuk. Alasannya:
 Cara yang benar:
 
 1. Pahami **fakta inti** dari sumber.
-2. Tutup sumbernya, lalu jelaskan ulang dengan suara Upskill (§3) untuk pelajar di modul tersebut.
+2. Tutup sumbernya, lalu jelaskan ulang dengan suara Upskill (§3) untuk pelajar di modul itu.
 3. Cantumkan sumbernya.
 
 Alat bantu: skill [`parafrase-bersumber`](06-alur-kerja-ai.md#6-skill-parafrase-bersumber-rinci).

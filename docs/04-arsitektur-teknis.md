@@ -46,7 +46,7 @@ v1 **tidak punya server sendiri** ([ADR 0003](adr/0003-tanpa-backend-v1.md)). Se
 
 **Yang sengaja tidak dipakai di v1:**
 - *Framework UI* untuk situs (React dan sejenisnya). Komponen interaktif ditulis dengan vanilla TS atau web component kecil, supaya kode platform bisa dibaca pelajar J3.
-- **WebContainers** (Node.js di browser). Lisensinya gratis untuk open source dan non-komersial, tapi penggunaan produksi untuk kepentingan komersial butuh lisensi berbayar. Karena itu kita tidak bergantung padanya. Challenge Node memakai Codespaces/devcontainer ([ADR 0006](adr/0006-autograder-github-actions.md)). Opsi ini bisa dievaluasi ulang untuk demo kecil, selama Upskill tetap non-komersial.
+- **WebContainers** (Node.js di browser). Lisensinya gratis untuk open source dan non-komersial, tapi memakainya di produksi untuk kepentingan komersial butuh lisensi berbayar. Karena itu kita tidak bergantung padanya. Challenge Node memakai Codespaces/devcontainer ([ADR 0006](adr/0006-autograder-github-actions.md)). Opsi ini bisa dievaluasi ulang untuk demo kecil, selama Upskill tetap non-komersial.
 
 ## 3. Struktur repository (target Fase 1)
 
@@ -164,9 +164,9 @@ Alur `upskill-grade.yml`:
 4. Tulis ringkasan kriteria ✅/❌ ke `$GITHUB_STEP_SUMMARY` dan perbarui badge.
 5. Khusus OPS-005/006: jalankan pemeriksaan URL live (HTTPS valid, header keamanan, health endpoint) terhadap URL yang ditulis pelajar di `upskill.json`.
 
-Klaim di situs v1: pelajar menempelkan URL repo, lalu browser memanggil GitHub REST API publik untuk membaca status workflow `upskill-grade` terakhir. Ini dibatasi rate limit tanpa autentikasi, dan hasilnya disimpan lokal. Di v2, verifikasi dipindahkan ke server.
+Klaim di situs v1: pelajar menempelkan URL repo, lalu browser memanggil GitHub REST API publik untuk membaca status workflow `upskill-grade` terakhir. Permintaan tanpa autentikasi ini terkena rate limit, dan hasilnya disimpan lokal. Di v2, verifikasi dipindahkan ke server.
 
-Template challenge disinkronkan dari folder `templates/` di repo utama ke repo template terpisah (`upskill-<id>`) oleh workflow rilis. Dengan begitu satu sumber kebenaran tetap di repo utama.
+Workflow rilis menyinkronkan template challenge dari folder `templates/` di repo utama ke repo template terpisah (`upskill-<id>`). Dengan begitu sumber kebenarannya tetap satu, yaitu repo utama.
 
 ## 6. Playground
 
@@ -175,13 +175,13 @@ Template challenge disinkronkan dari folder `templates/` di repo utama ke repo t
 - **Isolasi:** pratinjau di `<iframe sandbox="allow-scripts allow-modals">` dengan `srcdoc`. Tidak ada `allow-same-origin`, sehingga kode pelajar tidak bisa membaca localStorage situs.
 - **Komunikasi:** skrip *bridge* disisipkan ke `srcdoc` untuk meneruskan `console.*`, `error`, dan `unhandledrejection` lewat `postMessage`. Origin dan bentuk pesan divalidasi di sisi induk.
 - **Test runner:** `tests.js` dijalankan di dalam iframe dengan API mini (`test(nama, fn)`, `expect(x).toBe…`, helper DOM `$`, `press(key)`, `tab()`, `contrast(el)`), lalu hasilnya dikirim ke induk.
-- **Batas waktu:** setiap tes punya timeout 3 detik. Kode yang membuat loop tak berujung ditangani dengan membuat ulang iframe.
+- **Batas waktu:** setiap tes punya timeout 3 detik. Jika kode pelajar membuat loop tak berujung, playground membuat ulang iframe.
 - **Berbagi:** state dikompresi dengan `CompressionStream('deflate-raw')` + base64url ke dalam fragment URL.
 
 ### 6.2 SQL
 
 - PGlite dimuat secara dinamis (lazy) di halaman SQL saja, lalu dijalankan di **Web Worker** supaya UI tidak membeku.
-- Dataset challenge disimpan sebagai `seed.sql`. Reset dilakukan dengan membuat instance baru.
+- Dataset challenge disimpan sebagai `seed.sql`. Untuk reset, playground membuat instance baru.
 - Pembanding hasil membandingkan kolom dan baris dengan opsi `abaikanUrutan`, dan angka dinormalisasi.
 - Ukuran unduhan WASM dicatat dan ditampilkan ("mengunduh ±3 MB sekali saja"). Angka pastinya diukur di Fase 3.
 

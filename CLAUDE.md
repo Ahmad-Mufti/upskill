@@ -37,7 +37,7 @@ src/                  # (Fase 1+) situs Astro
 ## Keputusan teknis
 
 - Semua keputusan arsitektur dicatat sebagai ADR di `docs/adr/`.
-- Untuk mengubah keputusan, buat ADR baru yang menggantikan ADR lama, lalu tandai ADR lama sebagai *Superseded*.
+- Untuk mengubah keputusan, buat ADR baru yang menggantikan ADR lama, lalu beri ADR lama status *Digantikan oleh* (*Superseded*).
 - Jangan menambah dependensi atau layanan pihak ketiga tanpa ADR atau persetujuan pemilik.
 
 ## Git

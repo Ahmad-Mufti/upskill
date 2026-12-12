@@ -23,7 +23,7 @@ Kita memakai **PGlite** (build WASM dari PostgreSQL oleh ElectricSQL). Lisensiny
 
 **Positif:** Postgres asli (window function, JSONB, `EXPLAIN ANALYZE`), tanpa server, dan aman karena semuanya berjalan di mesin pelajar.
 
-**Negatif:** unduhan WASM beberapa MB (diukur di Fase 3 dan ditampilkan ke pengguna), sebagian ekstensi tidak tersedia, dan rencana eksekusi (`EXPLAIN`) di WASM bisa berbeda dari server sungguhan. Perbedaan ini dijelaskan di SQL-008.
+**Negatif:** unduhan WASM berukuran beberapa MB (diukur di Fase 3 dan ditampilkan ke pengguna). Sebagian ekstensi tidak tersedia, dan rencana eksekusi (`EXPLAIN`) di WASM bisa berbeda dari server sungguhan. Perbedaan ini dijelaskan di SQL-008.
 
 **Pemicu evaluasi ulang:** ukuran/performa tidak memadai di perangkat menengah → fallback sql.js untuk SQL-001..006.
 

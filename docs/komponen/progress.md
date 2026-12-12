@@ -8,7 +8,7 @@ Progress menunjukkan bahwa sebuah proses sedang berjalan:
 - **Determinate**: persentase diketahui, misalnya unggah 40%.
 - **Indeterminate**: durasi tidak diketahui. Bentuknya bisa linear atau melingkar (spinner).
 
-Untuk nilai statis dalam rentang, misalnya kuota terpakai atau progres belajar 7/15 modul, pakai **meter** (`<meter>`), bukan progressbar. Untuk konten yang sedang dimuat, pertimbangkan **Skeleton** agar tata letak tidak meloncat.
+Untuk nilai statis dalam rentang, misalnya kuota terpakai atau progress belajar 7/15 modul, pakai **meter** (`<meter>`), bukan progressbar. Untuk konten yang sedang dimuat, pertimbangkan **Skeleton** agar tata letak tidak meloncat.
 
 ## Anatomi
 
@@ -64,7 +64,7 @@ Mengunggah foto… 40%                 (1) label + nilai
 | Tingkat | Target | Referensi visual | Kriteria lulus |
 |---|---|---|---|
 | 1 | Linear determinate 0/40/100% + circular | `@material/web` (Apache-2.0) | Selisih ≤ 2% |
-| 2 | Unggah tiruan dengan progres + pengumuman tonggak | — | ARIA benar, jeda spinner, axe 0 |
+| 2 | Unggah tiruan dengan progress + pengumuman tonggak | — | ARIA benar, jeda spinner, axe 0 |
 | 3 | `<uu-progress>` (linear/circular/indeterminate) | — | Reduced-motion, tes |
 
 ## Sumber

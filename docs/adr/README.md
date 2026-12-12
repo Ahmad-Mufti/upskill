@@ -3,7 +3,7 @@
 ADR mencatat keputusan teknis penting beserta konteks, alternatif, dan konsekuensinya. Template: [../templates/adr.md](../templates/adr.md).
 
 Aturan:
-- ADR tidak diedit setelah **Diterima**. Untuk mengubah keputusan, buat ADR baru, lalu tandai ADR lama sebagai *Digantikan oleh*.
+- ADR tidak diedit setelah **Diterima**. Untuk mengubah keputusan, buat ADR baru, lalu beri ADR lama status *Digantikan oleh* (*Superseded*) beserta tautan ke ADR baru.
 - Nomor urut empat digit, dan judulnya berupa kalimat perintah.
 
 | No | Keputusan | Status |

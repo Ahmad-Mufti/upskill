@@ -62,7 +62,7 @@ Tab: aktif (indikator + warna `primary`), tidak aktif, hover, focus, disabled.
 | Material 3 | Tabs | Primary vs secondary, indikator yang beranimasi | <https://m3.material.io/components/tabs/overview> |
 | Carbon | Tabs | Line vs contained, dan panduan untuk mode manual | <https://carbondesignsystem.com/components/tabs/usage/> |
 | Primer | UnderlineNav vs TabNav | **Membedakan** navigasi antarhalaman (link) dari tabs di dalam halaman | <https://primer.style/product/components/underline-nav/> |
-| Atlassian | Tabs | Panel dimuat malas | <https://atlassian.design/components/tabs> |
+| Atlassian | Tabs | Panel baru dimuat saat tab dibuka | <https://atlassian.design/components/tabs> |
 | Radix | Tabs | `activationMode` automatic/manual | <https://www.radix-ui.com/primitives/docs/components/tabs> |
 
 **Pelajaran:** Pemisahan ala Primer antara **navigasi berbasis URL** dan **tabs dalam halaman** adalah keputusan semantik yang penting dan sering diabaikan. Upskill memakai pemisahan yang sama. Mode aktivasi juga dibuat bisa dikonfigurasi, seperti di Radix.

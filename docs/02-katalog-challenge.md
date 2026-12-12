@@ -241,7 +241,7 @@ Hasilnya berupa **dokumen desain tertulis** (template: [studi-kasus](templates/s
 - keamanan
 - observability
 
-Penilaian dilakukan oleh diri sendiri dan review sesama di Discussions.
+Pelajar menilai sendiri, lalu meminta review sesama di Discussions.
 
 | ID | Judul | Fokus | Level | Status |
 |---|---|---|---|---|
@@ -309,7 +309,7 @@ Penilaian dilakukan oleh diri sendiri dan review sesama di Discussions.
 | BYO | 2 | 6 | 8 |
 | **Total (tanpa KMP)** | **79** | **51** | **130** |
 
-Target rilis v1 di [08-roadmap](08-roadmap-dan-rilis.md) dibuat bertahap: 31 challenge FE ditulis lebih dulu, karena fondasi playground sudah siap untuk domain itu. Domain lain menyusul per fase.
+Target rilis v1 di [08-roadmap](08-roadmap-dan-rilis.md) dibuat bertahap: 31 challenge FE berstatus `v1` ditulis lebih dulu, karena fondasi playground sudah siap untuk domain itu. Domain lain menyusul per fase.
 
 ## 5. Isi wajib setiap challenge
 

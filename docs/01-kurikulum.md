@@ -125,7 +125,7 @@ Tujuan: pelajar siap bekerja seperti developer sungguhan sejak hari pertama.
 | J4.8 | Figma untuk developer | Membaca file desain, inspect, dan auto layout | 📖 Figma dasar | — | lanjut |
 | J4.9 | Membangun design system | Mengelola token pipeline, dokumentasi, versioning, dan adopsi | 📖 Design system dari nol | SD-010 | lanjut |
 
-🏅 **Lencana Design System**: 10 komponen tier 2 dan 3 komponen tier 3 lolos.
+🏅 **Lencana Design System**: lolos recreate tingkat 2 untuk 10 komponen dan tingkat 3 untuk 3 komponen.
 
 ---
 
@@ -173,7 +173,7 @@ Bahasa utama: **TypeScript di Node.js**, sesuai [ADR 0002](adr/0002-js-ts-end-to
 | J7.2 | Node.js | Memahami runtime, modul, stream, event loop di server, dan process | 📖 Node.js dasar | BE-001 | v1 |
 | J7.3 | REST API | Mendesain resource, status code, validasi (Zod), dan format error yang konsisten | 📖 Mendesain REST API | BE-002, BE-007 | v1 |
 | J7.4 | API + database | Memakai lapisan data, ORM/query builder, dan pola repository | 📖 Menghubungkan API & DB | BE-003 | v1 |
-| J7.5 | Autentikasi | Memakai session vs token, hashing password, cookie aman, dan OAuth | 📖 Autentikasi yang benar | BE-004, BE-013 | v1 |
+| J7.5 | Autentikasi | Membandingkan session dan token, lalu menerapkan hashing password, cookie aman, dan OAuth | 📖 Autentikasi yang benar | BE-004, BE-013 | v1 |
 | J7.6 | Otorisasi | Menerapkan RBAC/ABAC dan mencegah IDOR | 📖 Siapa boleh apa? | BE-005 | v1 |
 | J7.7 | File & media | Mengunggah file, memakai object storage, presigned URL, dan memproses gambar | 📖 Upload yang aman | BE-006 | lanjut |
 | J7.8 | Background job & antrian | Memakai queue, retry, idempotensi, dan cron | 📖 Pekerjaan di belakang layar | BE-010 | lanjut |
@@ -308,7 +308,7 @@ Bahasa utama: **TypeScript di Node.js**, sesuai [ADR 0002](adr/0002-js-ts-end-to
 ## Jalur alternatif & tambahan
 
 - **Bangun Sendiri (BYO)**: membangun ulang alat yang biasa dipakai (router, store, server HTTP, Redis mini, bundler, git mini, test runner) untuk memahami cara kerjanya dari dalam. Jalur ini dimulai setelah J3 dan berjalan paralel. Lihat BYO-001..008 di [02](02-katalog-challenge.md).
-- **Ekosistem lain** (lampiran, `lanjut`): pemetaan konsep J7–J8 ke Python (FastAPI/Django), Go, dan PHP (Laravel). Tujuannya agar pelajar bisa berpindah bahasa saat dibutuhkan pekerjaan.
+- **Ekosistem lain** (lampiran, `lanjut`): pemetaan konsep J7–J8 ke Python (FastAPI/Django), Go, dan PHP (Laravel). Tujuannya agar pelajar bisa berpindah bahasa saat pekerjaan menuntutnya.
 - **Persiapan kerja** (v2): interview teknis, portofolio, CV, dan freelance.
 
 ## Ringkasan estimasi

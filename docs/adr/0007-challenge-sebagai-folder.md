@@ -32,7 +32,7 @@ Situs memuat README lewat content collection `glob()` dengan base `challenges/`,
 
 **Positif:** satu PR = satu challenge, mudah divalidasi, dan bisa dijelajahi di GitHub.
 
-**Negatif:** solusi terlihat publik di repo. Ini tidak bisa dicegah di proyek open source, jadi solusi "terkunci" di situs bersifat **dorongan perilaku**, bukan pengamanan. Hal ini dinyatakan terbuka ke pelajar.
+**Negatif:** solusi terlihat publik di repo. Ini tidak bisa dicegah di proyek open source, jadi solusi "terkunci" di situs bersifat **dorongan perilaku**, bukan pengamanan. Keterbatasan ini disampaikan terus terang ke pelajar.
 
 ## Sumber
 

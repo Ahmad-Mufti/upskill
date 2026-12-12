@@ -4,7 +4,7 @@
 
 ## Ringkasan
 
-Kolom untuk memasukkan teks satu baris: nama, email, kata sandi, angka, atau pencarian. Spesifikasi ini juga mencakup **Form field**, yaitu kerangka label, teks bantuan, dan pesan error yang dipakai ulang oleh komponen input lain. Untuk teks panjang, pakai Textarea. Untuk memilih dari daftar, pakai Select atau Combobox.
+Text field adalah kolom untuk memasukkan teks satu baris: nama, email, kata sandi, angka, atau pencarian. Spesifikasi ini juga mencakup **Form field**, yaitu kerangka label, teks bantuan, dan pesan error yang dipakai ulang oleh komponen input lain. Untuk teks panjang, pakai Textarea. Untuk memilih dari daftar, pakai Select atau Combobox.
 
 ## Anatomi
 
@@ -20,7 +20,7 @@ Kolom untuk memasukkan teks satu baris: nama, email, kata sandi, angka, atau pen
 2. **Ikon awal**: opsional dan dekoratif.
 3. **Nilai**: `body-lg`.
 4. **Aksi akhir**: opsional, misalnya hapus isi, tampilkan sandi, atau satuan.
-5. **Container**: varian *filled* atau *outlined*, tinggi 48px (lebih besar dari tombol, demi kenyamanan mengetik).
+5. **Container**: varian *filled* atau *outlined*, tinggi 48px (lebih besar dari tombol, supaya nyaman untuk mengetik).
 6. **Teks bantuan**: opsional, ditautkan dengan `aria-describedby`.
 7. **Pesan error**: menggantikan teks bantuan saat error. Pesan menjelaskan cara memperbaiki.
 8. **Penghitung karakter**: opsional.

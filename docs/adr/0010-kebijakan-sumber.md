@@ -5,7 +5,7 @@
 
 ## Konteks
 
-Pemilik mengusulkan agar materi **mengutip perkataan orang** alih-alih "mengarang kata-kata sendiri", supaya bahasanya teratur dan bisa dipertanggungjawabkan. Pemilik juga mengakui bahwa kutipan punya keterbatasan (perbedaan konteks, situasi, dan tujuan), lalu menawarkan alternatif: parafrase yang meniru struktur kalimat orang yang dikutip, dengan mengembangkan skill `perjelas-tulisan`.
+Pemilik mengusulkan agar materi **mengutip perkataan orang** alih-alih "mengarang kata-kata sendiri", supaya bahasanya teratur dan bisa dipertanggungjawabkan. Pemilik juga mengakui bahwa kutipan punya keterbatasan, yaitu perbedaan konteks, situasi, dan tujuan. Karena itu pemilik menawarkan alternatif: parafrase yang meniru struktur kalimat orang yang dikutip, dengan mengembangkan skill `perjelas-tulisan`.
 
 Ada beberapa pertimbangan:
 
@@ -36,7 +36,7 @@ Kita mengambil **inti usulan** (setiap fakta bersumber, tidak mengarang) dan **m
 
 **Positif:** materi bisa dipercaya dan diverifikasi, aman secara hukum, konsisten, dan tetap menghormati para ahli lewat atribusi.
 
-**Negatif:** menulis jadi lebih lambat karena butuh riset dan cek sumber. Dimitigasi dengan Context7 dan skill proyek. Cek n-gram juga tidak menangkap kemiripan struktur, sehingga review manusia tetap wajib.
+**Negatif:** menulis jadi lebih lambat karena butuh riset dan cek sumber. Kelambatan ini dikurangi dengan Context7 dan skill proyek. Cek n-gram juga tidak menangkap kemiripan struktur, sehingga review manusia tetap wajib.
 
 ## Sumber
 

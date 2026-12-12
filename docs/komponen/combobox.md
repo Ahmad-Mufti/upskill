@@ -1,10 +1,10 @@
-# Combobox / Autocomplete (Kotak Kombo)
+# Combobox / Autocomplete (Kolom Isian dengan Saran)
 
 > Kategori: Input · Pola APG: [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) · Prioritas: v1 · Level KMP: L4
 
 ## Ringkasan
 
-Combobox adalah kolom teks yang menampilkan **saran** saat pengguna mengetik. Dipakai untuk daftar panjang, misalnya kota, produk, atau pengguna, dan untuk pencarian. Combobox adalah salah satu komponen tersulit karena menggabungkan input, popup, data asinkron, dan aksesibilitas.
+Combobox adalah kolom teks yang menampilkan **saran** saat pengguna mengetik. Komponen ini dipakai untuk daftar panjang, misalnya kota, produk, atau pengguna, dan untuk pencarian. Combobox adalah salah satu komponen tersulit karena menggabungkan input, popup, data asinkron, dan aksesibilitas.
 
 Jenis *autocomplete* menurut APG:
 - **none**: daftar saran tidak bergantung pada ketikan.

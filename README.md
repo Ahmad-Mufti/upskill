@@ -40,7 +40,7 @@ Dokumen pendukung:
 
 1. Baca dokumen dengan urutan 00 → 11.
 2. Tulis masukan sebagai issue atau komentar di pull request.
-3. Untuk mengubah keputusan teknis, buat ADR baru yang menggantikan ADR lama. ADR lama tidak dihapus, hanya ditandai *Superseded*.
+3. Untuk mengubah keputusan teknis, buat ADR baru yang menggantikan ADR lama. ADR lama tidak dihapus, hanya diberi status *Digantikan oleh* (*Superseded*).
 
 ## Lisensi (rencana)
 

@@ -11,7 +11,7 @@ Capstone adalah ujian akhir Upskill. **Satu orang membangun satu aplikasi nyata 
 | **A. Booking Lapangan** | Pemilik lapangan futsal/badminton menerima pesanan lewat chat dan sering terjadi jadwal ganda | Ketersediaan slot, **pencegahan double booking** (transaksi/locking), zona waktu, pembayaran DP, notifikasi |
 | **B. Marketplace Mini** | UMKM lokal butuh etalase + pesanan sederhana | Katalog + pencarian, keranjang, checkout, status pesanan, peran penjual/pembeli (RBAC), upload gambar |
 | **C. SaaS Mini: Undangan & RSVP** | Acara komunitas butuh undangan digital + daftar hadir | Multi-tenant ringan, tautan unik, impor CSV, email, dasbor statistik |
-| **D. Upskill v2** | Pelajar ingin progres tersinkron dan solusi direview | Auth OAuth, sinkronisasi data lokal → server, antrian autograder dalam sandbox, moderasi, UU PDP |
+| **D. Upskill v2** | Pelajar ingin progress tersinkron dan solusi direview | Auth OAuth, sinkronisasi data lokal → server, antrian autograder dalam sandbox, moderasi, UU PDP |
 
 Pelajar juga boleh mengusulkan proyek sendiri, asalkan proyek itu memenuhi **syarat minimum**:
 
@@ -78,7 +78,7 @@ Pelajaran inti: pencegahan double booking **di level database** (constraint/excl
 | Operasional | 10% | Monitoring, alert teruji, restore teruji |
 | Produk & dokumentasi | 15% | PRD, README, kebijakan privasi, laporan iterasi |
 
-Penilaian dilakukan sendiri dengan rubrik, lalu ditambah **review sesama** (minimal 2 reviewer) di Discussions. Lulus berarti mendapat 🏅 **Lencana Full-Stack**.
+Pelajar menilai sendiri dengan rubrik, lalu meminta **review sesama** (minimal 2 reviewer) di Discussions. Lulus berarti mendapat 🏅 **Lencana Full-Stack**.
 
 ## 5. Struktur repo capstone yang disarankan
 
