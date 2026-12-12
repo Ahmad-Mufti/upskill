@@ -1,4 +1,4 @@
-# Chip / Tag (Label Kecil)
+# Chip / Tag
 
 > Kategori: Data / Input · Pola APG: tergantung jenis (button, checkbox, listbox) · Prioritas: v1 · Level KMP: L2
 

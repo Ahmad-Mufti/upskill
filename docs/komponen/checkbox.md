@@ -1,4 +1,4 @@
-# Checkbox (Kotak Centang)
+# Checkbox
 
 > Kategori: Input · Pola APG: [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) · Prioritas: v1 · Level KMP: L2
 

@@ -1,4 +1,4 @@
-# Radio Group (Grup Radio)
+# Radio Group
 
 > Kategori: Input · Pola APG: [Radio Group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) · Prioritas: v1 · Level KMP: L2
 

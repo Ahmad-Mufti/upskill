@@ -4,7 +4,7 @@ Salin ke docs/komponen/<slug>.md (spesifikasi perilaku) dan content/komponen/<sl
 Hapus komentar petunjuk ini saat mengisi.
 -->
 
-# <Nama Komponen> (<Alias Indonesia>)
+# <Nama Komponen> (<Alias Indonesia, hanya jika lazim>)
 
 > Kategori: <Aksi | Input | Navigasi | Overlay | Feedback | Data> · Pola APG: <tautan atau "—"> · Prioritas: <v1 | lanjut> · Level KMP: L<n>
 

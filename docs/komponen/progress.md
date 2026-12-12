@@ -1,4 +1,4 @@
-# Progress Indicator & Spinner (Indikator Progres)
+# Progress Indicator & Spinner
 
 > Kategori: Feedback · Pola APG: — (`progressbar`), [Meter](https://www.w3.org/WAI/ARIA/apg/patterns/meter/) untuk nilai statis · Prioritas: v1 · Level KMP: L2
 

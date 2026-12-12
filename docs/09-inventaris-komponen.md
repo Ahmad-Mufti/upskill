@@ -29,7 +29,7 @@ Permintaan pemilik: komponen UI Upskill harus **setara 1:1** dengan komponen yan
 ## 2. Aturan inventaris
 
 - Komponen masuk inventaris jika ada di **mayoritas** sistem rujukan, atau termasuk pola resmi APG.
-- Nama kanonis memakai bahasa Inggris (supaya cocok dengan dunia kerja), dengan nama Indonesia sebagai alias.
+- Nama kanonis memakai bahasa Inggris, supaya cocok dengan dunia kerja. Alias Indonesia hanya ditulis jika developer Indonesia lazim memakainya. Jika tidak, kolom alias berisi "—".
 - Setiap komponen punya: kategori, pola APG (jika ada), prioritas (`v1` atau `lanjut`), dan level challenge KMP.
 - Spesifikasi lengkap ada di `docs/komponen/<slug>.md`, ditulis dengan [template komponen](templates/komponen.md).
 
@@ -43,10 +43,10 @@ Legenda: **P** = prioritas (`v1` / `lanjut`) · **L** = level KMP tingkat 2 (L1�
 |---|---|---|---|---|---|
 | Button | Tombol | [button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) | v1 | L2 | ✅ [button](komponen/button.md) |
 | Icon button | Tombol ikon | button | v1 | L2 | ✅ [icon-button](komponen/icon-button.md) |
-| Toggle button | Tombol aktif/nonaktif | button (`aria-pressed`) | lanjut | L2 | ⏳ |
-| Segmented control / Button group | Kontrol tersegmen | radio group / toolbar | lanjut | L3 | ⏳ |
-| Split button | Tombol dengan menu | button + [menu-button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) | lanjut | L3 | ⏳ |
-| FAB | Tombol aksi melayang | button | lanjut | L2 | ⏳ |
+| Toggle button | — | button (`aria-pressed`) | lanjut | L2 | ⏳ |
+| Segmented control / Button group | — | radio group / toolbar | lanjut | L3 | ⏳ |
+| Split button | — | button + [menu-button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) | lanjut | L3 | ⏳ |
+| FAB | — | button | lanjut | L2 | ⏳ |
 | Link | Tautan | [link](https://www.w3.org/WAI/ARIA/apg/patterns/link/) | lanjut | L1 | ⏳ |
 
 ### 3.2 Input & form
@@ -54,39 +54,39 @@ Legenda: **P** = prioritas (`v1` / `lanjut`) · **L** = level KMP tingkat 2 (L1�
 | Komponen | Alias | Pola APG | P | L | Spek |
 |---|---|---|---|---|---|
 | Text field | Kolom teks | — (native `input`) | v1 | L2 | ✅ [text-field](komponen/text-field.md) |
-| Textarea | Area teks | — (native) | lanjut | L1 | ⏳ |
-| Checkbox | Kotak centang | [checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | v1 | L2 | ✅ [checkbox](komponen/checkbox.md) |
-| Radio group | Grup radio | [radio](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) | v1 | L2 | ✅ [radio-group](komponen/radio-group.md) |
-| Switch | Sakelar | [switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) | v1 | L2 | ✅ [switch](komponen/switch.md) |
-| Select | Daftar pilihan | [listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) / native `select` | v1 | L3 | ✅ [select](komponen/select.md) |
-| Combobox / Autocomplete | Kolom isian dengan saran | [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | v1 | L4 | ✅ [combobox](komponen/combobox.md) |
-| Slider | Penggeser | [slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) | v1 | L3 | ✅ [slider](komponen/slider.md) |
-| Number stepper | Pengatur angka | [spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) | lanjut | L3 | ⏳ |
+| Textarea | — | — (native) | lanjut | L1 | ⏳ |
+| Checkbox | — | [checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | v1 | L2 | ✅ [checkbox](komponen/checkbox.md) |
+| Radio group | — | [radio](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) | v1 | L2 | ✅ [radio-group](komponen/radio-group.md) |
+| Switch | — | [switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) | v1 | L2 | ✅ [switch](komponen/switch.md) |
+| Select | — | [listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) / native `select` | v1 | L3 | ✅ [select](komponen/select.md) |
+| Combobox / Autocomplete | — | [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | v1 | L4 | ✅ [combobox](komponen/combobox.md) |
+| Slider | — | [slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) | v1 | L3 | ✅ [slider](komponen/slider.md) |
+| Number stepper | — | [spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) | lanjut | L3 | ⏳ |
 | Search field | Kolom cari | combobox / `search` landmark | lanjut | L3 | ⏳ |
 | Date picker | Pemilih tanggal | [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) + [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | lanjut (FE-028) | L4 | ⏳ |
 | Time picker | Pemilih waktu | spinbutton / listbox | lanjut | L4 | ⏳ |
 | File upload / Dropzone | Unggah berkas | — (native `input[type=file]`) | lanjut | L3 | ⏳ |
-| OTP / PIN input | Kolom kode | — | lanjut | L3 | ⏳ |
+| OTP / PIN input | — | — | lanjut | L3 | ⏳ |
 | Color picker | Pemilih warna | slider + grid | lanjut | L5 | ⏳ |
-| Rating | Penilaian | radio | lanjut (FE-014) | L2 | ⏳ |
-| Form field (label, bantuan, error) | Kolom berlabel | — | v1 (bagian dari text-field) | L2 | ↪ text-field |
+| Rating | — | radio | lanjut (FE-014) | L2 | ⏳ |
+| Form field (label, bantuan, error) | — | — | v1 (bagian dari text-field) | L2 | ↪ text-field |
 
 ### 3.3 Navigasi
 
 | Komponen | Alias | Pola APG | P | L | Spek |
 |---|---|---|---|---|---|
-| Header / Top app bar | Bilah atas | [landmarks](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/) | lanjut | L2 | ⏳ |
+| Header / Top app bar | — | [landmarks](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/) | lanjut | L2 | ⏳ |
 | Navigation rail / Drawer / Sidebar | Navigasi samping | landmarks + [disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | v1 | L3 | ✅ [navigation](komponen/navigation.md) |
 | Bottom navigation | Navigasi bawah | landmarks | v1 (bagian dari navigation) | L2 | ↪ navigation |
 | Tabs | Tab | [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) | v1 | L3 | ✅ [tabs](komponen/tabs.md) |
-| Breadcrumbs | Jejak navigasi | [breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) | lanjut | L1 | ⏳ |
+| Breadcrumbs | — | [breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) | lanjut | L1 | ⏳ |
 | Pagination | Paginasi | — (nav + link) | lanjut | L2 | ⏳ |
-| Stepper | Penanda langkah | — | lanjut | L3 | ⏳ |
+| Stepper | — | — | lanjut | L3 | ⏳ |
 | Menu / Dropdown menu | Menu | [menu-button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) | v1 | L4 | ✅ [menu](komponen/menu.md) |
 | Context menu | Menu konteks | [menu](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) | lanjut | L4 | ⏳ |
-| Command palette | Palet perintah | combobox + dialog | lanjut | L5 | ⏳ |
-| Tree view | Daftar bertingkat | [treeview](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | lanjut | L5 | ⏳ |
-| Skip link | Tautan lompat | — | lanjut | L1 | ⏳ |
+| Command palette | — | combobox + dialog | lanjut | L5 | ⏳ |
+| Tree view | — | [treeview](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | lanjut | L5 | ⏳ |
+| Skip link | — | — | lanjut | L1 | ⏳ |
 | Table of contents | Daftar isi | landmarks | lanjut | L2 | ⏳ |
 
 ### 3.4 Overlay & wadah
@@ -94,16 +94,16 @@ Legenda: **P** = prioritas (`v1` / `lanjut`) · **L** = level KMP tingkat 2 (L1�
 | Komponen | Alias | Pola APG | P | L | Spek |
 |---|---|---|---|---|---|
 | Card | Kartu | — | v1 | L1 | ✅ [card](komponen/card.md) |
-| Accordion | Akordeon | [accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) | v1 | L2 | ✅ [accordion](komponen/accordion.md) |
+| Accordion | — | [accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) | v1 | L2 | ✅ [accordion](komponen/accordion.md) |
 | Dialog / Modal | Dialog | [dialog-modal](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), [alertdialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/) | v1 | L3 | ✅ [dialog](komponen/dialog.md) |
-| Sheet (samping/bawah) | Panel geser | dialog | lanjut | L3 | ⏳ |
+| Sheet (samping/bawah) | — | dialog | lanjut | L3 | ⏳ |
 | Popover | Popover | dialog (non-modal) / Popover API | lanjut | L3 | ⏳ |
 | Tooltip | Tooltip | [tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) | v1 | L3 | ✅ [tooltip](komponen/tooltip.md) |
-| Hover card | Kartu melayang | — | lanjut | L3 | ⏳ |
+| Hover card | — | — | lanjut | L3 | ⏳ |
 | Divider | Pemisah | — (`hr`/`separator`) | lanjut | L1 | ⏳ |
-| Carousel | Galeri geser | [carousel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) | lanjut (FE-029) | L4 | ⏳ |
-| Split pane | Panel terbagi | [windowsplitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) | lanjut | L4 | ⏳ |
-| Scroll area | Area gulir | — | lanjut | L2 | ⏳ |
+| Carousel | — | [carousel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) | lanjut (FE-029) | L4 | ⏳ |
+| Split pane | — | [windowsplitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) | lanjut | L4 | ⏳ |
+| Scroll area | — | — | lanjut | L2 | ⏳ |
 
 ### 3.5 Feedback
 
@@ -111,11 +111,11 @@ Legenda: **P** = prioritas (`v1` / `lanjut`) · **L** = level KMP tingkat 2 (L1�
 |---|---|---|---|---|---|
 | Alert / Banner / Inline message | Peringatan | [alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) | v1 | L2 | ✅ [alert](komponen/alert.md) |
 | Toast / Snackbar | Notifikasi singkat | live region (`status`/`alert`) | v1 | L3 | ✅ [toast](komponen/toast.md) |
-| Progress (linear/circular) | Indikator progres | `progressbar` / [meter](https://www.w3.org/WAI/ARIA/apg/patterns/meter/) | v1 | L2 | ✅ [progress](komponen/progress.md) |
-| Spinner | Indikator memuat | `progressbar` (indeterminate) | v1 (bagian dari progress) | L1 | ↪ progress |
-| Skeleton | Kerangka muat | — (`aria-busy`) | lanjut | L2 | ⏳ |
-| Empty state | Keadaan kosong | — | lanjut | L1 | ⏳ |
-| Badge | Penanda angka | — | lanjut | L1 | ⏳ |
+| Progress (linear/circular) | — | `progressbar` / [meter](https://www.w3.org/WAI/ARIA/apg/patterns/meter/) | v1 | L2 | ✅ [progress](komponen/progress.md) |
+| Spinner | — | `progressbar` (indeterminate) | v1 (bagian dari progress) | L1 | ↪ progress |
+| Skeleton | — | — (`aria-busy`) | lanjut | L2 | ⏳ |
+| Empty state | — | — | lanjut | L1 | ⏳ |
+| Badge | — | — | lanjut | L1 | ⏳ |
 | Notification center | Pusat notifikasi | dialog + [feed](https://www.w3.org/WAI/ARIA/apg/patterns/feed/) | lanjut | L4 | ⏳ |
 
 ### 3.6 Tampilan data
@@ -125,12 +125,12 @@ Legenda: **P** = prioritas (`v1` / `lanjut`) · **L** = level KMP tingkat 2 (L1�
 | Data table | Tabel data | [table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) / [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | v1 | L4 | ✅ [data-table](komponen/data-table.md) |
 | List | Daftar | [listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) (jika bisa dipilih) | lanjut | L2 | ⏳ |
 | Avatar / Avatar group | Avatar | — | lanjut | L1 | ⏳ |
-| Chip / Tag | Label kecil | button / checkbox (tergantung jenis) | v1 | L2 | ✅ [chip](komponen/chip.md) |
+| Chip / Tag | — | button / checkbox (tergantung jenis) | v1 | L2 | ✅ [chip](komponen/chip.md) |
 | Calendar | Kalender | grid | lanjut | L4 | ⏳ |
-| Timeline | Linimasa | — (list) | lanjut | L2 | ⏳ |
+| Timeline | — | — (list) | lanjut | L2 | ⏳ |
 | Stat / KPI card | Kartu statistik | — | lanjut (FE-030) | L2 | ⏳ |
 | Code block | Blok kode | — | lanjut | L2 | ⏳ |
-| Kbd | Tombol keyboard | — (`kbd`) | lanjut | L1 | ⏳ |
+| Kbd | — | — (`kbd`) | lanjut | L1 | ⏳ |
 | Description list | Daftar deskripsi | — (`dl`) | lanjut | L1 | ⏳ |
 
 ### 3.7 Pola halaman

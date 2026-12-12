@@ -1,4 +1,4 @@
-# Slider (Penggeser)
+# Slider
 
 > Kategori: Input · Pola APG: [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) · Prioritas: v1 · Level KMP: L3
 

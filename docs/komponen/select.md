@@ -1,4 +1,4 @@
-# Select (Daftar Pilihan)
+# Select
 
 > Kategori: Input · Pola APG: [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) / [Combobox (select-only)](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/) · Prioritas: v1 · Level KMP: L3
 

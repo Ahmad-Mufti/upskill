@@ -1,4 +1,4 @@
-# Accordion (Akordeon)
+# Accordion
 
 > Kategori: Wadah · Pola APG: [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) · Prioritas: v1 · Level KMP: L2
 

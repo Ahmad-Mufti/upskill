@@ -1,4 +1,4 @@
-# Combobox / Autocomplete (Kolom Isian dengan Saran)
+# Combobox / Autocomplete
 
 > Kategori: Input · Pola APG: [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) · Prioritas: v1 · Level KMP: L4
 

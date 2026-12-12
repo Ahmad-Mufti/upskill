@@ -1,4 +1,4 @@
-# Switch (Sakelar)
+# Switch
 
 > Kategori: Input · Pola APG: [Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) · Prioritas: v1 · Level KMP: L2
 
