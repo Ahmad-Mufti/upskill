@@ -50,10 +50,6 @@ Aturan nama: huruf kecil, kata dipisah tanda hubung, ringkas, dan tanpa tanggal.
 - Catatan rilis ditulis di `CHANGELOG.md` dan GitHub Releases.
 - Fase 0–7 memakai tag pratinjau seperti `v0.x.0`.
 
-## Perlindungan branch (disarankan)
+## Perlindungan branch dan keamanan
 
-Pemilik repository mengaktifkan di Settings → Branches untuk `main`:
-
-- wajib lewat PR dan minimal 1 persetujuan,
-- wajib CI hijau (setelah workflow ada),
-- larang force-push dan penghapusan branch.
+Daftar pengaturan GitHub yang wajib aktif (branch protection, ruleset tag, secret scanning, 2FA, dan lainnya) ada di [`SECURITY.md`](SECURITY.md). Berkas `.github/CODEOWNERS` mewajibkan review pemilik untuk setiap perubahan. CI memeriksa tautan internal dan memindai pola secret di setiap PR.

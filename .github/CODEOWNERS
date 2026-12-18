@@ -1,0 +1,7 @@
+# Setiap perubahan butuh review pemilik. Aktifkan "Require review from Code Owners" di aturan branch.
+* @Ahmad-Mufti
+/.github/ @Ahmad-Mufti
+/CLAUDE.md @Ahmad-Mufti
+/CONTRIBUTING.md @Ahmad-Mufti
+/SECURITY.md @Ahmad-Mufti
+/docs/adr/ @Ahmad-Mufti
