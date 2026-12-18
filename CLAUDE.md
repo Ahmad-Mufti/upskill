@@ -24,7 +24,7 @@ Fase 0 (Blueprint). Belum ada kode aplikasi. Kode baru boleh ditulis setelah pem
 ## Struktur repository
 
 ```
-README.md, CLAUDE.md
+README.md, CLAUDE.md, CONTRIBUTING.md
 docs/                 # blueprint (sumber kebenaran rencana)
   00..11-*.md
   komponen/           # spesifikasi per komponen UI
@@ -45,6 +45,7 @@ src/                  # (Fase 1+) situs Astro
 - Pesan commit ditulis dalam Bahasa Indonesia, berbentuk kalimat perintah yang ringkas. Contoh: `Tambah spesifikasi komponen Dialog`.
 - Satu commit untuk satu kelompok perubahan yang logis.
 - Jangan membuat pull request kecuali diminta.
+- Skema branch, PR, dan merge ada di [`CONTRIBUTING.md`](CONTRIBUTING.md). `main` adalah satu-satunya branch jangka panjang. Jangan commit langsung ke `main`.
 
 ## Kualitas
 
