@@ -10,7 +10,7 @@ Jangan membuka issue publik untuk masalah keamanan. Gunakan **Report a vulnerabi
 - Force-push dan penghapusan `main` dilarang.
 - Secret tidak boleh masuk repo. Bila terlanjur, anggap bocor: putar kredensialnya, baru bersihkan riwayat.
 - Workflow GitHub Actions memakai izin minimal (`contents: read`) dan tidak menyimpan kredensial checkout.
-- Review otomatis oleh Claude (`.github/workflows/claude-review.yml`) hanya memberi komentar dan tidak menyetujui PR. Butuh secret `ANTHROPIC_API_KEY` di Settings → Secrets and variables → Actions. Pemilik tetap yang memutuskan merge.
+- Tidak ada secret di repo ini dan tidak ada workflow yang memakai kredensial API. Review dan merge dilakukan oleh pemilik, dibantu sesi Claude atas permintaan pemilik. Jika nanti menambahkan secret, pakai kunci khusus dengan batas pengeluaran dan batasi workflow ke PR dari repo ini.
 - Dependabot memperbarui versi action setiap minggu. Review perubahannya seperti PR lain.
 - Jangan menambah dependensi atau layanan pihak ketiga tanpa ADR atau persetujuan pemilik.
 
