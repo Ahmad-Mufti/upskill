@@ -1,6 +1,6 @@
 # ADR 0009: Lisensikan kode dengan MIT dan materi dengan CC BY-SA 4.0
 
-- **Status:** Diusulkan
+- **Status:** Diterima (2026-12-19)
 - **Tanggal:** 2026-12-12
 
 ## Konteks

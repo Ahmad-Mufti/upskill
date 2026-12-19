@@ -16,5 +16,5 @@ Aturan:
 | [0006](0006-autograder-github-actions.md) | Autograder: template repo + GitHub Actions + Codespaces | Diusulkan |
 | [0007](0007-challenge-sebagai-folder.md) | Setiap challenge sebagai satu folder di `challenges/` | Diusulkan |
 | [0008](0008-recreate-1-1-visual-regression.md) | Recreate 1:1 diukur dengan visual regression | Diusulkan |
-| [0009](0009-lisensi.md) | Lisensi MIT (kode) + CC BY-SA 4.0 (materi) | Diusulkan |
+| [0009](0009-lisensi.md) | Lisensi MIT (kode) + CC BY-SA 4.0 (materi) | Diterima |
 | [0010](0010-kebijakan-sumber.md) | Kebijakan sumber, kutipan & parafrase | Diusulkan |
