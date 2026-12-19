@@ -42,6 +42,6 @@ Dokumen pendukung:
 2. Tulis masukan sebagai issue atau komentar di pull request.
 3. Untuk mengubah keputusan teknis, buat ADR baru yang menggantikan ADR lama. ADR lama tidak dihapus, hanya diberi status *Digantikan oleh* (*Superseded*).
 
-## Lisensi (rencana)
+## Lisensi
 
-Kode akan memakai lisensi MIT, sedangkan materi tulisan memakai CC BY-SA 4.0. Lihat [ADR 0009](docs/adr/0009-lisensi.md).
+Kode memakai lisensi MIT ([`LICENSE`](LICENSE)), sedangkan materi tulisan memakai CC BY-SA 4.0 ([`LICENSE-CONTENT`](LICENSE-CONTENT)). Lihat [ADR 0009](docs/adr/0009-lisensi.md).

@@ -1,0 +1,21 @@
+Lisensi Materi Upskill
+======================
+
+Materi tulisan di repository ini (artikel, brief challenge, spesifikasi komponen,
+dokumen di `docs/`, dan template) dilisensikan di bawah
+
+  Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Anda bebas membagikan dan mengadaptasi materi ini untuk tujuan apa pun, termasuk
+komersial, selama Anda memberi atribusi yang layak, menautkan lisensinya,
+menandai perubahan yang dibuat, dan membagikan hasil adaptasi dengan lisensi
+yang sama.
+
+Ringkasan: https://creativecommons.org/licenses/by-sa/4.0/
+Teks hukum lengkap (mengikat): https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Kode (situs, starter, solusi, tes, skrip) memakai lisensi MIT, lihat berkas LICENSE.
+Aset pihak ketiga tetap memakai lisensi aslinya.
+
+Catatan: salinan lengkap teks hukum belum disertakan di berkas ini. Tambahkan
+dari URL resmi di atas sebelum rilis v1.
