@@ -26,7 +26,7 @@ Situs memuat README lewat content collection `glob()` dengan base `challenges/`,
 | Opsi | Kelebihan | Kekurangan | Alasan tidak dipilih |
 |---|---|---|---|
 | Konten di `src/content/`, aset di `public/` | Pola Astro standar | Satu challenge tersebar di beberapa tempat, sulit dibaca di GitHub | Merepotkan kontributor |
-| Repo terpisah per challenge | Isolasi penuh | Ratusan repo, sulit menjaga konsistensi | Dipakai hanya untuk **template** autograder (ADR 0006) |
+| Repo terpisah per challenge | Isolasi penuh | Ratusan repo, sulit menjaga konsistensi | Sumber tetap di sini. Repo terpisah hanya hasil sinkronisasi template: satu per domain untuk repo latihan dan satu per challenge untuk repo proyek ([ADR 0006](0006-autograder-github-actions.md)) |
 
 ## Konsekuensi
 

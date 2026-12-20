@@ -27,7 +27,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 | F17 | Glosarium & Cheatsheet | 1, 7 | — |
 | F18 | Pencarian global | 1 | — |
 | F19 | Tema terang/gelap & preferensi | 1 | — |
-| F20 | Ekspor/impor progress | 2 | — |
+| F20 | Cadangkan & pulihkan progress | 2 | — |
 | F21 | Jembatan Framework (CodeTabs) | 7 | Full Stack Open |
 | F22 | Capstone end-to-end | 7 | The Odin Project |
 | F23 | Akun & sinkronisasi (v2) | 9 | — |
@@ -73,7 +73,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 - [ ] Halaman memuat:
   - brief, user story, spesifikasi desain (token + gambar desktop/mobile), dan kriteria penerimaan
   - tombol **Unduh starter** (.zip dibuat saat build)
-  - tombol **Pakai template** untuk mengerjakan challenge di laptop sendiri (semua domain)
+  - petunjuk mengerjakan di laptop sendiri (semua domain): untuk challenge di repo latihan, cara menyalin starter ke repo latihan domainnya, beserta tombol untuk membuat repo latihan bila belum punya; untuk repo proyek, tombol **Pakai template**
   - tombol **Coba di Playground** untuk mencoba cepat (FE/KMP/SQL)
 - [ ] **Hints bertahap**: hint dibuka satu per satu, dan jumlah hint yang dibuka tercatat di progress.
 - [ ] **Solusi terkunci**: solusi baru terbuka setelah pelajar menekan "Saya sudah mencoba" lalu mengonfirmasi. Solusi selalu disertai SOLUSI.md.
@@ -90,7 +90,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 - [ ] Panel console menangkap `console.*` dan error dari iframe lewat `postMessage`.
 - [ ] Pekerjaan tersimpan otomatis per challenge di localStorage. Ada tombol **Reset ke starter**.
 - [ ] Hasil bisa **dibagikan lewat URL**: kode dikompresi ke hash URL, tanpa server.
-- [ ] Tombol **Cek Jawaban** menjalankan `tests.js` di dalam iframe, lalu menampilkan daftar kriteria ✅/❌ dengan pesan berbahasa Indonesia. Ini umpan balik cepat. Hasil resmi challenge berasal dari autograder di repo pelajar (F07).
+- [ ] Tombol **Cek Jawaban** menjalankan `tests.js` di dalam iframe, lalu menampilkan daftar kriteria ✅/❌ dengan pesan berbahasa Indonesia. Tes yang hanya bisa diperiksa di GitHub tampil sebagai ⏳, beserta jumlahnya. Ini umpan balik cepat. Hasil resmi challenge berasal dari autograder di repo pelajar (F07).
 - [ ] Ada mode **tampilan berdampingan**: penjelasan di kiri, editor di kanan (ala learnhypersheets/Scrimba).
 - [ ] Editor bisa dipakai sepenuhnya dengan keyboard. Tab tidak menjebak fokus: tekan Esc lalu Tab untuk keluar dari editor.
 
@@ -110,10 +110,10 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 **User story:** Sebagai pelajar, saya ingin mengerjakan challenge di laptop sendiri (atau Codespaces) dan tetap mendapat penilaian otomatis.
 
 **Kriteria penerimaan:**
-- [ ] Setiap challenge di semua domain punya **template repository**. Challenge FW/BE/OPS/SEC/TST/BYO juga dilengkapi devcontainer ([ADR 0006](adr/0006-autograder-github-actions.md)).
-- [ ] Workflow `upskill-grade.yml` menjalankan tes di repo pelajar setiap kali ada push, lalu menulis ringkasan hasil di *job summary* dan memasang badge.
-- [ ] Tes di template **tidak boleh diubah** pelajar: workflow memverifikasi checksum folder `tests/`.
-- [ ] Hasil bisa diklaim di Upskill dengan menempelkan URL repo. v1 memverifikasinya lewat GitHub API publik (status workflow terakhir). Penyimpanannya tetap lokal.
+- [ ] Ada dua bentuk template ([ADR 0006](adr/0006-autograder-github-actions.md)): **repo latihan** per domain (satu folder per challenge) dan **repo proyek** untuk challenge yang layak dipamerkan atau butuh lingkungan khusus. Repo yang butuh lingkungan server dilengkapi devcontainer.
+- [ ] Workflow `upskill-grade.yml` menjalankan tes di repo pelajar setiap kali ada push, lalu menulis ringkasan hasil di *job summary* dan memasang badge. Di repo latihan, setiap folder challenge dinilai sebagai job tersendiri.
+- [ ] Workflow mengambil **tes resmi dari repo Upskill** dengan versi yang dikunci per challenge. Salinan `tests/` di repo pelajar tidak dipakai untuk menilai.
+- [ ] Hasil bisa diklaim di Upskill dengan menempelkan URL repo. Untuk repo latihan, satu klaim membaca status semua challenge di dalamnya. v1 memverifikasinya lewat GitHub API publik (status workflow terakhir). Penyimpanannya tetap lokal.
 - [ ] Pemeriksaan dilakukan sekali, hanya saat pelajar menekan "Klaim selesai". Bila batas API GitHub tercapai, situs menampilkan pesan yang ramah dan perkiraan waktu coba lagi.
 
 ### F08. Galeri Komponen 1:1
@@ -214,11 +214,17 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 - [ ] Tersedia tema terang, gelap, dan ikut sistem, tanpa kedipan saat halaman dimuat.
 - [ ] Pengaturan ukuran huruf editor, mode kurangi animasi, dan XP aktif atau mati.
 
-### F20. Ekspor/impor progress
+### F20. Cadangkan & pulihkan progress
+
+**User story:** Sebagai pelajar, saya ingin progress saya tidak hilang saat data browser dibersihkan atau saat saya berganti laptop ([ADR 0003](adr/0003-tanpa-backend-v1.md)).
 
 **Kriteria penerimaan:**
-- [ ] Ekspor seluruh data lokal ke berkas JSON, lalu impor dengan validasi skema dan migrasi versi.
-- [ ] Ada pengingat berkala (bisa dimatikan) untuk mencadangkan progress, karena data lokal bisa hilang saat cache browser dibersihkan.
+- [ ] Situs meminta penyimpanan persisten (`navigator.storage.persist()`) saat progress pertama disimpan.
+- [ ] Tombol **Cadangkan** mengunduh `upskill-progress.json` (skema berversi) beserta petunjuk singkat untuk meng-commit-nya ke repo latihan. Berkas berisi tanggal tanpa jam dan tanpa kode playground. Sebelum mengunduh, pelajar diberi tahu bahwa berkas di repo publik bisa dibaca siapa saja.
+- [ ] Tombol **Pulihkan** meminta username GitHub, membangun ulang hasil challenge dari hasil tes di repo pelajar, lalu memuat berkas cadangan bila ada, dengan validasi skema dan migrasi versi. Bila hasil tes dan berkas cadangan bertentangan, hasil tes yang dipakai.
+- [ ] Impor dari berkas lokal tetap tersedia.
+- [ ] Pengingat mencadangkan muncul pada momen yang wajar (misalnya setelah mendapat lencana), bisa dimatikan, dan menampilkan tanggal cadangan terakhir. Tidak ada pop-up berkala.
+- [ ] Bila batas API GitHub tercapai saat memulihkan, situs menampilkan pesan yang ramah dan perkiraan waktu coba lagi.
 
 ### F21. Jembatan Framework (CodeTabs)
 

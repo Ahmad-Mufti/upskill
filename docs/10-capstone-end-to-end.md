@@ -32,9 +32,9 @@ Setiap tahap menghasilkan **artefak wajib** yang dikomit ke repo proyek di folde
 | 3 | **Wireframe & desain** | Wireframe alur utama, token desain, daftar komponen dari [09](09-inventaris-komponen.md) | Alur utama bisa "diklik" di prototipe kasar, lolos evaluasi heuristik singkat | J4 |
 | 4 | **Arsitektur & ADR** | Diagram C4 level 1–2, ADR untuk stack, hosting, dan auth | Setiap keputusan besar punya ADR dengan alternatif yang dipertimbangkan | J12.8 |
 | 5 | **Skema database** | ERD + migrasi awal + seed | Normalisasi beralasan, indeks untuk query utama, constraint integritas | J8 |
-| 6 | **Kontrak API** | Spesifikasi OpenAPI (atau daftar endpoint + contoh) | Format error konsisten, paginasi, versi, dan otorisasi per endpoint tertulis | J7.3, J7.12 |
+| 6 | **Kontrak API** | Spesifikasi OpenAPI (atau daftar endpoint + contoh) | Format error konsisten, paginasi, versi, dan otorisasi per endpoint tertulis | J7.3, J7.13 |
 | 7 | **Frontend** | Halaman alur utama dengan komponen aksesibel | Semua state (loading/kosong/error) ada, axe 0 serius | J1–J6 |
-| 8 | **Auth & otorisasi** | Login, sesi, peran, tes IDOR | Tes otorisasi untuk setiap endpoint sensitif | J7.5–7.6, J10 |
+| 8 | **Auth & otorisasi** | Login, sesi, peran, tes IDOR | Tes otorisasi untuk setiap endpoint sensitif | J7.6–7.7, J10 |
 | 9 | **Testing** | Unit + integration + e2e untuk alur kritis | CI hijau, coverage alur kritis 100% (bukan baris) | J11 |
 | 10 | **CI/CD** | Workflow lint → test → build → deploy | Deploy otomatis dari `main`, dan ada preview per PR (jika platform mendukung) | J9.5 |
 | 11 | **Deploy & domain** | Aplikasi live + HTTPS + domain | Header keamanan lolos, secret tidak ada di repo | J9.6–9.8 |

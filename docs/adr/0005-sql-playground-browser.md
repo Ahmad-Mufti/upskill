@@ -11,7 +11,9 @@ Jalur Database (J8) butuh latihan SQL yang langsung bisa dijalankan pemula, tanp
 
 Kita memakai **PGlite** (build WASM dari PostgreSQL oleh ElectricSQL). Lisensinya ganda, Apache-2.0 atau PostgreSQL License, dan perubahan pada sumber Postgres memakai PostgreSQL License. PGlite dijalankan di **Web Worker** dan dimuat **lazy** hanya di halaman SQL.
 
-Perannya adalah tempat **mencoba cepat** dan berlatih konsep di J8.1–J8.7. Pelajar juga memasang PostgreSQL di laptop sendiri ([ADR 0002](0002-js-ts-end-to-end.md) aturan 4), dan hasil resmi challenge SQL dinilai di repo pelajar ([ADR 0006](0006-autograder-github-actions.md)).
+Perannya adalah tempat **mencoba cepat** dan berlatih konsep di J8.1–J8.7. Hasil resmi challenge SQL dinilai di repo latihan `upskill-sql` milik pelajar ([ADR 0006](0006-autograder-github-actions.md)).
+
+PGlite juga dipakai **di laptop pelajar** untuk SQL-001 sampai SQL-004: tes di repo latihan dijalankan dengan PGlite untuk Node.js, sehingga pelajar belum perlu memasang server database. PostgreSQL dipasang di akhir J8.3 ([ADR 0002](0002-js-ts-end-to-end.md)), lalu SQL-005 sampai SQL-009 memakainya. Template `upskill-sql` karena itu mendukung dua cara menjalankan tes.
 
 ## Alternatif yang dipertimbangkan
 
@@ -19,13 +21,13 @@ Perannya adalah tempat **mencoba cepat** dan berlatih konsep di J8.1–J8.7. Pel
 |---|---|---|---|
 | sql.js (SQLite WASM) | Kecil, matang | Dialek SQLite berbeda dari Postgres (tipe, fungsi, `EXPLAIN`) | Bisa jadi fallback ringan |
 | Server Postgres bersama | Postgres asli penuh | Butuh backend, isolasi antarpengguna, biaya, risiko keamanan | Bertentangan dengan ADR 0003 |
-| Latihan di lokal (Docker) | Postgres asli | Hambatan awal besar untuk pemula | Tetap dipakai di challenge BE/OPS |
+| Memasang PostgreSQL sebelum SQL-001 | Postgres asli sejak awal, isi tabel bisa dilihat di DBeaver | Instalasi menghalangi pelajar yang baru belajar `SELECT` | PostgreSQL dipasang di akhir J8.3. Docker ditunjukkan di J9 |
 
 ## Konsekuensi
 
 **Positif:** Postgres asli (window function, JSONB, `EXPLAIN ANALYZE`), tanpa server, dan aman karena semuanya berjalan di mesin pelajar.
 
-**Negatif:** unduhan WASM berukuran beberapa MB (diukur di Fase 3 dan ditampilkan ke pengguna). Sebagian ekstensi tidak tersedia, dan rencana eksekusi (`EXPLAIN`) di WASM bisa berbeda dari server sungguhan. Perbedaan ini dijelaskan di SQL-008.
+**Negatif:** template `upskill-sql` lebih rumit karena mendukung PGlite dan PostgreSQL. Di SQL-001 sampai SQL-004, pelajar belum bisa melihat tabel di DBeaver. Unduhan WASM berukuran beberapa MB (diukur di Fase 3 dan ditampilkan ke pengguna). Sebagian ekstensi tidak tersedia, dan rencana eksekusi (`EXPLAIN`) di WASM bisa berbeda dari server sungguhan. Perbedaan ini dijelaskan di SQL-008.
 
 **Pemicu evaluasi ulang:** ukuran/performa tidak memadai di perangkat menengah → fallback sql.js untuk SQL-001..006.
 
