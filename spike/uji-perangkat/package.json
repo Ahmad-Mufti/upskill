@@ -1,0 +1,12 @@
+{
+  "name": "uji-perangkat",
+  "private": true,
+  "type": "module",
+  "description": "Spike sementara: uji PGlite dan npm run cek di Windows, macOS, Linux, dan Safari. Dihapus setelah hasilnya dicatat.",
+  "scripts": {
+    "cek": "node cek.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
+}
