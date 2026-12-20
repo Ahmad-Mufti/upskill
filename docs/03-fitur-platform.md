@@ -27,7 +27,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 | F17 | Glosarium & Cheatsheet | 1, 7 | — |
 | F18 | Pencarian global | 1 | — |
 | F19 | Tema terang/gelap & preferensi | 1 | — |
-| F20 | Ekspor/impor progress | 2 | — |
+| F20 | Cadangkan & pulihkan progress | 2 | — |
 | F21 | Jembatan Framework (CodeTabs) | 7 | Full Stack Open |
 | F22 | Capstone end-to-end | 7 | The Odin Project |
 | F23 | Akun & sinkronisasi (v2) | 9 | — |
@@ -214,11 +214,17 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 - [ ] Tersedia tema terang, gelap, dan ikut sistem, tanpa kedipan saat halaman dimuat.
 - [ ] Pengaturan ukuran huruf editor, mode kurangi animasi, dan XP aktif atau mati.
 
-### F20. Ekspor/impor progress
+### F20. Cadangkan & pulihkan progress
+
+**User story:** Sebagai pelajar, saya ingin progress saya tidak hilang saat data browser dibersihkan atau saat saya berganti laptop ([ADR 0003](adr/0003-tanpa-backend-v1.md)).
 
 **Kriteria penerimaan:**
-- [ ] Ekspor seluruh data lokal ke berkas JSON, lalu impor dengan validasi skema dan migrasi versi.
-- [ ] Ada pengingat berkala (bisa dimatikan) untuk mencadangkan progress, karena data lokal bisa hilang saat cache browser dibersihkan.
+- [ ] Situs meminta penyimpanan persisten (`navigator.storage.persist()`) saat progress pertama disimpan.
+- [ ] Tombol **Cadangkan** mengunduh `upskill-progress.json` (skema berversi) beserta petunjuk singkat untuk meng-commit-nya ke repo latihan. Berkas berisi tanggal tanpa jam dan tanpa kode playground. Sebelum mengunduh, pelajar diberi tahu bahwa berkas di repo publik bisa dibaca siapa saja.
+- [ ] Tombol **Pulihkan** meminta username GitHub, membangun ulang hasil challenge dari hasil tes di repo pelajar, lalu memuat berkas cadangan bila ada, dengan validasi skema dan migrasi versi. Bila hasil tes dan berkas cadangan bertentangan, hasil tes yang dipakai.
+- [ ] Impor dari berkas lokal tetap tersedia.
+- [ ] Pengingat mencadangkan muncul pada momen yang wajar (misalnya setelah mendapat lencana), bisa dimatikan, dan menampilkan tanggal cadangan terakhir. Tidak ada pop-up berkala.
+- [ ] Bila batas API GitHub tercapai saat memulihkan, situs menampilkan pesan yang ramah dan perkiraan waktu coba lagi.
 
 ### F21. Jembatan Framework (CodeTabs)
 
