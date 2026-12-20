@@ -38,9 +38,17 @@ Lapis C bergantung pada bentuk repo. Karena latihan kecil dikumpulkan dalam satu
 
 ### Hasil verifikasi (2026-12-20)
 
-- **`navigator.storage.persist()`** didukung Chrome 55+, Firefox 57+, dan Safari 15.2+. Firefox menampilkan pop-up izin kepada pengguna. Chrome, Edge, dan Safari memutuskan sendiri tanpa pop-up, berdasarkan riwayat interaksi pengguna dengan situs. Karena itu situs **tidak** memanggilnya pada kunjungan pertama, tetapi pada momen yang bermakna, yaitu saat pelajar menyelesaikan modul pertamanya. Dengan begitu pelajar Firefox tidak disambut pop-up, dan Chrome serta Safari lebih mungkin menyetujuinya.
+- **`navigator.storage.persist()`** didukung Chrome 55+, Firefox 57+, dan Safari 15.2+. Firefox menampilkan pop-up izin kepada pengguna. Chrome, Edge, dan Safari memutuskan sendiri tanpa pop-up, berdasarkan riwayat interaksi pengguna dengan situs. Karena itu situs **tidak** memanggilnya pada kunjungan pertama, tetapi pada momen yang bermakna, yaitu saat pelajar menyelesaikan modul pertamanya. Dengan begitu pelajar Firefox tidak disambut pop-up, dan Chrome lebih mungkin menyetujuinya.
 - **Penyimpanan persisten hanya melindungi dari penghapusan saat ruang disk penuh.** Data tetap terhapus bila pelajar membersihkan data browser sendiri.
-- **Safari menghapus data buatan skrip**, termasuk localStorage, bila situs tidak disentuh (klik atau ketuk) selama tujuh hari pemakaian browser dan pencegahan pelacakan aktif. MDN tidak menyebut apakah `persist()` mengecualikan situs dari aturan ini. Perilaku ini **diuji di Safari sungguhan di Fase 1**. Sampai terbukti sebaliknya, kita anggap pelajar Safari yang libur seminggu bisa kehilangan data browser. Lapis C dan D tetap memulihkannya.
+- **Safari menghapus data buatan skrip**, termasuk localStorage, bila situs tidak disentuh (klik atau ketuk) selama tujuh hari pemakaian browser dan pencegahan pelacakan aktif. **`persist()` tidak mencegah penghapusan ini.** Di kode sumber WebKit, `persist()` hanya menjawab `true` bila situs sudah masuk daftar pengecualian milik Safari, dan memanggilnya tidak menambahkan situs ke daftar itu. Daftar itu diisi oleh Safari sendiri (aplikasi web yang dipasang ke layar utama, domain yang dikelola perangkat, atau situs yang dipilih Safari dengan aturan yang tidak dipublikasikan). Uji di Safari 27.2 (macOS 26.7) cocok dengan temuan ini: `persist()` menjawab `false`. Karena itu kita anggap pelajar Safari yang tidak membuka Upskill selama tujuh hari pemakaian browser **bisa kehilangan data browser**. Lapis C memulihkan hasil challenge-nya, dan lapis D memulihkan sisanya bila ia pernah mencadangkan.
+
+### Browser kerja: Chrome, Firefox, atau Edge (diputuskan pemilik 2026-12-20)
+
+Pengingat yang muncul saat pelajar membuka situs tidak menolong, karena data justru hilang saat pelajar *tidak* membukanya. Perlindungannya harus sudah ada sebelum jeda. Karena itu:
+
+1. **J0.3 menyarankan Chrome, Firefox, atau Edge sebagai browser kerja** di laptop, dipasang bersama editor, Node.js, dan Git ([ADR 0002](0002-js-ts-end-to-end.md) aturan 4). Ketiganya tidak punya aturan tujuh hari, dan DevTools-nya dipakai sepanjang materi.
+2. **Pelajar yang membuka Upskill di Safari mendapat penjelasan satu kali, pada kunjungan pertama**, sebelum ada progress yang bisa hilang. Penjelasan itu menyebut risikonya, menyarankan pindah browser, dan menyebut tombol Cadangkan bagi yang tetap memakai Safari. Situs tidak menghalangi Safari dan tidak mengulang penjelasan itu.
+3. Safari tetap didukung: semua fitur situs tetap berjalan di Safari, hanya penyimpanannya yang berisiko.
 - **Membaca berkas mentah di repo GitHub publik** dari browser diperbolehkan: `raw.githubusercontent.com` mengirim `Access-Control-Allow-Origin: *` (dicoba langsung). Berkasnya di-cache sampai 5 menit (`max-age=300`), jadi Pulihkan tepat setelah commit bisa membaca versi lama. Pesan di tombol Pulihkan menyebut hal ini.
 - **Batas GitHub REST API tanpa login** adalah **60 permintaan per jam per alamat IP**. `api.github.com` juga mengizinkan dibaca dari browser (CORS) dan mengirim sisa jatah lewat header `X-RateLimit-Remaining`. Satu repo butuh dua permintaan (run terakhir lalu daftar job-nya, [ADR 0006](0006-autograder-github-actions.md)). Pemulihan sekitar 15 repo memakan kira-kira 31 permintaan, separuh jatah sejam. Karena itu Pulihkan membaca sisa jatah sebelum setiap repo, berhenti dengan rapi bila jatah tidak cukup, menyimpan repo yang sudah terbaca, lalu melanjutkan sisanya saat tombol ditekan lagi.
 
@@ -52,6 +60,9 @@ Lapis C bergantung pada bentuk repo. Karena latihan kecil dikumpulkan dalam satu
 | Login dan unggah hasil challenge di situs Upskill sejak v1 | Hasil terkumpul di satu tempat, bisa dikomentari | Butuh server, database, akun, biaya bulanan, dan kewajiban UU PDP | Pengiriman lewat repo GitHub sudah cukup untuk v1. Fitur ini tetap di v2 (F24) |
 | Hanya localStorage + ekspor/impor JSON manual | Paling sederhana | Pemula jarang ingat mengekspor. Satu kali membersihkan data browser menghapus semuanya | Diganti tiga lapis B, C, dan D |
 | Akun dan server untuk sinkronisasi sejak v1 | Sinkronisasi otomatis antarperangkat | Biaya bulanan (sekitar US$6–35 per Desember 2026), Upskill menjadi pengendali data pribadi menurut UU PDP, permukaan serangan baru, perawatan server, dan rilis pertama mundur | Ditunda ke v2. Capstone v2 tetap membangunnya |
+| Pengingat khusus Safari pada momen wajar, misalnya setelah mendapat lencana | Murah, tidak mengubah alat pelajar | Pengingat hanya muncul saat situs dibuka, padahal data hilang saat situs tidak dibuka selama tujuh hari | Datang terlambat. Diganti penjelasan sekali di kunjungan pertama + saran browser kerja |
+| Aplikasi web yang dipasang ke layar utama atau Dock | Menurut kode WebKit dikecualikan dari aturan tujuh hari, juga di iPhone | Belum terbukti di perangkat sungguhan, fitur baru yang butuh ADR, pelajar harus memasangnya sendiri | Disimpan sebagai pilihan berikutnya (pemicu evaluasi ulang) |
+| Menerima risiko Safari tanpa tindakan tambahan | Tanpa kerja tambahan | Pelajar Safari yang libur seminggu tanpa mencadangkan kehilangan modul, kartu ulasan, dan XP tanpa peringatan | Kerugiannya terlalu besar untuk perjalanan hampir dua tahun |
 | IndexedDB | Kapasitas besar | API lebih rumit | localStorage cukup untuk v1. Pindah ke IndexedDB jika data playground membesar |
 
 ## Konsekuensi
@@ -63,10 +74,12 @@ Lapis C bergantung pada bentuk repo. Karena latihan kecil dikumpulkan dalam satu
 - Pindah perangkat butuh langkah Pulihkan, tidak otomatis.
 - Berkas cadangan di repo publik bisa dibaca orang lain.
 - Pemulihan bisa gagal sementara karena batas API GitHub. Pemulihan banyak repo di jaringan bersama bisa butuh lebih dari satu jam.
-- Pelajar Safari berisiko kehilangan data browser setelah tujuh hari pemakaian browser tanpa membuka Upskill, kecuali uji di Fase 1 membuktikan `persist()` mencegahnya.
+- Pelajar yang tetap memakai Safari bisa kehilangan data browser setelah tujuh hari pemakaian browser tanpa membuka Upskill. `persist()` tidak mencegahnya.
+- Di iPhone dan iPad, browser lain kemungkinan juga memakai mesin WebKit, jadi saran pindah browser belum tentu menolong di sana. Ini belum diverifikasi. Tempat kerja utama pelajar adalah laptop, tetapi pelajar yang sering membaca di ponsel tetap berisiko.
+- J0.3 bertambah satu langkah, padahal di titik itu pemula paling mudah berhenti.
 - Klaim lencana tidak bisa diverifikasi oleh server.
 
-**Pemicu evaluasi ulang:** banyak laporan progress yang hilang, permintaan sinkronisasi yang tinggi, atau kebutuhan verifikasi lencana untuk kemitraan.
+**Pemicu evaluasi ulang:** banyak laporan progress yang hilang (terutama dari Safari, iPhone, atau iPad; aplikasi web yang dipasang ke layar utama menjadi pilihan berikutnya karena kode WebKit mengecualikannya dari aturan tujuh hari), permintaan sinkronisasi yang tinggi, atau kebutuhan verifikasi lencana untuk kemitraan.
 
 ## Sumber
 
@@ -76,5 +89,6 @@ Lapis C bergantung pada bentuk repo. Karena latihan kecil dikumpulkan dalam satu
 - UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi: <https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022>
 - Supabase, Pricing: <https://supabase.com/pricing>
 - MDN, Storage quotas and eviction criteria: <https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria> (dibaca lewat repo `mdn/content`, 2026-12-20)
+- WebKit, `NetworkStorageManager::persist` dan `ResourceLoadStatisticsStore::domainsExemptFromWebsiteDataDeletion` (commit `aa9be125`, 2026-12-20): <https://github.com/WebKit/WebKit/blob/main/Source/WebKit/NetworkProcess/storage/NetworkStorageManager.cpp>, <https://github.com/WebKit/WebKit/blob/main/Source/WebKit/NetworkProcess/Classifier/ResourceLoadStatisticsStore.cpp>
 - MDN browser-compat-data, `StorageManager.persist`: <https://github.com/mdn/browser-compat-data/blob/main/api/StorageManager.json>
 - GitHub REST API, workflow runs dan workflow jobs ("Anyone with read access to the repository can use this endpoint"): <https://docs.github.com/en/rest/actions/workflow-runs>, <https://docs.github.com/en/rest/actions/workflow-jobs>

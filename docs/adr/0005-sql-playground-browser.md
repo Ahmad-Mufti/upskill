@@ -17,7 +17,7 @@ PGlite juga dipakai **di laptop pelajar** untuk SQL-001 sampai SQL-004: tes di r
 
 **Hasil uji PGlite untuk Node.js (2026-12-20).** PGlite 0.6.3 (berisi PostgreSQL 19.0) dipasang dengan `npm install @electric-sql/pglite` di Node.js 22, lalu menjalankan query khas SQL-001 sampai SQL-004 dengan hasil yang benar: `SELECT` dengan alias dan `LIMIT`, `WHERE` dengan `ILIKE` dan `IS NULL`, `GROUP BY` dengan `HAVING`, serta `LEFT JOIN` tiga tabel. Window function untuk SQL-006 juga berjalan. Temuan yang memengaruhi rancangan:
 
-- PGlite murni WASM, jadi tidak butuh *compiler* atau berkas bawaan sistem operasi. Uji ini baru dijalankan di Linux, dan diulang di Windows dan macOS saat template `upskill-sql` dibuat.
+- PGlite murni WASM, jadi tidak butuh *compiler* atau berkas bawaan sistem operasi. Uji yang sama lulus di Linux (x64), Windows (x64), dan macOS (arm64) lewat runner GitHub Actions, masing-masing dalam 1,5–3,2 detik termasuk membuat database.
 - Ukurannya sekitar 27 MB di `node_modules`, dan database pertama siap dalam sekitar 2 detik.
 - Pesan error sama dengan PostgreSQL, misalnya `relation "produkk" does not exist`, sehingga pelajar belajar membaca error yang sama dengan yang nanti mereka lihat di server sungguhan.
 - Kolom `numeric` dikembalikan sebagai teks (`'85000.00'`), sama seperti driver `pg` untuk PostgreSQL. Pembanding hasil karena itu menormalkan angka ([04 §6.2](../04-arsitektur-teknis.md#62-sql)), dan aturan yang sama berlaku untuk kedua cara menjalankan tes.

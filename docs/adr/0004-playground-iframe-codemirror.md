@@ -21,17 +21,25 @@ Pelajar perlu mencoba HTML/CSS/JS dengan cepat sambil membaca materi, lalu menda
 
 ### Uji coba `npm run cek` (2026-12-20)
 
-Prototipe sekitar 40 baris dibuat hanya dengan modul bawaan Node.js 22 (`node:http`, `node:fs`, `node:path`) dan diuji di Linux. Alurnya:
+Prototipe sekitar 40 baris dibuat hanya dengan modul bawaan Node.js 22 (`node:http`, `node:fs`, `node:path`) lalu diuji di Linux, Windows, dan macOS lewat runner GitHub Actions. Alurnya:
 
 1. Server kecil menyajikan folder challenge di `127.0.0.1` dengan port acak, lalu mencetak alamatnya di terminal.
 2. Saat `index.html` diminta, server menyisipkan runner dan `tests.js` sebelum `</body>`.
 3. Setelah tes selesai, halaman mengirim hasilnya ke server. Server mencetak ✅, ❌, atau ⏳ di terminal, lalu berhenti.
 
-Prototipe ini berhasil: tiga tes lulus dan tes bertanda khusus GitHub tampil sebagai ⏳. Yang masih harus diselesaikan di Fase 2:
+Hasil uji (2026-12-20), dengan Node.js 22:
 
-- **Membuka browser otomatis** butuh perintah yang berbeda di setiap sistem operasi (`start`, `open`, `xdg-open`). Bila gagal, pelajar cukup membuka alamat yang dicetak di terminal.
-- **Pemeriksaan path** harus diuji di Windows, karena pemisah folder di sana berbeda. Server hanya boleh menyajikan berkas di dalam folder challenge.
-- **Hasil juga ditampilkan di halaman**, bukan hanya di terminal, supaya pelajar tidak perlu berpindah jendela.
+| Sistem operasi | Browser | Hasil |
+|---|---|---|
+| Ubuntu (Linux x64) | Chromium | Lulus: tiga tes ✅ dan satu tes ⏳ |
+| Windows (x64) | Chromium, lalu browser bawaan yang dibuka otomatis dengan `start` | Lulus di keduanya |
+| macOS 26.7 (arm64) | Chromium, Safari 27.2 lewat `safaridriver`, lalu browser bawaan yang dibuka otomatis dengan `open` | Lulus di ketiganya |
+
+- **Pemeriksaan path** lulus di ketiga sistem operasi. Permintaan `../package.json`, termasuk versi dengan garis miring terbalik khas Windows (`..\package.json`), ditolak. Server membandingkan path dengan `path.relative`, bukan dengan awalan teks, supaya aman di Windows.
+- **Membuka browser otomatis** berhasil di Windows (`start`) dan macOS (`open`). Di Linux, `xdg-open` belum diuji karena runner tidak punya tampilan grafis. Bila gagal, pelajar cukup membuka alamat yang dicetak di terminal.
+- Satu kali, Chromium di macOS tidak selesai dalam 30 detik pada peluncuran pertamanya, lalu lulus di dua percobaan berikutnya. Ini hanya memengaruhi uji otomatis dengan Playwright, bukan pelajar yang memakai browser sendiri.
+
+Yang masih dikerjakan di Fase 2: **hasil juga ditampilkan di halaman**, bukan hanya di terminal, supaya pelajar tidak perlu berpindah jendela.
 
 
 | Opsi | Kelebihan | Kekurangan | Alasan tidak dipilih |
@@ -46,7 +54,7 @@ Prototipe ini berhasil: tiga tes lulus dan tes bertanda khusus GitHub tampil seb
 
 **Positif:** aman secara default, ringan, tanpa server, dan hasil tes sama di playground, laptop, dan CI untuk semua tes yang tidak bertanda khusus GitHub, karena berkas tes dan runnernya sama.
 
-**Negatif:** iframe tanpa same-origin tidak bisa memakai localStorage di dalam kode pelajar. Saat FE-012 dan FE-018 dicoba di playground, localStorage diganti **shim di memori** yang disuntikkan ke iframe, dan perbedaannya dijelaskan ke pelajar. Di laptop pelajar, localStorage asli bekerja seperti biasa. Kita juga harus merawat runner sendiri, dan runner itu harus berperilaku sama di iframe, di `npm run cek`, dan di Playwright. Penulis tes harus disiplin memberi penanda khusus GitHub; bila lupa, tes keyboard akan gagal palsu di playground. Pelajar tetap bisa lulus di playground lalu gagal di GitHub karena tes bertanda ⏳, meskipun sudah diberi tahu sebelumnya. `npm run cek` baru dibuktikan di Linux (lihat **Uji coba `npm run cek`**). Windows dan macOS diuji saat template `upskill-frontend` dibuat di Fase 2.
+**Negatif:** iframe tanpa same-origin tidak bisa memakai localStorage di dalam kode pelajar. Saat FE-012 dan FE-018 dicoba di playground, localStorage diganti **shim di memori** yang disuntikkan ke iframe, dan perbedaannya dijelaskan ke pelajar. Di laptop pelajar, localStorage asli bekerja seperti biasa. Kita juga harus merawat runner sendiri, dan runner itu harus berperilaku sama di iframe, di `npm run cek`, dan di Playwright. Penulis tes harus disiplin memberi penanda khusus GitHub; bila lupa, tes keyboard akan gagal palsu di playground. Pelajar tetap bisa lulus di playground lalu gagal di GitHub karena tes bertanda ⏳, meskipun sudah diberi tahu sebelumnya.
 
 **Pemicu evaluasi ulang:** kebutuhan multi-file kompleks (modul ES, aset) → pertimbangkan *service worker* virtual file system; atau banyak laporan hasil playground yang berbeda dari GitHub.
 
