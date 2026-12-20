@@ -166,7 +166,7 @@ Dikerjakan di **SQL playground** di browser (PostgreSQL WASM, lihat [ADR 0005](a
 
 | ID | Judul | Ringkasan | Level | Status |
 |---|---|---|---|---|
-| BE-001 | Server Tanpa Framework | Server HTTP dengan `node:http`: routing manual, JSON, status code | L3 | v1 |
+| BE-001 | Server Tanpa Framework | Satu endpoint dengan `node:http` yang membalas JSON dan status code yang benar, sebelum memakai Hono | L2 | v1 |
 | BE-002 | REST API Todo | API CRUD dengan Hono + validasi Zod + format error konsisten | L3 | v1 |
 | BE-003 | API + PostgreSQL | Menghubungkan BE-002 ke Postgres dengan migrasi (Drizzle) | L3 | v1 |
 | BE-004 | Login dengan Session | Registrasi, login, logout, hashing argon2, cookie aman | L4 | v1 |
