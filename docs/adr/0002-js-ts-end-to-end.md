@@ -27,7 +27,7 @@ Alat diperlakukan sebagai **contoh penerapan konsep**. Enam aturan berikut berla
 
    Bila ragu di antara dua pilihan, keduanya diuji pada 3–5 pemula, seperti uji coba di [ADR 0001](0001-astro-mdx.md).
 3. **Paling banyak satu alat baru per modul.**
-4. **Laptop pelajar adalah tempat kerja utama.** Sejak Jalur 0, pelajar memasang editor, Node.js, Git, dan database di laptop sendiri, dengan panduan langkah demi langkah untuk Windows, macOS, dan Linux, dan hanya memakai alat gratis. Playground di browser menjadi tempat mencoba cepat sambil membaca ([ADR 0004](0004-playground-iframe-codemirror.md), [ADR 0005](0005-sql-playground-browser.md)). GitHub Codespaces menjadi cadangan bagi pelajar yang laptopnya terbatas.
+4. **Laptop pelajar adalah tempat kerja utama.** Pelajar memasang alat di laptop sendiri tepat saat alat itu dibutuhkan: editor, Node.js, dan Git di Jalur 0, lalu PostgreSQL di akhir J8.3, sebelum J7.4. Setiap alat disertai panduan langkah demi langkah untuk Windows, macOS, dan Linux, dan hanya memakai alat gratis. Playground di browser menjadi tempat mencoba cepat sambil membaca ([ADR 0004](0004-playground-iframe-codemirror.md), [ADR 0005](0005-sql-playground-browser.md)). GitHub Codespaces menjadi cadangan bagi pelajar yang laptopnya terbatas.
 5. **Tes menilai perilaku, bukan alat.** Autograder memeriksa perilaku, misalnya respons HTTP, isi halaman, atau hasil query. Solusi yang memakai alat lain (Express, Laravel, Go, dan sebagainya) tetap lulus selama perilakunya benar.
 6. **Tidak menghafal.** Setiap alat punya lembar contekan satu halaman (F17). Kuis menanyakan alasan dan akibat ("kenapa" dan "apa yang terjadi"), bukan nama fungsi.
 
@@ -49,7 +49,13 @@ Jalur utama memakai **satu bahasa dari browser sampai server**: JavaScript, lalu
 | Validasi data | Zod | Contoh | Validasi manual |
 | Framework frontend | React/Next.js | Contoh | Vue dan Svelte (perbandingan konsep) |
 
-Untuk database di laptop, pelajar memasang PostgreSQL lewat installer resmi, Docker, atau aplikasi pengelola seperti DBngin. Untuk melihat isi tabel, alat bawaannya adalah **DBeaver Community** (gratis, Apache-2.0, tersedia untuk Windows, macOS, dan Linux), dengan TablePlus sebagai pilihan lain. Dukungan sistem operasi dan harga DBngin serta TablePlus dicek ke situs resminya sebelum materi J8 ditulis.
+Waktu dan cara memasang database:
+
+- **SQL dasar tanpa instalasi.** SQL-001 sampai SQL-004 dicoba di playground PGlite di browser ([ADR 0005](0005-sql-playground-browser.md)), dan tesnya di repo latihan `upskill-sql` dijalankan dengan PGlite untuk Node.js, yang ikut terpasang lewat `npm install`. Pelajar belum memasang server database.
+- **PostgreSQL dipasang di akhir J8.3**, tepat sebelum J7.4, saat aplikasi pertama kali butuh database yang terus hidup dan bisa diakses program lain. SQL-005 sampai SQL-009 dan BE-003 memakai PostgreSQL ini.
+- **Installer resmi adalah cara utama**, karena tersedia untuk Windows, macOS, dan Linux. Panduannya membahas hak admin di Windows dan cara menyimpan password superuser. Docker ditunjukkan di J9 sebagai cara lain, setelah pelajar mengenal Docker. DBngin disebut sebagai pilihan.
+- **Untuk melihat isi tabel**, alat utamanya adalah **DBeaver Community** (gratis, Apache-2.0, tersedia untuk Windows, macOS, dan Linux), dipasang di J8.5 saat pelajar merancang skema dan membaca ERD. Dengan begitu PostgreSQL dan DBeaver tidak masuk di modul yang sama (aturan 3). TablePlus disebut sebagai pilihan.
+- Dukungan sistem operasi dan harga DBngin serta TablePlus, juga kecukupan PGlite untuk Node.js bagi SQL-001 sampai SQL-004, dicek sebelum materi J8 ditulis.
 
 ### Urutan dan ekosistem lain
 
@@ -67,6 +73,7 @@ Untuk database di laptop, pelajar memasang PostgreSQL lewat installer resmi, Doc
 | MySQL sebagai database utama | Sangat umum di proyek PHP dan hosting murah di Indonesia | Kami belum menemukan padanan PGlite yang matang untuk MySQL, sehingga latihan cepat di browser sulit. Perlu dicek ulang bila opsi ini dibuka kembali | PostgreSQL dipakai. Perbedaan MySQL dibahas di J8 |
 | Selalu memakai fitur bawaan lebih dulu (rumusan awal aturan 2) | Pelajar melihat cara kerja di balik alat | Fitur bawaan tidak selalu lebih mudah. Contohnya, `node:http` memaksa pelajar mengurus *stream* dan routing manual, dan pesan error `node:test` kurang ramah dibanding Vitest. Pelajar jadi sibuk dengan detail, bukan konsep | Diganti dengan kriteria "mudah" + coba sekali ke balik layar bila perlu. Fitur bawaan tetap dipilih bila memang lebih jelas, misalnya SQL mentah dan DOM |
 | Mengajarkan banyak alat sekaligus sejak awal | Terlihat lengkap dan "siap kerja" | Pelajar sibuk menghafal alat, konsepnya tertinggal | Bertentangan dengan prinsip konsep dulu |
+| Memasang PostgreSQL di Jalur 0 atau di awal J8 | Semua alat siap sejak awal | Di Jalur 0, alat dipasang tanpa alasan yang terasa dan menambah beban di titik pemula paling mudah berhenti. Di awal J8, instalasi menghalangi pelajar yang baru belajar `SELECT` | Dipasang di akhir J8.3, saat masalahnya terasa |
 | Hanya playground di browser, tanpa instalasi | Hambatan awal paling kecil | Pelajar tidak terbiasa bekerja seperti developer sungguhan | Playground tetap ada sebagai tempat mencoba cepat |
 
 ## Konsekuensi
@@ -84,7 +91,7 @@ Untuk database di laptop, pelajar memasang PostgreSQL lewat installer resmi, Doc
 
 **Yang harus dipantau (pemicu evaluasi ulang):**
 - Data minat pelajar menunjukkan kebutuhan kuat jalur PHP atau Python penuh.
-- Banyak pelajar berhenti di tahap instalasi (J0.3).
+- Banyak pelajar berhenti di tahap instalasi (J0.3 atau pemasangan PostgreSQL di akhir J8.3).
 
 ## Sumber
 
