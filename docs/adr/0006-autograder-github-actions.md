@@ -55,7 +55,7 @@ Pelajar menempelkan URL repo di situs, lalu browser membaca status workflow `ups
 
 - Situs memeriksa **satu kali**, hanya saat pelajar menekan "Klaim selesai", lalu menyimpan hasilnya di browser. Tidak ada pemeriksaan berulang di latar belakang.
 - Bila jatah habis, situs menampilkan **pesan yang ramah** beserta perkiraan waktu coba lagi, dan menegaskan bahwa hasil tes tetap aman di repo pelajar.
-- Angka batas yang pasti dicek di dokumentasi resmi GitHub sebelum Fase 2, lalu dicatat di [04 §5](../04-arsitektur-teknis.md#5-autograder).
+- **Angka batasnya (dicek 2026-12-20): 60 permintaan per jam per alamat IP** untuk permintaan tanpa login. Endpoint daftar workflow run dan daftar job boleh dipanggil tanpa login untuk repo publik, dan `api.github.com` mengizinkan dipanggil dari browser (CORS). Satu klaim butuh **dua permintaan**: run `upskill-grade` terakhir di branch utama, lalu daftar job run itu, yang berisi status setiap challenge. Satu Wi-Fi bersama karena itu cukup untuk sekitar 30 klaim per jam.
 
 ## Alternatif yang dipertimbangkan
 

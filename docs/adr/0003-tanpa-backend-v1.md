@@ -36,10 +36,13 @@ Empat aturan menjaga agar tiga lapis ini tidak membingungkan pelajar:
 
 Lapis C bergantung pada bentuk repo. Karena latihan kecil dikumpulkan dalam satu repo per domain ([ADR 0006](0006-autograder-github-actions.md)), pemulihan cukup membaca beberapa repo, bukan ratusan.
 
-**Belum diverifikasi (dicek sebelum ADR ini diterima):**
-- dukungan dan perilaku `navigator.storage.persist()` di browser utama,
-- apakah browser boleh membaca berkas mentah di repo GitHub publik secara langsung (CORS), dan
-- angka batas GitHub REST API tanpa autentikasi.
+### Hasil verifikasi (2026-12-20)
+
+- **`navigator.storage.persist()`** didukung Chrome 55+, Firefox 57+, dan Safari 15.2+. Firefox menampilkan pop-up izin kepada pengguna. Chrome, Edge, dan Safari memutuskan sendiri tanpa pop-up, berdasarkan riwayat interaksi pengguna dengan situs. Karena itu situs **tidak** memanggilnya pada kunjungan pertama, tetapi pada momen yang bermakna, yaitu saat pelajar menyelesaikan modul pertamanya. Dengan begitu pelajar Firefox tidak disambut pop-up, dan Chrome serta Safari lebih mungkin menyetujuinya.
+- **Penyimpanan persisten hanya melindungi dari penghapusan saat ruang disk penuh.** Data tetap terhapus bila pelajar membersihkan data browser sendiri.
+- **Safari menghapus data buatan skrip**, termasuk localStorage, bila situs tidak disentuh (klik atau ketuk) selama tujuh hari pemakaian browser dan pencegahan pelacakan aktif. MDN tidak menyebut apakah `persist()` mengecualikan situs dari aturan ini. Perilaku ini **diuji di Safari sungguhan di Fase 1**. Sampai terbukti sebaliknya, kita anggap pelajar Safari yang libur seminggu bisa kehilangan data browser. Lapis C dan D tetap memulihkannya.
+- **Membaca berkas mentah di repo GitHub publik** dari browser diperbolehkan: `raw.githubusercontent.com` mengirim `Access-Control-Allow-Origin: *` (dicoba langsung). Berkasnya di-cache sampai 5 menit (`max-age=300`), jadi Pulihkan tepat setelah commit bisa membaca versi lama. Pesan di tombol Pulihkan menyebut hal ini.
+- **Batas GitHub REST API tanpa login** adalah **60 permintaan per jam per alamat IP**. `api.github.com` juga mengizinkan dibaca dari browser (CORS) dan mengirim sisa jatah lewat header `X-RateLimit-Remaining`. Satu repo butuh dua permintaan (run terakhir lalu daftar job-nya, [ADR 0006](0006-autograder-github-actions.md)). Pemulihan sekitar 15 repo memakan kira-kira 31 permintaan, separuh jatah sejam. Karena itu Pulihkan membaca sisa jatah sebelum setiap repo, berhenti dengan rapi bila jatah tidak cukup, menyimpan repo yang sudah terbaca, lalu melanjutkan sisanya saat tombol ditekan lagi.
 
 ## Alternatif yang dipertimbangkan
 
@@ -59,7 +62,8 @@ Lapis C bergantung pada bentuk repo. Karena latihan kecil dikumpulkan dalam satu
 - Pelajar yang tidak pernah mencadangkan lalu membersihkan data browser tetap kehilangan modul, kartu ulasan, dan XP. Hasil challenge-nya bisa dipulihkan dari GitHub.
 - Pindah perangkat butuh langkah Pulihkan, tidak otomatis.
 - Berkas cadangan di repo publik bisa dibaca orang lain.
-- Pemulihan bisa gagal sementara karena batas API GitHub.
+- Pemulihan bisa gagal sementara karena batas API GitHub. Pemulihan banyak repo di jaringan bersama bisa butuh lebih dari satu jam.
+- Pelajar Safari berisiko kehilangan data browser setelah tujuh hari pemakaian browser tanpa membuka Upskill, kecuali uji di Fase 1 membuktikan `persist()` mencegahnya.
 - Klaim lencana tidak bisa diverifikasi oleh server.
 
 **Pemicu evaluasi ulang:** banyak laporan progress yang hilang, permintaan sinkronisasi yang tinggi, atau kebutuhan verifikasi lencana untuk kemitraan.
@@ -71,4 +75,6 @@ Lapis C bergantung pada bentuk repo. Karena latihan kecil dikumpulkan dalam satu
 - GitHub, Rate limits for the REST API: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
 - UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi: <https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022>
 - Supabase, Pricing: <https://supabase.com/pricing>
-- MDN, Storage quotas and eviction criteria: <https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria>
+- MDN, Storage quotas and eviction criteria: <https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria> (dibaca lewat repo `mdn/content`, 2026-12-20)
+- MDN browser-compat-data, `StorageManager.persist`: <https://github.com/mdn/browser-compat-data/blob/main/api/StorageManager.json>
+- GitHub REST API, workflow runs dan workflow jobs ("Anyone with read access to the repository can use this endpoint"): <https://docs.github.com/en/rest/actions/workflow-runs>, <https://docs.github.com/en/rest/actions/workflow-jobs>

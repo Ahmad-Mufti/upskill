@@ -19,7 +19,20 @@ Pelajar perlu mencoba HTML/CSS/JS dengan cepat sambil membaca materi, lalu menda
 - **Tes khusus GitHub:** tes yang butuh keyboard sungguhan (misalnya urutan fokus dengan Tab), perbandingan gambar, atau pemeriksaan jaringan ditandai khusus GitHub. Kode JavaScript di halaman tidak bisa meniru tombol keyboard sungguhan, jadi tes ini hanya berjalan di Playwright. Di playground dan laptop, tes bertanda ini tampil sebagai "⏳ diperiksa di GitHub", bukan ❌.
 - **Peran:** playground adalah tempat **mencoba cepat** dan memberi **umpan balik cepat**. Hasil resmi challenge berasal dari autograder di repo pelajar, yang memakai tes yang sama.
 
-## Alternatif yang dipertimbangkan
+### Uji coba `npm run cek` (2026-12-20)
+
+Prototipe sekitar 40 baris dibuat hanya dengan modul bawaan Node.js 22 (`node:http`, `node:fs`, `node:path`) dan diuji di Linux. Alurnya:
+
+1. Server kecil menyajikan folder challenge di `127.0.0.1` dengan port acak, lalu mencetak alamatnya di terminal.
+2. Saat `index.html` diminta, server menyisipkan runner dan `tests.js` sebelum `</body>`.
+3. Setelah tes selesai, halaman mengirim hasilnya ke server. Server mencetak ✅, ❌, atau ⏳ di terminal, lalu berhenti.
+
+Prototipe ini berhasil: tiga tes lulus dan tes bertanda khusus GitHub tampil sebagai ⏳. Yang masih harus diselesaikan di Fase 2:
+
+- **Membuka browser otomatis** butuh perintah yang berbeda di setiap sistem operasi (`start`, `open`, `xdg-open`). Bila gagal, pelajar cukup membuka alamat yang dicetak di terminal.
+- **Pemeriksaan path** harus diuji di Windows, karena pemisah folder di sana berbeda. Server hanya boleh menyajikan berkas di dalam folder challenge.
+- **Hasil juga ditampilkan di halaman**, bukan hanya di terminal, supaya pelajar tidak perlu berpindah jendela.
+
 
 | Opsi | Kelebihan | Kekurangan | Alasan tidak dipilih |
 |---|---|---|---|
@@ -33,7 +46,7 @@ Pelajar perlu mencoba HTML/CSS/JS dengan cepat sambil membaca materi, lalu menda
 
 **Positif:** aman secara default, ringan, tanpa server, dan hasil tes sama di playground, laptop, dan CI untuk semua tes yang tidak bertanda khusus GitHub, karena berkas tes dan runnernya sama.
 
-**Negatif:** iframe tanpa same-origin tidak bisa memakai localStorage di dalam kode pelajar. Saat FE-012 dan FE-018 dicoba di playground, localStorage diganti **shim di memori** yang disuntikkan ke iframe, dan perbedaannya dijelaskan ke pelajar. Di laptop pelajar, localStorage asli bekerja seperti biasa. Kita juga harus merawat runner sendiri, dan runner itu harus berperilaku sama di iframe, di `npm run cek`, dan di Playwright. Penulis tes harus disiplin memberi penanda khusus GitHub; bila lupa, tes keyboard akan gagal palsu di playground. Pelajar tetap bisa lulus di playground lalu gagal di GitHub karena tes bertanda ⏳, meskipun sudah diberi tahu sebelumnya. Cara kerja `npm run cek` di laptop dibuktikan dulu di Fase 2.
+**Negatif:** iframe tanpa same-origin tidak bisa memakai localStorage di dalam kode pelajar. Saat FE-012 dan FE-018 dicoba di playground, localStorage diganti **shim di memori** yang disuntikkan ke iframe, dan perbedaannya dijelaskan ke pelajar. Di laptop pelajar, localStorage asli bekerja seperti biasa. Kita juga harus merawat runner sendiri, dan runner itu harus berperilaku sama di iframe, di `npm run cek`, dan di Playwright. Penulis tes harus disiplin memberi penanda khusus GitHub; bila lupa, tes keyboard akan gagal palsu di playground. Pelajar tetap bisa lulus di playground lalu gagal di GitHub karena tes bertanda ⏳, meskipun sudah diberi tahu sebelumnya. `npm run cek` baru dibuktikan di Linux (lihat **Uji coba `npm run cek`**). Windows dan macOS diuji saat template `upskill-frontend` dibuat di Fase 2.
 
 **Pemicu evaluasi ulang:** kebutuhan multi-file kompleks (modul ES, aset) → pertimbangkan *service worker* virtual file system; atau banyak laporan hasil playground yang berbeda dari GitHub.
 

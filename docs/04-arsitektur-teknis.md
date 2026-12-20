@@ -167,7 +167,7 @@ Alur `upskill-grade.yml`:
 4. Tulis ringkasan kriteria ✅/❌ ke `$GITHUB_STEP_SUMMARY` dan perbarui badge.
 5. Khusus OPS-005/006: jalankan pemeriksaan URL live (HTTPS valid, header keamanan, health endpoint) terhadap URL yang ditulis pelajar di `upskill.json`.
 
-Klaim di situs v1: pelajar menempelkan URL repo, lalu browser memanggil GitHub REST API publik untuk membaca status workflow `upskill-grade` terakhir. Permintaan tanpa autentikasi ini terkena rate limit, dan hasilnya disimpan lokal. Di v2, verifikasi dipindahkan ke server.
+Klaim di situs v1: pelajar menempelkan URL repo, lalu browser memanggil GitHub REST API publik untuk membaca run `upskill-grade` terakhir dan daftar job-nya (dua permintaan per repo). Permintaan tanpa autentikasi dibatasi **60 per jam per alamat IP** (dicek 2026-12-20), dan hasilnya disimpan lokal. Situs membaca header `X-RateLimit-Remaining` dan `X-RateLimit-Reset` untuk menampilkan perkiraan waktu coba lagi. Di v2, verifikasi dipindahkan ke server.
 
 Workflow rilis menyinkronkan template ke repo template terpisah: `upskill-<domain>` untuk repo latihan (dari `challenges/`) dan `upskill-<id>` untuk repo proyek (dari `templates/`). Dengan begitu sumber kebenarannya tetap satu, yaitu repo utama.
 
