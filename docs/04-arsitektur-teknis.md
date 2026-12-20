@@ -145,20 +145,23 @@ Setiap perubahan skema **wajib** disertai fungsi migrasi `vN → vN+1`. Impor be
 
 ## 5. Autograder
 
-Semua challenge dinilai di repo pelajar ([ADR 0006](adr/0006-autograder-github-actions.md)). Template untuk FE, KMP, dan SQL dibangkitkan otomatis dari folder `challenges/<id>-<slug>/`. Challenge yang butuh lingkungan sungguhan (FW, BE, OPS, SEC, TST, BYO) memakai **template repository** di folder `templates/`:
+Semua challenge dinilai di repo pelajar ([ADR 0006](adr/0006-autograder-github-actions.md)), dalam dua bentuk:
+
+- **Repo latihan** per domain (misalnya `upskill-frontend`), dengan satu folder per challenge. Templatenya dibangkitkan otomatis dari folder `challenges/<id>-<slug>/`.
+- **Repo proyek** untuk challenge yang layak dipamerkan atau butuh lingkungan khusus. Templatenya berada di folder `templates/`:
 
 ```
 templates/be-002-rest-api-todo/
 ├── .devcontainer/devcontainer.json    # Node LTS, Postgres (service), ekstensi VS Code
 ├── .github/workflows/upskill-grade.yml
 ├── src/                               # starter
-├── tests/                             # tes resmi (read-only secara konvensi)
-├── tests.sha256                       # checksum folder tests/
+├── tests/                             # salinan tes untuk dijalankan di laptop
+├── upskill.json                       # id challenge + versi tes yang dikunci
 └── README.md                          # brief singkat + tautan ke halaman challenge
 ```
 
 Alur `upskill-grade.yml`:
-1. Verifikasi `tests.sha256`. Jika tes diubah, penilaian gagal dengan pesan yang jelas.
+1. Unduh tes resmi dari repo Upskill sesuai id dan versi di `upskill.json`. Salinan `tests/` milik pelajar tidak dipakai. Di repo latihan, langkah 1–4 dijalankan sebagai satu job untuk setiap folder challenge.
 2. Siapkan service (Postgres/Redis) bila perlu.
 3. Jalankan `npm ci && npm test -- --reporter=json`.
 4. Tulis ringkasan kriteria ✅/❌ ke `$GITHUB_STEP_SUMMARY` dan perbarui badge.
@@ -166,7 +169,7 @@ Alur `upskill-grade.yml`:
 
 Klaim di situs v1: pelajar menempelkan URL repo, lalu browser memanggil GitHub REST API publik untuk membaca status workflow `upskill-grade` terakhir. Permintaan tanpa autentikasi ini terkena rate limit, dan hasilnya disimpan lokal. Di v2, verifikasi dipindahkan ke server.
 
-Workflow rilis menyinkronkan template challenge dari folder `templates/` di repo utama ke repo template terpisah (`upskill-<id>`). Dengan begitu sumber kebenarannya tetap satu, yaitu repo utama.
+Workflow rilis menyinkronkan template ke repo template terpisah: `upskill-<domain>` untuk repo latihan (dari `challenges/`) dan `upskill-<id>` untuk repo proyek (dari `templates/`). Dengan begitu sumber kebenarannya tetap satu, yaitu repo utama.
 
 ## 6. Playground
 

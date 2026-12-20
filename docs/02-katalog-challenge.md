@@ -39,7 +39,7 @@ challenges/fe-001-kartu-profil/
 └── design/          # desktop.png, mobile.png (FE/KMP; di-render otomatis dari solution/)
 ```
 
-Untuk challenge yang memakai autograder (FW/BE/OPS/SEC/TST/BYO), folder `starter/` dipublikasikan sebagai **template repository**. Pelajar menekan "Use this template", mengerjakannya di lokal atau Codespaces, lalu GitHub Actions di repo mereka menjalankan tes yang sama dengan `tests/`. Lihat [04-arsitektur-teknis](04-arsitektur-teknis.md#5-autograder).
+Semua challenge dikerjakan di repo GitHub pelajar, dalam dua bentuk ([ADR 0006](adr/0006-autograder-github-actions.md)). Latihan kecil masuk **repo latihan** per domain, misalnya `upskill-frontend`, sebagai satu folder per challenge. Challenge yang layak dipamerkan atau butuh lingkungan khusus mendapat **repo proyek** sendiri lewat "Use this template". Pelajar mengerjakannya di laptop atau Codespaces, lalu GitHub Actions di repo mereka menjalankan tes resmi dari `tests/`. Lihat [04-arsitektur-teknis](04-arsitektur-teknis.md#5-autograder).
 
 ## 3. Katalog
 

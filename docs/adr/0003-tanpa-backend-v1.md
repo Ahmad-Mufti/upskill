@@ -34,7 +34,7 @@ Empat aturan menjaga agar tiga lapis ini tidak membingungkan pelajar:
 3. **Berkas cadangan berisi data seminimal mungkin:** tanggal tanpa jam, dan tanpa kode playground. Sebelum meng-commit, pelajar diberi tahu bahwa berkas ini bisa dibaca siapa saja di repo publik.
 4. **Cadangan bersifat pilihan.** Situs mengingatkan pelajar pada momen yang wajar, misalnya setelah mendapat lencana, dan menampilkan tanggal cadangan terakhir. Tidak ada pop-up berkala.
 
-Lapis C bergantung pada bentuk repo latihan. Jika setiap challenge punya repo sendiri, pemulihan butuh ratusan permintaan ke GitHub API dan mudah terkena batasnya. Keputusan bentuk repo (ADR 0006) harus memperhitungkan hal ini.
+Lapis C bergantung pada bentuk repo. Karena latihan kecil dikumpulkan dalam satu repo per domain ([ADR 0006](0006-autograder-github-actions.md)), pemulihan cukup membaca beberapa repo, bukan ratusan.
 
 **Belum diverifikasi (dicek sebelum ADR ini diterima):**
 - dukungan dan perilaku `navigator.storage.persist()` di browser utama,

@@ -73,7 +73,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 - [ ] Halaman memuat:
   - brief, user story, spesifikasi desain (token + gambar desktop/mobile), dan kriteria penerimaan
   - tombol **Unduh starter** (.zip dibuat saat build)
-  - tombol **Pakai template** untuk mengerjakan challenge di laptop sendiri (semua domain)
+  - petunjuk mengerjakan di laptop sendiri (semua domain): untuk challenge di repo latihan, cara menyalin starter ke repo latihan domainnya, beserta tombol untuk membuat repo latihan bila belum punya; untuk repo proyek, tombol **Pakai template**
   - tombol **Coba di Playground** untuk mencoba cepat (FE/KMP/SQL)
 - [ ] **Hints bertahap**: hint dibuka satu per satu, dan jumlah hint yang dibuka tercatat di progress.
 - [ ] **Solusi terkunci**: solusi baru terbuka setelah pelajar menekan "Saya sudah mencoba" lalu mengonfirmasi. Solusi selalu disertai SOLUSI.md.
@@ -110,10 +110,10 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 **User story:** Sebagai pelajar, saya ingin mengerjakan challenge di laptop sendiri (atau Codespaces) dan tetap mendapat penilaian otomatis.
 
 **Kriteria penerimaan:**
-- [ ] Setiap challenge di semua domain punya **template repository**. Challenge FW/BE/OPS/SEC/TST/BYO juga dilengkapi devcontainer ([ADR 0006](adr/0006-autograder-github-actions.md)).
-- [ ] Workflow `upskill-grade.yml` menjalankan tes di repo pelajar setiap kali ada push, lalu menulis ringkasan hasil di *job summary* dan memasang badge.
-- [ ] Tes di template **tidak boleh diubah** pelajar: workflow memverifikasi checksum folder `tests/`.
-- [ ] Hasil bisa diklaim di Upskill dengan menempelkan URL repo. v1 memverifikasinya lewat GitHub API publik (status workflow terakhir). Penyimpanannya tetap lokal.
+- [ ] Ada dua bentuk template ([ADR 0006](adr/0006-autograder-github-actions.md)): **repo latihan** per domain (satu folder per challenge) dan **repo proyek** untuk challenge yang layak dipamerkan atau butuh lingkungan khusus. Repo yang butuh lingkungan server dilengkapi devcontainer.
+- [ ] Workflow `upskill-grade.yml` menjalankan tes di repo pelajar setiap kali ada push, lalu menulis ringkasan hasil di *job summary* dan memasang badge. Di repo latihan, setiap folder challenge dinilai sebagai job tersendiri.
+- [ ] Workflow mengambil **tes resmi dari repo Upskill** dengan versi yang dikunci per challenge. Salinan `tests/` di repo pelajar tidak dipakai untuk menilai.
+- [ ] Hasil bisa diklaim di Upskill dengan menempelkan URL repo. Untuk repo latihan, satu klaim membaca status semua challenge di dalamnya. v1 memverifikasinya lewat GitHub API publik (status workflow terakhir). Penyimpanannya tetap lokal.
 - [ ] Pemeriksaan dilakukan sekali, hanya saat pelajar menekan "Klaim selesai". Bila batas API GitHub tercapai, situs menampilkan pesan yang ramah dan perkiraan waktu coba lagi.
 
 ### F08. Galeri Komponen 1:1
