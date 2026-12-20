@@ -177,7 +177,8 @@ Workflow rilis menyinkronkan template ke repo template terpisah: `upskill-<domai
 
 - **Isolasi:** pratinjau di `<iframe sandbox="allow-scripts allow-modals">` dengan `srcdoc`. Tidak ada `allow-same-origin`, sehingga kode pelajar tidak bisa membaca localStorage situs.
 - **Komunikasi:** skrip *bridge* disisipkan ke `srcdoc` untuk meneruskan `console.*`, `error`, dan `unhandledrejection` lewat `postMessage`. Origin dan bentuk pesan divalidasi di sisi induk.
-- **Test runner:** `tests.js` dijalankan di dalam iframe dengan API mini (`test(nama, fn)`, `expect(x).toBe…`, helper DOM `$`, `press(key)`, `tab()`, `contrast(el)`), lalu hasilnya dikirim ke induk.
+- **Test runner:** `tests.js` dijalankan di dalam iframe dengan API mini (`test(nama, fn)`, `expect(x).toBe…`, helper DOM `$`, `contrast(el)`), lalu hasilnya dikirim ke induk. Runner yang sama dipakai oleh `npm run cek` di laptop dan oleh Playwright di CI ([ADR 0004](adr/0004-playground-iframe-codemirror.md)).
+- **Tes khusus GitHub:** tes yang butuh keyboard sungguhan (`press(key)`, `tab()`), perbandingan gambar, atau jaringan ditandai, misalnya `test(nama, fn, { hanya: 'ci' })`. Di playground dan `npm run cek`, tes ini dilewati dan tampil sebagai "⏳ diperiksa di GitHub".
 - **Batas waktu:** setiap tes punya timeout 3 detik. Jika kode pelajar membuat loop tak berujung, playground membuat ulang iframe.
 - **Berbagi:** state dikompresi dengan `CompressionStream('deflate-raw')` + base64url ke dalam fragment URL.
 

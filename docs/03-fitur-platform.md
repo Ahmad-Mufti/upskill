@@ -90,7 +90,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 - [ ] Panel console menangkap `console.*` dan error dari iframe lewat `postMessage`.
 - [ ] Pekerjaan tersimpan otomatis per challenge di localStorage. Ada tombol **Reset ke starter**.
 - [ ] Hasil bisa **dibagikan lewat URL**: kode dikompresi ke hash URL, tanpa server.
-- [ ] Tombol **Cek Jawaban** menjalankan `tests.js` di dalam iframe, lalu menampilkan daftar kriteria ✅/❌ dengan pesan berbahasa Indonesia. Ini umpan balik cepat. Hasil resmi challenge berasal dari autograder di repo pelajar (F07).
+- [ ] Tombol **Cek Jawaban** menjalankan `tests.js` di dalam iframe, lalu menampilkan daftar kriteria ✅/❌ dengan pesan berbahasa Indonesia. Tes yang hanya bisa diperiksa di GitHub tampil sebagai ⏳, beserta jumlahnya. Ini umpan balik cepat. Hasil resmi challenge berasal dari autograder di repo pelajar (F07).
 - [ ] Ada mode **tampilan berdampingan**: penjelasan di kiri, editor di kanan (ala learnhypersheets/Scrimba).
 - [ ] Editor bisa dipakai sepenuhnya dengan keyboard. Tab tidak menjebak fokus: tekan Esc lalu Tab untuk keluar dari editor.
 
