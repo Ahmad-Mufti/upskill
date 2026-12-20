@@ -1,7 +1,7 @@
 # ADR 0003: Jalankan v1 tanpa backend sendiri; simpan progress di localStorage
 
 - **Status:** Diusulkan
-- **Tanggal:** 2026-12-12
+- **Tanggal:** 2026-12-12 (direvisi 2026-12-20)
 
 ## Konteks
 
@@ -17,11 +17,14 @@ v1 adalah **situs statis**:
 
 Backend dibangun di v2 sebagai capstone resmi ([10-capstone](../10-capstone-end-to-end.md)).
 
+**Cakupan "tanpa backend".** Yang tidak punya server adalah **situs Upskill**. Pelajar tetap belajar dan membangun backend di J7–J9, di laptop masing-masing atau di Codespaces. Hasil challenge dikirim lewat repo GitHub pelajar ([ADR 0006](0006-autograder-github-actions.md)), sehingga v1 tidak membutuhkan server, akun, atau database milik Upskill. Situs cukup di-host secara statis di GitHub Pages.
+
 ## Alternatif yang dipertimbangkan
 
 | Opsi | Kelebihan | Kekurangan | Alasan tidak dipilih |
 |---|---|---|---|
 | BaaS (Supabase/Firebase) sejak v1 | Akun cepat tersedia | Data pribadi → kewajiban UU PDP, biaya, vendor lock-in sebelum produk terbukti | Ditunda ke v2 |
+| Login dan unggah hasil challenge di situs Upskill sejak v1 | Hasil terkumpul di satu tempat, bisa dikomentari | Butuh server, database, akun, biaya bulanan, dan kewajiban UU PDP | Pengiriman lewat repo GitHub sudah cukup untuk v1. Fitur ini tetap di v2 (F24) |
 | IndexedDB | Kapasitas besar | API lebih rumit | localStorage cukup untuk v1. Pindah ke IndexedDB jika data playground membesar |
 
 ## Konsekuensi

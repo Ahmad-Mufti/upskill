@@ -10,7 +10,7 @@ Estimasi waktu di bawah mengasumsikan 1 developer utama yang dibantu AI, sekitar
 |---|---|---|---|---|
 | **0** | **Blueprint** | Seluruh dokumen `docs/` (dokumen ini) disetujui pemilik | — | 1–2 minggu |
 | 1 | Fondasi situs | Scaffold Astro, Upskill UI (token + fondasi), layout, navigasi, tema, content collections, progress store, CI/CD, README/CONTRIBUTING/LICENSE, `.mcp.json`, skill proyek awal | 0 | 3–4 minggu |
-| 2 | Mesin challenge | Katalog + filter, halaman detail, hints, solusi terkunci, zip starter, render desain, validasi challenge, 3 challenge contoh (FE-001, FE-009, FE-018) | 1 | 3 minggu |
+| 2 | Mesin challenge | Katalog + filter, halaman detail, hints, solusi terkunci, zip starter, render desain, validasi challenge, 3 challenge contoh (FE-001, FE-009, FE-018) beserta template repo dan autograder-nya | 1 | 3 minggu |
 | 3 | Playground FE + SQL | Playground CodeMirror + iframe + console + Cek Jawaban + share URL; SQL playground PGlite + pembanding hasil | 2 | 4 minggu |
 | 4 | Konten frontend | 28 challenge FE sisanya, artikel J1–J3, mini-game Flexbox/Grid/Selector, Lencana, Discussions | 3 | 8–10 minggu |
 | 5 | Komponen 1:1 | Galeri, spesifikasi 20 komponen v1, KMP tingkat 1–2, pipeline visual regression | 1, 3 | 6–8 minggu |
@@ -34,6 +34,7 @@ Prinsip: **rilis bertahap.** Situs boleh dipublikasikan sejak Fase 2 dengan labe
 - [ ] Halaman beranda, jalur, artikel contoh, dan glosarium lolos axe dengan Lighthouse ≥ 95.
 - [ ] Store progress punya tes unit, termasuk migrasi skema.
 - [ ] Skill `buat-challenge` dan `tulis-artikel` sudah dibuat dan dicoba.
+- [ ] Situs sudah diuji coba oleh 3–5 pemula, dan temuan yang membuat mereka bingung, bosan, atau terganggu sudah diperbaiki.
 
 ### Fase 2 — Mesin challenge
 - [ ] `validate:challenges` memverifikasi bahwa solusi lulus semua tes dan starter gagal sebagian.

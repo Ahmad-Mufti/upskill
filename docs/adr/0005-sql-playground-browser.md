@@ -1,7 +1,7 @@
 # ADR 0005: Jalankan SQL playground di browser dengan PGlite
 
 - **Status:** Diusulkan
-- **Tanggal:** 2026-12-12
+- **Tanggal:** 2026-12-12 (direvisi 2026-12-20)
 
 ## Konteks
 
@@ -10,6 +10,8 @@ Jalur Database (J8) butuh latihan SQL yang langsung bisa dijalankan pemula, tanp
 ## Keputusan
 
 Kita memakai **PGlite** (build WASM dari PostgreSQL oleh ElectricSQL). Lisensinya ganda, Apache-2.0 atau PostgreSQL License, dan perubahan pada sumber Postgres memakai PostgreSQL License. PGlite dijalankan di **Web Worker** dan dimuat **lazy** hanya di halaman SQL.
+
+Perannya adalah tempat **mencoba cepat** dan berlatih konsep di J8.1–J8.7. Pelajar juga memasang PostgreSQL di laptop sendiri ([ADR 0002](0002-js-ts-end-to-end.md) aturan 4), dan hasil resmi challenge SQL dinilai di repo pelajar ([ADR 0006](0006-autograder-github-actions.md)).
 
 ## Alternatif yang dipertimbangkan
 

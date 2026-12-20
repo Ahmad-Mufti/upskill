@@ -1,45 +1,93 @@
 # ADR 0002: Gunakan JavaScript → TypeScript sebagai bahasa end-to-end
 
 - **Status:** Diusulkan
-- **Tanggal:** 2026-12-12
+- **Tanggal:** 2026-12-12 (direvisi 2026-12-20)
 
 ## Konteks
 
 Profil lulusan Upskill adalah **satu orang mampu membangun aplikasi end-to-end**. Pemula punya waktu dan energi terbatas. Setiap bahasa tambahan berarti sintaks, ekosistem, dan alat baru yang harus dipelajari.
 
+Pemilik menetapkan dua arah tambahan:
+
+- **Alat tidak boleh memberatkan pelajar.** Yang dikejar adalah pemahaman konsep yang bisa dibawa ke bahasa dan arsitektur mana pun, bukan hafalan cara memakai alat.
+- **Pelajar bekerja di laptop sendiri.** Mereka belajar di Upskill, mencoba di laptop, mengerjakan challenge di laptop, lalu mengirim hasilnya ke Upskill lewat repo GitHub ([ADR 0006](0006-autograder-github-actions.md)).
+
 ## Keputusan
 
-Jalur utama memakai **satu bahasa dari browser sampai server**: JavaScript, lalu TypeScript mulai J6. Stack backend default:
+### Prinsip: konsep dulu, alat kedua
 
-- Node.js LTS
-- Hono (Express disebut sebagai pembanding)
-- PostgreSQL
-- Drizzle ORM (Prisma sebagai pembanding)
-- Zod untuk validasi
-- Vitest dan Playwright untuk testing
-- Framework kerja frontend: React/Next.js (Vue dan Svelte sebagai perbandingan konsep)
+Alat diperlakukan sebagai **contoh penerapan konsep**. Enam aturan berikut berlaku untuk seluruh materi dan challenge:
 
-Ekosistem lain (Python/FastAPI-Django, Go, PHP/Laravel) dibahas di **lampiran jalur alternatif**, berupa pemetaan konsep J7–J8.
+1. **Masalah dulu, alat kemudian.** Setiap alat diperkenalkan dengan urutan: masalah yang ingin diselesaikan, penyelesaian secara manual, lalu alatnya. Contohnya, pelajar membuat server dengan modul bawaan `node:http` sebelum memakai Hono, dan menulis SQL mentah sebelum memakai Drizzle.
+2. **Bawaan dulu, tambahan belakangan.** Fitur browser, modul bawaan Node.js, dan SQL dipakai lebih dulu. Pustaka tambahan (ORM, validasi, framework) masuk setelah konsepnya dipahami.
+3. **Paling banyak satu alat baru per modul.**
+4. **Laptop pelajar adalah tempat kerja utama.** Sejak Jalur 0, pelajar memasang editor, Node.js, Git, dan database di laptop sendiri, dengan panduan langkah demi langkah untuk Windows, macOS, dan Linux, dan hanya memakai alat gratis. Playground di browser menjadi tempat mencoba cepat sambil membaca ([ADR 0004](0004-playground-iframe-codemirror.md), [ADR 0005](0005-sql-playground-browser.md)). GitHub Codespaces menjadi cadangan bagi pelajar yang laptopnya terbatas.
+5. **Tes menilai perilaku, bukan alat.** Autograder memeriksa perilaku, misalnya respons HTTP, isi halaman, atau hasil query. Solusi yang memakai alat lain (Express, Laravel, Go, dan sebagainya) tetap lulus selama perilakunya benar.
+6. **Tidak menghafal.** Setiap alat punya lembar contekan satu halaman (F17). Kuis menanyakan alasan dan akibat ("kenapa" dan "apa yang terjadi"), bukan nama fungsi.
+
+### Bahasa dan alat
+
+Jalur utama memakai **satu bahasa dari browser sampai server**: JavaScript, lalu TypeScript mulai J6. Alat dibagi menjadi dua sifat:
+
+- **Dasar:** dipakai di semua latihan dan wajib dipahami.
+- **Contoh:** dipakai di materi sebagai contoh penerapan konsep. Pelajar boleh menggantinya selama tes perilaku tetap lulus.
+
+| Peran | Alat Upskill | Sifat | Pembanding atau alternatif |
+|---|---|---|---|
+| Runtime server | Node.js LTS | Dasar | — |
+| Database | PostgreSQL | Dasar | MySQL, lewat kotak "Di MySQL berbeda" di J8 |
+| Tes unit | Vitest | Dasar | Test runner bawaan Node.js (`node:test`) |
+| Tes end-to-end | Playwright (mulai J11) | Dasar | — |
+| Framework backend | Hono | Contoh | Express |
+| Akses database | Drizzle ORM, setelah SQL mentah | Contoh | Prisma |
+| Validasi data | Zod | Contoh | Validasi manual |
+| Framework frontend | React/Next.js | Contoh | Vue dan Svelte (perbandingan konsep) |
+
+Untuk database di laptop, pelajar memasang PostgreSQL lewat installer resmi, Docker, atau aplikasi pengelola seperti DBngin. Untuk melihat isi tabel, alat bawaannya adalah **DBeaver Community** (gratis, Apache-2.0, tersedia untuk Windows, macOS, dan Linux), dengan TablePlus sebagai pilihan lain. Dukungan sistem operasi dan harga DBngin serta TablePlus dicek ke situs resminya sebelum materi J8 ditulis.
+
+### Urutan dan ekosistem lain
+
+- SQL dasar (J8.1–J8.3) diselesaikan sebelum J7.4 (API + database), supaya pelajar memahami SQL sebelum memakai ORM.
+- Artikel J7–J8 memuat kotak **"Di ekosistem lain"** yang menunjukkan konsep yang sama di Python (FastAPI/Django), Go, dan PHP (Laravel).
+- Pemetaan konsep yang lebih lengkap tetap ada di **lampiran jalur alternatif**.
 
 ## Alternatif yang dipertimbangkan
 
 | Opsi | Kelebihan | Kekurangan | Alasan tidak dipilih |
 |---|---|---|---|
-| Python di backend | Mudah dibaca, populer untuk data/AI | Dua bahasa untuk pemula | Menambah beban kognitif. Tetap ada di lampiran |
+| Python di backend | Mudah dibaca, populer untuk data/AI | Dua bahasa untuk pemula | Menambah beban kognitif. Tetap ada di lampiran dan kotak "Di ekosistem lain" |
 | PHP/Laravel | Sangat populer di pasar kerja Indonesia, hosting murah | Dua bahasa | Tetap ada di lampiran. Bisa jadi jalur alternatif penuh di masa depan |
 | Go | Performa dan kesederhanaan deploy | Dua bahasa, ekosistem web lebih kecil untuk pemula | Lebih cocok sebagai jalur lanjutan |
+| MySQL sebagai database utama | Sangat umum di proyek PHP dan hosting murah di Indonesia | Kami belum menemukan padanan PGlite yang matang untuk MySQL, sehingga latihan cepat di browser sulit. Perlu dicek ulang bila opsi ini dibuka kembali | PostgreSQL dipakai. Perbedaan MySQL dibahas di J8 |
+| Mengajarkan banyak alat sekaligus sejak awal | Terlihat lengkap dan "siap kerja" | Pelajar sibuk menghafal alat, konsepnya tertinggal | Bertentangan dengan prinsip konsep dulu |
+| Hanya playground di browser, tanpa instalasi | Hambatan awal paling kecil | Pelajar tidak terbiasa bekerja seperti developer sungguhan | Playground tetap ada sebagai tempat mencoba cepat |
 
 ## Konsekuensi
 
-**Positif:** satu bahasa, berbagi tipe antara frontend dan backend, alat tes yang sama, dan transisi mulus ke Next.js.
+**Positif:**
+- Satu bahasa, berbagi tipe antara frontend dan backend, alat tes yang sama, dan transisi mulus ke Next.js.
+- Konsep yang dipelajari (HTTP, SQL, autentikasi, caching, dan lainnya) bisa dibawa ke bahasa dan arsitektur lain.
+- Pelajar terbiasa bekerja di laptop sendiri dengan Git dan repo, dan repo itu sekaligus menjadi portofolio.
 
-**Negatif:** lowongan kerja PHP/Laravel di Indonesia tetap banyak, jadi lampiran harus cukup kuat. Ekosistem npm juga punya risiko *supply chain*, yang kita jadikan materi di J10.5.
+**Negatif / biaya:**
+- Lowongan kerja PHP/Laravel di Indonesia tetap banyak, jadi lampiran dan kotak "Di ekosistem lain" harus cukup kuat.
+- Ekosistem npm punya risiko *supply chain*, yang kita jadikan materi di J10.5.
+- Instalasi di laptop bisa menghambat pemula. Ini dikurangi dengan panduan per sistem operasi, playground untuk mencoba cepat, dan Codespaces sebagai cadangan.
+- Penulisan materi lebih lama karena setiap alat butuh langkah manual, lembar contekan, dan kotak "Di ekosistem lain".
 
-**Pemicu evaluasi ulang:** data minat pelajar menunjukkan kebutuhan kuat jalur PHP atau Python penuh.
+**Yang harus dipantau (pemicu evaluasi ulang):**
+- Data minat pelajar menunjukkan kebutuhan kuat jalur PHP atau Python penuh.
+- Banyak pelajar berhenti di tahap instalasi (J0.3).
 
 ## Sumber
 
 - Node.js: <https://nodejs.org/en/learn>
+- Node.js, modul `http`: <https://nodejs.org/api/http.html>
+- Node.js, test runner bawaan: <https://nodejs.org/api/test.html>
 - TypeScript Handbook: <https://www.typescriptlang.org/docs/handbook/intro.html>
 - Hono: <https://hono.dev/>
 - Drizzle ORM: <https://orm.drizzle.team/>
+- PGlite: <https://github.com/electric-sql/pglite>
+- PostgreSQL, unduhan resmi: <https://www.postgresql.org/download/>
+- DBeaver Community (Apache-2.0): <https://github.com/dbeaver/dbeaver>
+- GitHub Codespaces: <https://docs.github.com/en/codespaces/overview>
