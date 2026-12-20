@@ -27,6 +27,32 @@ Aturan nama: huruf kecil, kata dipisah tanda hubung, ringkas, dan tanpa tanggal.
 - Pesan commit dalam Bahasa Indonesia, berbentuk kalimat perintah yang ringkas. Contoh: `Tambah spesifikasi komponen Dialog`.
 - Satu commit untuk satu kelompok perubahan yang logis.
 - Jangan mengomit secret atau berkas yang dihasilkan otomatis.
+- Setiap commit ditandatangani dengan DCO (lihat bagian berikut).
+
+## Tanda tangan DCO
+
+Upskill menerima kontribusi dengan *Developer Certificate of Origin* (DCO), bukan perjanjian kontributor (CLA), sesuai [ADR 0009](docs/adr/0009-lisensi.md). DCO adalah pernyataan singkat bahwa kamu berhak mengirimkan perubahan itu dengan lisensi repository ini. Teks lengkapnya ada di <https://developercertificate.org/>.
+
+Caranya, tambahkan `-s` setiap kali membuat commit:
+
+```bash
+git commit -s -m "Tambah spesifikasi komponen Dialog"
+```
+
+Git akan menambahkan baris `Signed-off-by: Nama Kamu <email@kamu>` di akhir pesan commit. Email di baris itu harus sama dengan email penulis commit. Kalau tidak ingin email pribadimu terlihat publik, pakai alamat *noreply* dari GitHub (Settings → Emails) sebagai `user.email` di Git.
+
+CI menjalankan pemeriksaan `Periksa DCO` di setiap PR. Kalau ada commit yang lupa ditandatangani:
+
+- untuk commit terakhir: `git commit --amend --no-edit -s`;
+- untuk semua commit di branch kerja: `git rebase --signoff origin/main`;
+- lalu push ulang branch kerja dengan `git push --force-with-lease`. Force-push hanya boleh ke branch kerjamu sendiri, tidak pernah ke `main`.
+
+Pengecualian, hanya untuk PR dari branch di repository ini:
+
+- **Dependabot:** bot tidak bisa memberi pernyataan DCO.
+- **Commit sesi AI** (penulis `noreply@anthropic.com`): AI tidak bisa memberi pernyataan hukum, dan tidak boleh menandatangani atas nama siapa pun. Pemilik yang meminta perubahan itu bertanggung jawab atasnya, dan menambahkan baris `Signed-off-by` miliknya di pesan commit saat *squash merge*.
+
+PR dari fork tidak mendapat pengecualian ini.
 
 ## Pull request
 
