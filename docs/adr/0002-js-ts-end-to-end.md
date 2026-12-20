@@ -27,7 +27,7 @@ Alat diperlakukan sebagai **contoh penerapan konsep**. Enam aturan berikut berla
 
    Bila ragu di antara dua pilihan, keduanya diuji pada 3–5 pemula, seperti uji coba di [ADR 0001](0001-astro-mdx.md).
 3. **Paling banyak satu kebutuhan baru per modul.** Alat yang melayani satu kebutuhan dihitung sebagai satu paket, asalkan alat pendampingnya hanya membantu memakai alat utama dan tidak membawa konsep baru sendiri. Contohnya, PostgreSQL bersama DBeaver untuk melihat isi tabel.
-4. **Laptop pelajar adalah tempat kerja utama.** Pelajar memasang alat di laptop sendiri tepat saat alat itu dibutuhkan: editor, Node.js, dan Git di Jalur 0, lalu PostgreSQL di akhir J8.3, sebelum J7.4. Setiap alat disertai panduan langkah demi langkah untuk Windows, macOS, dan Linux, dan hanya memakai alat gratis. Playground di browser menjadi tempat mencoba cepat sambil membaca ([ADR 0004](0004-playground-iframe-codemirror.md), [ADR 0005](0005-sql-playground-browser.md)). GitHub Codespaces menjadi cadangan bagi pelajar yang laptopnya terbatas.
+4. **Laptop pelajar adalah tempat kerja utama.** Pelajar memasang alat di laptop sendiri tepat saat alat itu dibutuhkan: editor, Node.js, dan Git di Jalur 0, lalu PostgreSQL di akhir J8.3, sebelum J7.5. Setiap alat disertai panduan langkah demi langkah untuk Windows, macOS, dan Linux, dan hanya memakai alat gratis. Playground di browser menjadi tempat mencoba cepat sambil membaca ([ADR 0004](0004-playground-iframe-codemirror.md), [ADR 0005](0005-sql-playground-browser.md)). GitHub Codespaces menjadi cadangan bagi pelajar yang laptopnya terbatas.
 5. **Tes menilai perilaku, bukan alat.** Autograder memeriksa perilaku, misalnya respons HTTP, isi halaman, atau hasil query. Solusi yang memakai alat lain (Express, Laravel, Go, dan sebagainya) tetap lulus selama perilakunya benar.
 6. **Tidak menghafal.** Setiap alat punya lembar contekan satu halaman (F17). Kuis menanyakan alasan dan akibat ("kenapa" dan "apa yang terjadi"), bukan nama fungsi.
 
@@ -52,14 +52,14 @@ Jalur utama memakai **satu bahasa dari browser sampai server**: JavaScript, lalu
 Waktu dan cara memasang database:
 
 - **SQL dasar tanpa instalasi.** SQL-001 sampai SQL-004 dicoba di playground PGlite di browser ([ADR 0005](0005-sql-playground-browser.md)), dan tesnya di repo latihan `upskill-sql` dijalankan dengan PGlite untuk Node.js, yang ikut terpasang lewat `npm install`. Pelajar belum memasang server database.
-- **PostgreSQL dipasang di akhir J8.3**, tepat sebelum J7.4, saat aplikasi pertama kali butuh database yang terus hidup dan bisa diakses program lain. SQL-005 sampai SQL-009 dan BE-003 memakai PostgreSQL ini.
+- **PostgreSQL dipasang di akhir J8.3**, tepat sebelum J7.5, saat aplikasi pertama kali butuh database yang terus hidup dan bisa diakses program lain. SQL-005 sampai SQL-009 dan BE-003 memakai PostgreSQL ini.
 - **Installer resmi adalah cara utama**, karena tersedia untuk Windows, macOS, dan Linux. Panduannya membahas hak admin di Windows dan cara menyimpan password superuser. Docker ditunjukkan di J9 sebagai cara lain, setelah pelajar mengenal Docker. DBngin disebut sebagai pilihan.
 - **Untuk melihat isi tabel**, alat utamanya adalah **DBeaver Community** (gratis, Apache-2.0, tersedia untuk Windows, macOS, dan Linux), dipasang bersama PostgreSQL di akhir J8.3 sebagai satu paket (aturan 3). TablePlus disebut sebagai pilihan.
 - Dukungan sistem operasi dan harga DBngin serta TablePlus, juga kecukupan PGlite untuk Node.js bagi SQL-001 sampai SQL-004, dicek sebelum materi J8 ditulis.
 
 ### Urutan dan ekosistem lain
 
-- SQL dasar (J8.1–J8.3) diselesaikan sebelum J7.4 (API + database), supaya pelajar memahami SQL sebelum memakai ORM.
+- SQL dasar (J8.1–J8.3) diselesaikan sebelum J7.5 (API + database), supaya pelajar memahami SQL sebelum memakai ORM.
 - Artikel J7–J8 memuat kotak **"Di ekosistem lain"** yang menunjukkan konsep yang sama di Python (FastAPI/Django), Go, dan PHP (Laravel).
 - Pemetaan konsep yang lebih lengkap tetap ada di **lampiran jalur alternatif**.
 

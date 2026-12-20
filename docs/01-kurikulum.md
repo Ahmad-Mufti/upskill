@@ -167,24 +167,25 @@ Tujuan: pelajar siap bekerja seperti developer sungguhan sejak hari pertama.
 
 Bahasa utama: **TypeScript di Node.js**, sesuai [ADR 0002](adr/0002-js-ts-end-to-end.md). Setiap alat diperkenalkan dengan urutan masalah → cara manual → alat, misalnya SQL mentah sebelum Drizzle. Alat yang menyembunyikan konsep inti didahului satu latihan kecil "coba sekali ke balik layar", misalnya satu endpoint dengan `node:http` sebelum Hono (ADR 0002 aturan 2).
 
-Prasyarat J7.4: SQL dasar (J8.1–J8.3) sudah selesai dan PostgreSQL sudah terpasang di laptop, supaya pelajar memahami SQL sebelum memakai ORM.
+Prasyarat J7.5: SQL dasar (J8.1–J8.3) sudah selesai dan PostgreSQL sudah terpasang di laptop, supaya pelajar memahami SQL sebelum memakai ORM.
 
 | ID | Modul | Capaian | Materi | Challenge | Status |
 |---|---|---|---|---|---|
 | J7.1 | HTTP mendalam | Memahami siklus request-response, header, caching, CORS, dan cookie | 📖 HTTP untuk backend | BE-001 | v1 |
 | J7.2 | Node.js | Memahami runtime, modul, stream, event loop di server, dan process | 📖 Node.js dasar | BE-001 | v1 |
-| J7.3 | REST API | Mendesain resource, status code, validasi (Zod), dan format error yang konsisten | 📖 Mendesain REST API | BE-002, BE-007 | v1 |
-| J7.4 | API + database | Memakai lapisan data, ORM/query builder, dan pola repository | 📖 Menghubungkan API & DB | BE-003 | v1 |
-| J7.5 | Autentikasi | Membandingkan session dan token, lalu menerapkan hashing password, cookie aman, dan OAuth | 📖 Autentikasi yang benar | BE-004, BE-013 | v1 |
-| J7.6 | Otorisasi | Menerapkan RBAC/ABAC dan mencegah IDOR | 📖 Siapa boleh apa? | BE-005 | v1 |
-| J7.7 | File & media | Mengunggah file, memakai object storage, presigned URL, dan memproses gambar | 📖 Upload yang aman | BE-006 | lanjut |
-| J7.8 | Background job & antrian | Memakai queue, retry, idempotensi, dan cron | 📖 Pekerjaan di belakang layar | BE-010 | lanjut |
-| J7.9 | Realtime | Membandingkan WebSocket, SSE, dan polling | 📖 Realtime dasar | BE-011 | lanjut |
-| J7.10 | Webhook & integrasi | Memverifikasi tanda tangan, menerapkan idempotensi, dan menangani retry dari pihak ketiga | 📖 Webhook | BE-009 | lanjut |
-| J7.11 | Rate limiting & proteksi | Menerapkan token bucket, sliding window, dan proteksi brute force | 📖 Rate limiting | BE-008 | lanjut |
-| J7.12 | Dokumentasi & kontrak API | Memakai OpenAPI, contract test, dan versioning | 📖 API yang terdokumentasi | BE-012 | lanjut |
-| J7.13 | GraphQL | Memahami skema, resolver, N+1, dan kapan memakainya | 📖 GraphQL secukupnya | BE-015 | lanjut |
-| J7.14 | Caching server | Memakai Redis, cache-aside, invalidasi, dan header HTTP cache | 📖 Caching di server | BE-014 | lanjut |
+| J7.3 | REST API dengan Hono | Mendesain resource, status code, dan format error yang konsisten, lalu memakai Hono saat routing manual mulai merepotkan | 📖 Mendesain REST API | BE-002 (tahap 1), BE-007 | v1 |
+| J7.4 | Validasi data | Memeriksa data yang masuk dengan `if` manual, lalu merapikannya dengan skema (Zod) | 📖 Jangan percaya input | BE-002 (tahap 2) | v1 |
+| J7.5 | API + database | Memakai lapisan data, ORM/query builder, dan pola repository | 📖 Menghubungkan API & DB | BE-003 | v1 |
+| J7.6 | Autentikasi | Membandingkan session dan token, lalu menerapkan hashing password, cookie aman, dan OAuth | 📖 Autentikasi yang benar | BE-004, BE-013 | v1 |
+| J7.7 | Otorisasi | Menerapkan RBAC/ABAC dan mencegah IDOR | 📖 Siapa boleh apa? | BE-005 | v1 |
+| J7.8 | File & media | Mengunggah file, memakai object storage, presigned URL, dan memproses gambar | 📖 Upload yang aman | BE-006 | lanjut |
+| J7.9 | Background job & antrian | Memakai queue, retry, idempotensi, dan cron | 📖 Pekerjaan di belakang layar | BE-010 | lanjut |
+| J7.10 | Realtime | Membandingkan WebSocket, SSE, dan polling | 📖 Realtime dasar | BE-011 | lanjut |
+| J7.11 | Webhook & integrasi | Memverifikasi tanda tangan, menerapkan idempotensi, dan menangani retry dari pihak ketiga | 📖 Webhook | BE-009 | lanjut |
+| J7.12 | Rate limiting & proteksi | Menerapkan token bucket, sliding window, dan proteksi brute force | 📖 Rate limiting | BE-008 | lanjut |
+| J7.13 | Dokumentasi & kontrak API | Memakai OpenAPI, contract test, dan versioning | 📖 API yang terdokumentasi | BE-012 | lanjut |
+| J7.14 | GraphQL | Memahami skema, resolver, N+1, dan kapan memakainya | 📖 GraphQL secukupnya | BE-015 | lanjut |
+| J7.15 | Caching server | Memakai Redis, cache-aside, invalidasi, dan header HTTP cache | 📖 Caching di server | BE-014 | lanjut |
 
 🏅 **Lencana Backend**: BE-002 sampai BE-005 lolos autograder.
 
@@ -192,7 +193,7 @@ Prasyarat J7.4: SQL dasar (J8.1–J8.3) sudah selesai dan PostgreSQL sudah terpa
 
 ## Jalur 8 — Database
 
-Konsep J8.1–J8.7 bisa dicoba cepat di browser (PGlite). SQL-001 sampai SQL-004 dikerjakan tanpa memasang server database, karena tesnya memakai PGlite. Di akhir J8.3, pelajar memasang PostgreSQL di laptop sendiri bersama DBeaver Community untuk melihat isi tabel, lalu memakainya mulai SQL-005 dan J7.4 ([ADR 0002](adr/0002-js-ts-end-to-end.md)). Setiap perbedaan dengan MySQL dicatat dalam kotak **"Di MySQL berbeda"**.
+Konsep J8.1–J8.7 bisa dicoba cepat di browser (PGlite). SQL-001 sampai SQL-004 dikerjakan tanpa memasang server database, karena tesnya memakai PGlite. Di akhir J8.3, pelajar memasang PostgreSQL di laptop sendiri bersama DBeaver Community untuk melihat isi tabel, lalu memakainya mulai SQL-005 dan J7.5 ([ADR 0002](adr/0002-js-ts-end-to-end.md)). Setiap perbedaan dengan MySQL dicatat dalam kotak **"Di MySQL berbeda"**.
 
 | ID | Modul | Capaian | Materi | Challenge | Status |
 |---|---|---|---|---|---|
@@ -326,7 +327,7 @@ Konsep J8.1–J8.7 bisa dicoba cepat di browser (PGlite). SQL-001 sampai SQL-004
 | J4 UI/UX & DS | 60–90 | 6/9 |
 | J5 Arsitektur Client | 50–70 | 6/8 |
 | J6 TS & Framework | 90–120 | 5/8 |
-| J7 Backend & API | 120–160 | 6/14 |
+| J7 Backend & API | 120–160 | 7/15 |
 | J8 Database | 70–90 | 7/11 |
 | J9 DevOps | 70–100 | 8/12 |
 | J10 Keamanan | 40–60 | 4/7 |
