@@ -38,3 +38,21 @@ jobs:
             echo "Ditemukan pola secret. Hapus, lalu putar (rotate) kredensialnya."
             exit 1
           fi
+
+  dco:
+    name: Periksa DCO
+    # Hanya untuk PR: yang diperiksa adalah commit kiriman kontributor.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Periksa Signed-off-by di setiap commit
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_INTERNAL: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: ./scripts/check-dco.sh "$BASE_SHA" "$HEAD_SHA"
