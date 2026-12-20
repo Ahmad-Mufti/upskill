@@ -49,7 +49,7 @@ Tujuan: pelajar siap bekerja seperti developer sungguhan sejak hari pertama.
 |---|---|---|---|---|---|
 | J0.1 | Cara belajar ngoding | Menyusun rutinitas belajar, mengenali *tutorial hell*, memakai teknik *retrieval practice* dan *spaced repetition* | 📖 Cara memakai Upskill, 📖 Belajar efektif | — | v1 |
 | J0.2 | Komputer & terminal | Bernavigasi di terminal, mengelola file, memahami path dan variabel lingkungan | 📖 Terminal untuk pemula, 🎮 Drill perintah shell | ORI-001 | v1 |
-| J0.3 | Editor & lingkungan kerja | Memasang VS Code, Node.js (via version manager), Git, dan browser DevTools | 📖 Setup lengkap Windows/macOS/Linux | ORI-001 | v1 |
+| J0.3 | Editor & lingkungan kerja | Memasang VS Code, Node.js (via version manager), dan Git, lalu memakai Chrome, Firefox, atau Edge sebagai browser kerja beserta DevTools-nya. Pengguna Safari diberi tahu alasannya: Safari bisa menghapus progress Upskill setelah tujuh hari tidak dibuka | 📖 Setup lengkap Windows/macOS/Linux | ORI-001 | v1 |
 | J0.4 | Git & GitHub | Membuat commit, branch, merge, dan pull request, serta menyelesaikan konflik | 📖 Git dari nol, 🎮 Simulasi branching | ORI-002 | v1 |
 | J0.5 | Membaca dokumentasi | Mencari jawaban di MDN/spesifikasi, membaca pesan error, dan bertanya dengan baik | 📖 Cara membaca MDN, 📖 Anatomi pertanyaan yang baik | ORI-003 | v1 |
 | J0.6 | Ngoding bersama AI secara bertanggung jawab | Memakai asisten AI untuk belajar tanpa kehilangan pemahaman, memverifikasi output, dan menjaga privasi serta secret | 📖 AI sebagai tutor, bukan joki | ORI-004 | v1 |
