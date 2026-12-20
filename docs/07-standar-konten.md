@@ -67,9 +67,16 @@ Lisensi setiap sumber dicatat di [11-rujukan-dan-inspirasi](11-rujukan-dan-inspi
 ### 2.5 Cek kemiripan otomatis
 
 - Setiap konten mendaftarkan URL sumbernya di frontmatter (`sumber: […]`).
-- Skrip `check:similarity` membandingkan n-gram teks Upskill dengan cuplikan sumber yang di-cache. Kita menyimpan cuplikan, bukan seluruh halaman.
 - **Ambang:** rangkaian ≥ 8 kata berurutan yang identik di luar blok kutipan resmi dianggap gagal dan harus ditulis ulang. Pengecualian berlaku untuk istilah baku, nama API, dan kode.
-- Hasil cek tidak menggantikan review manusia, karena kemiripan struktur tidak bisa dideteksi dengan n-gram saja.
+- Cek dibagi menurut bahasa sumber ([ADR 0010](adr/0010-kebijakan-sumber.md)):
+
+| Pemeriksaan | Di mana | Yang ditangkap | Menahan merge? |
+|---|---|---|---|
+| n-gram terhadap cuplikan sumber yang di-cache (cuplikan, bukan seluruh halaman) | CI (`check:similarity`) | Kalimat sumber berbahasa Inggris yang tertempel tanpa diterjemahkan, dan kemiripan dengan sumber berbahasa Indonesia | Ya |
+| n-gram terhadap terjemahan harfiah potongan sumber, dibuat oleh AI | Skill `parafrase-bersumber`, saat menulis | Terjemahan yang terlalu dekat dengan sumber berbahasa Inggris | Tidak. Hasilnya petunjuk bagi reviewer |
+| Lembar banding: potongan sumber di kiri, paragraf Upskill di kanan | Skill `parafrase-bersumber`, dilampirkan di deskripsi PR | Kemiripan struktur: urutan gagasan, contoh, dan metafora | Reviewer manusia yang memutuskan |
+
+- Hasil cek otomatis tidak menggantikan review manusia, karena kemiripan struktur tidak bisa dideteksi dengan n-gram saja.
 
 ## 3. Suara Upskill (gaya bahasa)
 
@@ -124,7 +131,7 @@ Lisensi setiap sumber dicatat di [11-rujukan-dan-inspirasi](11-rujukan-dan-inspi
 - [ ] Tujuan belajar jelas, dan prasyarat ditautkan.
 - [ ] Semua fakta teknis bersumber primer, ada bagian "Sumber", dan data volatil diberi tanggal.
 - [ ] Kutipan langsung pendek, beratribusi, dalam bahasa asli + terjemahan.
-- [ ] Tidak ada parafrase dekat dari sumber berhak cipta (lolos `check:similarity` + review manusia).
+- [ ] Tidak ada parafrase dekat dari sumber berhak cipta (lolos `check:similarity`, lembar banding dilampirkan, dan sudah dibaca reviewer).
 - [ ] Contoh dan nama inklusif, tidak ada stereotip.
 
 **Bahasa**

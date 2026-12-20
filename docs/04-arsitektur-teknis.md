@@ -196,7 +196,7 @@ Workflow rilis menyinkronkan template ke repo template terpisah: `upskill-<domai
 | Lint & format | `npm run lint` | Ada error ESLint/Prettier/markdownlint |
 | Validasi konten | `npm run validate:content` | Frontmatter tidak valid, tidak ada bagian "Sumber", tautan internal mati |
 | Validasi challenge | `npm run validate:challenges` | Folder tidak lengkap, solusi tidak lulus semua tes, atau starter lulus semua tes (tesnya berarti tidak menguji apa pun) |
-| Kemiripan teks | `npm run check:similarity` | Rangkaian kata identik dengan sumber yang terdaftar melewati ambang (07 §2.5) |
+| Kemiripan teks | `npm run check:similarity` | Rangkaian kata identik dengan cuplikan sumber yang terdaftar melewati ambang, misalnya kalimat Inggris yang tertempel. Kemiripan lintas bahasa diperiksa oleh skill, bukan CI (07 §2.5) |
 | Build | `npm run build` | Build Astro gagal |
 | Indeks pencarian | `pagefind --site dist` | — |
 | Render desain | `npm run render:designs` | Selisih screenshot desain dengan commit sebelumnya tidak disetujui |
