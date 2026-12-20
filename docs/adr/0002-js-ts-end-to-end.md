@@ -18,8 +18,14 @@ Pemilik menetapkan dua arah tambahan:
 
 Alat diperlakukan sebagai **contoh penerapan konsep**. Enam aturan berikut berlaku untuk seluruh materi dan challenge:
 
-1. **Masalah dulu, alat kemudian.** Setiap alat diperkenalkan dengan urutan: masalah yang ingin diselesaikan, penyelesaian secara manual, lalu alatnya. Contohnya, pelajar membuat server dengan modul bawaan `node:http` sebelum memakai Hono, dan menulis SQL mentah sebelum memakai Drizzle.
-2. **Bawaan dulu, tambahan belakangan.** Fitur browser, modul bawaan Node.js, dan SQL dipakai lebih dulu. Pustaka tambahan (ORM, validasi, framework) masuk setelah konsepnya dipahami.
+1. **Masalah dulu, alat kemudian.** Setiap alat diperkenalkan dengan urutan: masalah yang ingin diselesaikan, penyelesaian secara manual, lalu alatnya. Contohnya, pelajar menulis SQL mentah sebelum memakai Drizzle, dan merasakan repotnya validasi dengan `if` sebelum memakai Zod.
+2. **Pilih yang paling jelas memperlihatkan konsepnya, lalu intip sekali ke balik layar.** Alat untuk bekerja dipilih dengan kriteria "mudah" di bawah, entah alat itu bawaan atau tambahan. Untuk setiap alat tambahan, materi menyertakan satu **intip ke balik layar**: contoh singkat yang cukup dibaca, bukan latihan, yang memperlihatkan apa yang dikerjakan alat itu. Contohnya, 15 baris `node:http` sebelum Hono, atau SQL yang dihasilkan Drizzle. Alat dianggap mudah bila:
+   - konsep baru yang dibutuhkan sebelum hasil pertama terlihat hanya sedikit,
+   - pesan error-nya bisa dipahami pemula,
+   - dokumentasinya ramah pemula, dan
+   - bantuan dari komunitasnya banyak.
+
+   Bila ragu di antara dua pilihan, keduanya diuji pada 3–5 pemula, seperti uji coba di [ADR 0001](0001-astro-mdx.md).
 3. **Paling banyak satu alat baru per modul.**
 4. **Laptop pelajar adalah tempat kerja utama.** Sejak Jalur 0, pelajar memasang editor, Node.js, Git, dan database di laptop sendiri, dengan panduan langkah demi langkah untuk Windows, macOS, dan Linux, dan hanya memakai alat gratis. Playground di browser menjadi tempat mencoba cepat sambil membaca ([ADR 0004](0004-playground-iframe-codemirror.md), [ADR 0005](0005-sql-playground-browser.md)). GitHub Codespaces menjadi cadangan bagi pelajar yang laptopnya terbatas.
 5. **Tes menilai perilaku, bukan alat.** Autograder memeriksa perilaku, misalnya respons HTTP, isi halaman, atau hasil query. Solusi yang memakai alat lain (Express, Laravel, Go, dan sebagainya) tetap lulus selama perilakunya benar.
@@ -59,6 +65,7 @@ Untuk database di laptop, pelajar memasang PostgreSQL lewat installer resmi, Doc
 | PHP/Laravel | Sangat populer di pasar kerja Indonesia, hosting murah | Dua bahasa | Tetap ada di lampiran. Bisa jadi jalur alternatif penuh di masa depan |
 | Go | Performa dan kesederhanaan deploy | Dua bahasa, ekosistem web lebih kecil untuk pemula | Lebih cocok sebagai jalur lanjutan |
 | MySQL sebagai database utama | Sangat umum di proyek PHP dan hosting murah di Indonesia | Kami belum menemukan padanan PGlite yang matang untuk MySQL, sehingga latihan cepat di browser sulit. Perlu dicek ulang bila opsi ini dibuka kembali | PostgreSQL dipakai. Perbedaan MySQL dibahas di J8 |
+| Selalu memakai fitur bawaan lebih dulu (rumusan awal aturan 2) | Pelajar melihat cara kerja di balik alat | Fitur bawaan tidak selalu lebih mudah. Contohnya, `node:http` memaksa pelajar mengurus *stream* dan routing manual, dan pesan error `node:test` kurang ramah dibanding Vitest. Pelajar jadi sibuk dengan detail, bukan konsep | Diganti dengan kriteria "mudah" + intip ke balik layar. Fitur bawaan tetap dipilih bila memang lebih jelas, misalnya SQL mentah dan DOM |
 | Mengajarkan banyak alat sekaligus sejak awal | Terlihat lengkap dan "siap kerja" | Pelajar sibuk menghafal alat, konsepnya tertinggal | Bertentangan dengan prinsip konsep dulu |
 | Hanya playground di browser, tanpa instalasi | Hambatan awal paling kecil | Pelajar tidak terbiasa bekerja seperti developer sungguhan | Playground tetap ada sebagai tempat mencoba cepat |
 

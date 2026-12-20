@@ -165,7 +165,7 @@ Tujuan: pelajar siap bekerja seperti developer sungguhan sejak hari pertama.
 
 ## Jalur 7 — Backend & API
 
-Bahasa utama: **TypeScript di Node.js**, sesuai [ADR 0002](adr/0002-js-ts-end-to-end.md). Setiap alat diperkenalkan dengan urutan masalah → cara manual → alat, misalnya `node:http` sebelum Hono.
+Bahasa utama: **TypeScript di Node.js**, sesuai [ADR 0002](adr/0002-js-ts-end-to-end.md). Setiap alat diperkenalkan dengan urutan masalah → cara manual → alat, misalnya SQL mentah sebelum Drizzle. Alat tambahan disertai satu intip ke balik layar, misalnya contoh singkat `node:http` sebelum Hono (ADR 0002 aturan 2).
 
 Prasyarat J7.4: SQL dasar (J8.1–J8.3) sudah selesai, supaya pelajar memahami SQL sebelum memakai ORM.
 
