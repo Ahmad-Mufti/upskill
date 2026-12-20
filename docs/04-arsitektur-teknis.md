@@ -38,10 +38,10 @@ v1 **tidak punya server sendiri** ([ADR 0003](adr/0003-tanpa-backend-v1.md)). Se
 | Bahasa kode platform | TypeScript | Sama dengan bahasa yang diajarkan | [0002](adr/0002-js-ts-end-to-end.md) |
 | Editor playground | CodeMirror 6 | Modular, ringan, aksesibel, MIT | [0004](adr/0004-playground-iframe-codemirror.md) |
 | Database di browser | PGlite (Apache-2.0 / PostgreSQL License) | PostgreSQL asli dalam WASM, sama dengan DB yang diajarkan di J8 | [0005](adr/0005-sql-playground-browser.md) |
-| Pencarian | Pagefind | Indeks statis, tanpa server, mendukung filter | — |
-| Tes & otomasi | Playwright, @axe-core/playwright, Vitest | Satu set alat untuk platform *dan* challenge | — |
-| Pemeriksa tautan | lychee (GitHub Action) | Ribuan tautan sumber harus tetap hidup | — |
-| Hosting | GitHub Pages + Actions | Gratis, dekat dengan repo, mudah dipahami pelajar | — |
+| Pencarian | Pagefind | Indeks statis, tanpa server, mendukung filter dan *stemming* Bahasa Indonesia | [0012](adr/0012-alat-mutu-dan-pencarian-situs.md) |
+| Tes & otomasi | Playwright, @axe-core/playwright, Vitest, Lighthouse CI | Satu set alat untuk platform *dan* challenge | [0012](adr/0012-alat-mutu-dan-pencarian-situs.md) |
+| Pemeriksa tautan | lychee (GitHub Action) | Ribuan tautan sumber harus tetap hidup | [0012](adr/0012-alat-mutu-dan-pencarian-situs.md) |
+| Hosting | GitHub Pages + Actions | Gratis, dekat dengan repo, mudah dipahami pelajar | [0011](adr/0011-hosting-github-pages.md) |
 | Lisensi | MIT (kode), CC BY-SA 4.0 (materi) | Terbuka dan bisa diadaptasi | [0009](adr/0009-lisensi.md) |
 
 **Yang sengaja tidak dipakai di v1:**
@@ -201,9 +201,9 @@ Workflow rilis menyinkronkan template ke repo template terpisah: `upskill-<domai
 | Indeks pencarian | `pagefind --site dist` | — |
 | Render desain | `npm run render:designs` | Selisih screenshot desain dengan commit sebelumnya tidak disetujui |
 | E2E + a11y | `npm run test:e2e` | Tes gagal, ada pelanggaran axe serius/kritis |
-| Lighthouse CI | `lhci autorun` | Skor < 95 di halaman sampel |
-| Link check | lychee, jadwal mingguan | Ada tautan eksternal mati (membuka issue, bukan memblokir) |
-| Deploy | `actions/deploy-pages` | Hanya dari branch `main` |
+| Lighthouse CI | `lhci autorun` (laporan disimpan sebagai artefak, tidak diunggah ke pihak luar) | Nilai tengah dari tiga kali jalan < 95 di halaman sampel |
+| Link check | lychee, jadwal mingguan | Ada tautan eksternal mati (membuka issue lewat `gh issue create`, bukan memblokir) |
+| Deploy | `actions/upload-pages-artifact` + `actions/deploy-pages` | Hanya dari branch `main`. Peringatan bila hasil build > 700 MB ([ADR 0011](adr/0011-hosting-github-pages.md)) |
 
 ## 8. Analitik yang menghormati privasi
 
