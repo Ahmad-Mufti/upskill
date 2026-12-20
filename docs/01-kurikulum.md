@@ -192,7 +192,7 @@ Prasyarat J7.4: SQL dasar (J8.1–J8.3) sudah selesai dan PostgreSQL sudah terpa
 
 ## Jalur 8 — Database
 
-Konsep J8.1–J8.7 bisa dicoba cepat di browser (PGlite). SQL-001 sampai SQL-004 dikerjakan tanpa memasang server database, karena tesnya memakai PGlite. Di akhir J8.3, pelajar memasang PostgreSQL di laptop sendiri, lalu memakainya mulai SQL-005 dan J7.4. DBeaver Community dipasang di J8.5 untuk melihat skema dan ERD, supaya setiap modul hanya membawa satu alat baru ([ADR 0002](adr/0002-js-ts-end-to-end.md)). Setiap perbedaan dengan MySQL dicatat dalam kotak **"Di MySQL berbeda"**.
+Konsep J8.1–J8.7 bisa dicoba cepat di browser (PGlite). SQL-001 sampai SQL-004 dikerjakan tanpa memasang server database, karena tesnya memakai PGlite. Di akhir J8.3, pelajar memasang PostgreSQL di laptop sendiri bersama DBeaver Community untuk melihat isi tabel, lalu memakainya mulai SQL-005 dan J7.4 ([ADR 0002](adr/0002-js-ts-end-to-end.md)). Setiap perbedaan dengan MySQL dicatat dalam kotak **"Di MySQL berbeda"**.
 
 | ID | Modul | Capaian | Materi | Challenge | Status |
 |---|---|---|---|---|---|
