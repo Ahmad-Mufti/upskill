@@ -62,7 +62,7 @@ PR dari fork tidak mendapat pengecualian ini.
 4. PR berukuran kecil dan satu topik. PR besar dipecah.
 5. Selama pemilik masih satu orang, PR tidak wajib disetujui (0 persetujuan), karena GitHub tidak mengizinkan penulis PR menyetujui PR-nya sendiri. Pemilik tetap membaca perubahan sebelum merge. Saat ada kontributor kedua, ruleset dinaikkan menjadi 1 persetujuan dengan review Code Owners.
 6. Perubahan keputusan teknis wajib disertai ADR baru.
-7. Pengecekan CI `Periksa tautan internal` dan `Pindai secret` wajib hijau. GitHub menolak merge selama keduanya belum lulus.
+7. Pengecekan CI `Periksa tautan internal`, `Pindai secret`, dan `Periksa DCO` wajib hijau. GitHub menolak merge selama ketiganya belum lulus.
 8. Semua percakapan review harus ditandai selesai (*resolved*) sebelum merge.
 
 ## Merge
