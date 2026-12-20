@@ -14,7 +14,14 @@ const selesai = new Promise((ok) => cek.on('exit', ok));
 let tutup = async () => {};
 if (browser === 'chromium') {
   const { chromium } = await import('playwright');
-  const b = await chromium.launch(); const pg = await b.newPage(); await pg.goto(alamat);
+  const b = await chromium.launch(); const pg = await b.newPage();
+  pg.on('console', (m) => console.log('[konsol halaman]', m.text()));
+  pg.on('pageerror', (e) => console.log('[error halaman]', e.message));
+  pg.on('requestfailed', (r) => console.log('[permintaan gagal]', r.url(), r.failure()?.errorText));
+  pg.on('response', (r) => console.log('[respons]', r.status(), r.url()));
+  console.log('membuka', alamat);
+  await pg.goto(alamat);
+  console.log('halaman dimuat');
   tutup = () => b.close();
 } else {
   // WebDriver mentah ke safaridriver (port 4444), tanpa dependensi tambahan.
@@ -35,7 +42,8 @@ if (browser === 'chromium') {
   console.log('Safari storage:', JSON.stringify(info));
   tutup = () => fetch(`${wd}/session/${sid}`, { method: 'DELETE' });
 }
-const kode = await Promise.race([selesai, new Promise((_, no) => setTimeout(() => no(new Error('cek.mjs tidak selesai dalam 30 detik')), 30000))]);
+const kode = await Promise.race([selesai, new Promise((ok) => setTimeout(() => ok('waktu habis'), 30000))]);
+if (kode === 'waktu habis') { console.log('Keluaran cek.mjs sejauh ini:\n' + keluaran); cek.kill(); await tutup(); throw new Error('cek.mjs tidak selesai dalam 30 detik'); }
 await tutup();
 console.log(keluaran);
 assert.equal(kode, 0);
