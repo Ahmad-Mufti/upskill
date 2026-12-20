@@ -1,4 +1,5 @@
-# Setiap perubahan butuh review pemilik. Aktifkan "Require review from Code Owners" di aturan branch.
+# Pemilik setiap berkas. Review Code Owners belum diwajibkan selama pemilik masih satu orang.
+# Saat ada kontributor kedua, aktifkan "Require review from Code Owners" di ruleset `main`.
 * @Ahmad-Mufti
 /.github/ @Ahmad-Mufti
 /CLAUDE.md @Ahmad-Mufti

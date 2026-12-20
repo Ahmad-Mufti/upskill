@@ -6,7 +6,7 @@ Jangan membuka issue publik untuk masalah keamanan. Gunakan **Report a vulnerabi
 
 ## Aturan menjaga repository
 
-- Tidak ada commit langsung ke `main`. Semua perubahan lewat PR yang direview pemilik (lihat `.github/CODEOWNERS`).
+- Tidak ada commit langsung ke `main`. Semua perubahan lewat PR dan di-merge oleh pemilik dengan *squash merge* (lihat `CONTRIBUTING.md` dan `.github/CODEOWNERS`).
 - Force-push dan penghapusan `main` dilarang.
 - Secret tidak boleh masuk repo. Bila terlanjur, anggap bocor: putar kredensialnya, baru bersihkan riwayat.
 - Workflow GitHub Actions memakai izin minimal (`contents: read`) dan tidak menyimpan kredensial checkout.
@@ -19,11 +19,11 @@ Jangan membuka issue publik untuk masalah keamanan. Gunakan **Report a vulnerabi
 Beberapa pengaturan tidak bisa diatur dari dalam repo dan harus diaktifkan manual di Settings:
 
 1. **Default branch** diubah ke `main`.
-2. **Branch protection / ruleset** untuk `main`: wajib PR (0 persetujuan selama pemilik tunggal; naikkan ke 1 dan wajibkan review Code Owners saat ada kontributor kedua), konversasi harus selesai, status check `Periksa tautan internal` dan `Pindai secret` wajib lulus, riwayat linear, tanpa force-push, tanpa penghapusan, tanpa daftar bypass.
+2. **Branch protection / ruleset** untuk `main`: wajib PR (0 persetujuan selama pemilik tunggal; naikkan ke 1 dan wajibkan review Code Owners saat ada kontributor kedua), konversasi harus selesai, status check `Periksa tautan internal` dan `Pindai secret` wajib lulus, riwayat linear, hanya *squash merge*, tanpa force-push, tanpa penghapusan, tanpa daftar bypass.
 3. **Ruleset tag** `v*`: tag rilis tidak bisa dihapus atau dipindah (tanpa *Restrict creations*, supaya rilis baru tetap bisa dibuat).
 4. **Actions → General**: izin workflow default *Read repository contents*, dan nonaktifkan *Allow GitHub Actions to create and approve pull requests*. Untuk PR dari fork, wajibkan persetujuan sebelum workflow berjalan.
 5. **Code security**: aktifkan *Secret scanning*, *Push protection*, *Dependabot alerts*, dan *Private vulnerability reporting*.
 6. **Akun pemilik**: wajibkan 2FA dan pakai passkey atau kunci keamanan.
-7. Hapus branch lama yang sudah ter-merge.
+7. **Pull Requests** di Settings → General: hanya *Allow squash merging* yang aktif, dan *Automatically delete head branches* dinyalakan.
 
-Status per 2026-12-19: poin 1–5 sudah aktif di repo ini (ruleset `main` dan tag `v*`, secret scanning, push protection, private vulnerability reporting, Dependabot).
+Status per 2026-12-19: poin 1–3, 5, dan 7 sudah aktif dan diperiksa lewat API GitHub (ruleset `main` hanya *squash merge*, ruleset tag `v*`, secret scanning, push protection, private vulnerability reporting, Dependabot, dan branch terhapus otomatis setelah merge). Poin 4 dan 6 belum bisa diperiksa dari luar dan perlu dicek pemilik di Settings.

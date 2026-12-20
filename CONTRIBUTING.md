@@ -7,7 +7,7 @@ Dokumen ini mengatur cara membuat branch, commit, pull request (PR), dan merge d
 | Branch | Fungsi | Aturan |
 |---|---|---|
 | `main` | Satu-satunya branch jangka panjang. Selalu stabil dan siap dibaca atau dirilis. | Tidak ada commit langsung. Perubahan masuk lewat PR. |
-| `<jenis>/<ringkasan>` | Branch kerja berumur pendek, dibuat dari `main`. | Dihapus setelah di-merge. |
+| `<jenis>/<ringkasan>` | Branch kerja berumur pendek, dibuat dari `main`. | Terhapus otomatis setelah di-merge. |
 
 Jenis branch kerja:
 
@@ -34,15 +34,17 @@ Aturan nama: huruf kecil, kata dipisah tanda hubung, ringkas, dan tanpa tanggal.
 2. Push, lalu buka PR ke `main`. Judul PR mengikuti gaya pesan commit.
 3. Isi deskripsi PR: ringkasan, daftar perubahan, dan hal yang perlu direview.
 4. PR berukuran kecil dan satu topik. PR besar dipecah.
-5. Minimal satu persetujuan pemilik sebelum merge. Perubahan keputusan teknis wajib disertai ADR baru.
-6. Semua pengecekan CI (bila sudah ada) harus hijau.
+5. Selama pemilik masih satu orang, PR tidak wajib disetujui (0 persetujuan), karena GitHub tidak mengizinkan penulis PR menyetujui PR-nya sendiri. Pemilik tetap membaca perubahan sebelum merge. Saat ada kontributor kedua, ruleset dinaikkan menjadi 1 persetujuan dengan review Code Owners.
+6. Perubahan keputusan teknis wajib disertai ADR baru.
+7. Pengecekan CI `Periksa tautan internal` dan `Pindai secret` wajib hijau. GitHub menolak merge selama keduanya belum lulus.
+8. Semua percakapan review harus ditandai selesai (*resolved*) sebelum merge.
 
 ## Merge
 
-- **Squash and merge** untuk PR kerja biasa, supaya riwayat `main` satu commit per perubahan.
-- **Merge commit** hanya untuk PR yang riwayat commitnya memang perlu dipertahankan, misalnya PR blueprint awal.
+- **Squash and merge** adalah satu-satunya cara merge ke `main`. Semua commit di PR digabung menjadi satu commit, sehingga riwayat `main` berisi satu commit per PR.
+- Ruleset `main` menolak *merge commit* dan *rebase merge*, dan mewajibkan riwayat linear. PR blueprint awal (#1) memakai merge commit karena digabung sebelum aturan ini berlaku.
 - Dilarang force-push ke `main`.
-- Setelah merge, hapus branch kerja.
+- Branch kerja terhapus otomatis setelah merge (*Automatically delete head branches*).
 
 ## Tag dan rilis
 
@@ -52,4 +54,4 @@ Aturan nama: huruf kecil, kata dipisah tanda hubung, ringkas, dan tanpa tanggal.
 
 ## Perlindungan branch dan keamanan
 
-Daftar pengaturan GitHub yang wajib aktif (branch protection, ruleset tag, secret scanning, 2FA, dan lainnya) ada di [`SECURITY.md`](SECURITY.md). Berkas `.github/CODEOWNERS` mewajibkan review pemilik untuk setiap perubahan. CI memeriksa tautan internal dan memindai pola secret di setiap PR.
+Daftar pengaturan GitHub yang wajib aktif (branch protection, ruleset tag, secret scanning, 2FA, dan lainnya) ada di [`SECURITY.md`](SECURITY.md). Berkas `.github/CODEOWNERS` menandai pemilik sebagai peninjau setiap berkas. Review Code Owners belum diwajibkan selama pemilik masih satu orang. CI memeriksa tautan internal dan memindai pola secret di setiap PR.
