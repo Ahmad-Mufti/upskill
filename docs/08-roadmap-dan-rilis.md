@@ -33,7 +33,7 @@ Prinsip: **rilis bertahap.** Situs boleh dipublikasikan sejak Fase 2 dengan labe
 - [ ] Token Upskill UI lolos skrip kontras untuk semua pasangan peran di tema terang/gelap/kontras tinggi.
 - [ ] Halaman beranda, jalur, artikel contoh, dan glosarium lolos axe dengan Lighthouse ≥ 95.
 - [ ] Store progress punya tes unit, termasuk migrasi skema.
-- [ ] Skill `buat-challenge` dan `tulis-artikel` sudah dibuat dan dicoba.
+- [ ] Skill `buat-challenge`, `tulis-artikel`, dan `parafrase-bersumber` sudah dibuat dan dicoba. `parafrase-bersumber` dicoba pada satu artikel contoh beserta lembar bandingnya.
 - [ ] Situs sudah diuji coba oleh 3–5 pemula, dan temuan yang membuat mereka bingung, bosan, atau terganggu sudah diperbaiki.
 
 ### Fase 2 — Mesin challenge

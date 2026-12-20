@@ -18,3 +18,5 @@ Aturan:
 | [0008](0008-recreate-1-1-visual-regression.md) | Recreate 1:1 diukur dengan visual regression | Diusulkan |
 | [0009](0009-lisensi.md) | Lisensi MIT (kode) + CC BY-SA 4.0 (materi) | Diterima |
 | [0010](0010-kebijakan-sumber.md) | Kebijakan sumber, kutipan & parafrase | Diusulkan |
+| [0011](0011-hosting-github-pages.md) | Host situs v1 di GitHub Pages lewat workflow GitHub Actions | Diusulkan |
+| [0012](0012-alat-mutu-dan-pencarian-situs.md) | Gunakan Pagefind, Playwright + axe, Lighthouse CI, dan lychee untuk pencarian dan mutu situs | Diusulkan |

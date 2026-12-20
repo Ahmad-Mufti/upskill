@@ -59,7 +59,7 @@ Upskill dibangun oleh tim kecil, bahkan bisa satu orang, dengan bantuan AI. Doku
 
 ## 5. Skill proyek kustom
 
-Skill ini akan dibuat dengan `skill-creator` di `.claude/skills/` pada Fase 1–2. Setiap skill dilengkapi eval sederhana.
+Skill ini akan dibuat dengan `skill-creator` di `.claude/skills/` pada Fase 1–2. `tulis-artikel` dan `parafrase-bersumber` dibuat di Fase 1, karena yang pertama memanggil yang kedua. Setiap skill dilengkapi eval sederhana.
 
 | Skill | Masukan | Keluaran | Langkah utama |
 |---|---|---|---|
@@ -99,9 +99,9 @@ konteks_pelajar: "Sudah paham box model, belum paham flex-grow"
    - **struktur kalimat dan metafora penulis asli tidak ditiru**
 4. **Pilih kutipan.** Kutipan langsung hanya dipakai bila redaksinya penting, misalnya definisi normatif atau pernyataan tokoh. Formatnya: bahasa asli dalam `<blockquote lang="en">`, terjemahan di bawahnya, lalu atribusi.
 5. **Susun blok Sumber**: judul, penulis/organisasi, URL, lisensi, dan tanggal akses.
-6. **Cek kemiripan.** Bandingkan n-gram hasil tulisan dengan potongan sumber *dan* terjemahan harfiahnya. Jika ada rangkaian ≥ 8 kata berurutan yang identik di luar kutipan resmi, tulis ulang. Ambang ini juga diperiksa di CI (`check:similarity`).
+6. **Cek kemiripan.** Buat terjemahan harfiah potongan sumber, lalu bandingkan n-gram hasil tulisan dengan potongan sumber *dan* terjemahan harfiah itu. Jika ada rangkaian ≥ 8 kata berurutan yang identik di luar kutipan resmi, tulis ulang. CI (`check:similarity`) hanya mengulang perbandingan dengan potongan sumber, karena CI tidak menerjemahkan ([07 §2.5](07-standar-konten.md#25-cek-kemiripan-otomatis)).
 7. **Rapikan bahasa** dengan `perjelas-tulisan`.
-8. **Laporkan**: daftar fakta inti beserta sumbernya (untuk review manusia), kutipan yang dipakai, dan hasil cek kemiripan.
+8. **Laporkan**: daftar fakta inti beserta sumbernya, kutipan yang dipakai, hasil cek kemiripan, dan **lembar banding** untuk reviewer. Lembar banding berisi potongan sumber dan paragraf Upskill berdampingan per paragraf, ditambah tiga pertanyaan: apakah urutan gagasan, contoh, atau metafora mengikuti sumber. Lembar ini dilampirkan di deskripsi PR dan tidak di-commit.
 
 ## 7. Pipeline produksi konten
 

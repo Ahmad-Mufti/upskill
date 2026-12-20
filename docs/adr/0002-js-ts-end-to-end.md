@@ -55,7 +55,7 @@ Waktu dan cara memasang database:
 - **PostgreSQL dipasang di akhir J8.3**, tepat sebelum J7.5, saat aplikasi pertama kali butuh database yang terus hidup dan bisa diakses program lain. SQL-005 sampai SQL-009 dan BE-003 memakai PostgreSQL ini.
 - **Installer resmi adalah cara utama**, karena tersedia untuk Windows, macOS, dan Linux. Panduannya membahas hak admin di Windows dan cara menyimpan password superuser. Docker ditunjukkan di J9 sebagai cara lain, setelah pelajar mengenal Docker. DBngin disebut sebagai pilihan.
 - **Untuk melihat isi tabel**, alat utamanya adalah **DBeaver Community** (gratis, Apache-2.0, tersedia untuk Windows, macOS, dan Linux), dipasang bersama PostgreSQL di akhir J8.3 sebagai satu paket (aturan 3). TablePlus disebut sebagai pilihan.
-- Dukungan sistem operasi dan harga DBngin serta TablePlus, juga kecukupan PGlite untuk Node.js bagi SQL-001 sampai SQL-004, dicek sebelum materi J8 ditulis.
+- **PGlite untuk Node.js sudah diuji (2026-12-20)** dan cukup untuk SQL-001 sampai SQL-004: lihat [ADR 0005](0005-sql-playground-browser.md). Dukungan sistem operasi dan harga DBngin serta TablePlus masih dicek sebelum materi J8 ditulis.
 
 ### Urutan dan ekosistem lain
 
