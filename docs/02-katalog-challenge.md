@@ -39,7 +39,15 @@ challenges/fe-001-kartu-profil/
 └── design/          # desktop.png, mobile.png (FE/KMP; di-render otomatis dari solution/)
 ```
 
-Semua challenge dikerjakan di repo GitHub pelajar, dalam dua bentuk ([ADR 0006](adr/0006-autograder-github-actions.md)). Latihan kecil masuk **repo latihan** per domain, misalnya `upskill-frontend`, sebagai satu folder per challenge. Challenge yang layak dipamerkan atau butuh lingkungan khusus mendapat **repo proyek** sendiri lewat "Use this template". Pelajar mengerjakannya di laptop atau Codespaces, lalu GitHub Actions di repo mereka menjalankan tes resmi dari `tests/`. Lihat [04-arsitektur-teknis](04-arsitektur-teknis.md#5-autograder).
+Semua challenge dikerjakan di repo GitHub pelajar, dalam dua bentuk ([ADR 0006](adr/0006-autograder-github-actions.md)). Latihan kecil masuk **repo latihan** per domain, misalnya `upskill-frontend`, sebagai satu folder per challenge. Challenge yang layak dipamerkan atau butuh lingkungan khusus mendapat **repo proyek** sendiri lewat "Use this template". Pelajar mengerjakannya di laptop atau Codespaces, lalu GitHub Actions di repo mereka mengambil tes resmi dari repo Upskill dan menjalankannya. Lihat [04-arsitektur-teknis](04-arsitektur-teknis.md#5-autograder).
+
+Kolom **Repo** di tabel FW, BE, OPS, SEC, dan TST memakai tiga nilai:
+
+- **Latihan**: satu folder di repo latihan domainnya, misalnya `upskill-backend`. Daftar repo latihan dan lingkungan tesnya ada di [ADR 0006](adr/0006-autograder-github-actions.md).
+- **Proyek**: repo sendiri, karena layak dipamerkan atau butuh lingkungan khusus.
+- **Proyek berlanjut**: satu repo bersama untuk rangkaian OPS-002 sampai OPS-012, yang mengolah aplikasi BE-003 tahap demi tahap.
+
+Domain lain tidak memakai kolom ini: FE, KMP, dan SQL selalu masuk repo latihan, sedangkan ORI-001, ORI-002, dan BYO selalu mendapat repo proyek. Tempat ORI-003, ORI-004, dan challenge berbasis rubrik (SD, UX, PRD) belum ditentukan.
 
 ## 3. Katalog
 
@@ -134,14 +142,14 @@ Target v1: 20 komponen prioritas (lihat 09) dengan tingkat 1–2, dan 5 komponen
 
 ### 3.4 Framework & TypeScript — `FW`
 
-| ID | Judul | Ringkasan | Level | Status |
-|---|---|---|---|---|
-| FW-001 | Todo Pindah ke React | Membangun ulang FE-018 dengan React + Vite | L3 | v1 |
-| FW-002 | Satu Todo, Tiga Framework | Versi Vue & Svelte dari FW-001, lalu menulis perbandingan singkat | L3 | v1 |
-| FW-003 | TypeScript-kan Toko Mini | Migrasi FE-031 ke TypeScript dengan mode `strict` | L4 | v1 |
-| FW-004 | Blog Statis Next.js | Blog SSG dengan MDX, sitemap, dan metadata SEO | L4 | lanjut |
-| FW-005 | Dashboard Next.js | Data fetching di server, caching, loading UI, dan error boundary | L4 | lanjut |
-| FW-006 | Menguji Komponen React | Menulis tes Testing Library untuk 5 komponen yang sudah disiapkan | L3 | lanjut |
+| ID | Judul | Ringkasan | Level | Repo | Status |
+|---|---|---|---|---|---|
+| FW-001 | Todo Pindah ke React | Membangun ulang FE-018 dengan React + Vite | L3 | Latihan | v1 |
+| FW-002 | Satu Todo, Tiga Framework | Versi Vue & Svelte dari FW-001, lalu menulis perbandingan singkat | L3 | Latihan | v1 |
+| FW-003 | TypeScript-kan Toko Mini | Migrasi FE-031 ke TypeScript dengan mode `strict` | L4 | Latihan | v1 |
+| FW-004 | Blog Statis Next.js | Blog SSG dengan MDX, sitemap, dan metadata SEO | L4 | Proyek | lanjut |
+| FW-005 | Dashboard Next.js | Data fetching di server, caching, loading UI, dan error boundary | L4 | Proyek | lanjut |
+| FW-006 | Menguji Komponen React | Menulis tes Testing Library untuk 5 komponen yang sudah disiapkan | L3 | Latihan | lanjut |
 
 ### 3.5 Database — `SQL`
 
@@ -164,68 +172,70 @@ Dikerjakan di **SQL playground** di browser (PostgreSQL WASM, lihat [ADR 0005](a
 
 ### 3.6 Backend & API — `BE`
 
-| ID | Judul | Ringkasan | Level | Status |
-|---|---|---|---|---|
-| BE-001 | Server Tanpa Framework | Satu endpoint dengan `node:http` yang membalas JSON dan status code yang benar, sebelum memakai Hono | L2 | v1 |
-| BE-002 | REST API Todo | Dua tahap. Tahap 1 (J7.3): API CRUD dengan Hono, validasi `if` manual, dan format error konsisten. Tahap 2 (J7.4): validasi dirapikan dengan Zod | L3 | v1 |
-| BE-003 | API + PostgreSQL | Menghubungkan BE-002 ke Postgres dengan migrasi (Drizzle) | L3 | v1 |
-| BE-004 | Login dengan Session | Registrasi, login, logout, hashing argon2, cookie aman | L4 | v1 |
-| BE-005 | Siapa Boleh Apa | RBAC dan pencegahan IDOR pada API invoice | L4 | v1 |
-| BE-006 | Upload Gambar | Presigned URL ke object storage, validasi tipe & ukuran | L4 | lanjut |
-| BE-007 | Paginasi & Filter | Cursor pagination, filter, sort dengan indeks | L3 | lanjut |
-| BE-008 | Rate Limiter | Token bucket di memori lalu di Redis | L4 | lanjut |
-| BE-009 | Webhook Pembayaran | Menerima webhook simulasi gateway: verifikasi tanda tangan, idempotensi | L4 | lanjut |
-| BE-010 | Antrian Email | Job queue dengan retry dan dead-letter | L4 | lanjut |
-| BE-011 | Chat Realtime | WebSocket: ruang obrolan, presence, reconnect | L4 | lanjut |
-| BE-012 | API Terdokumentasi | Spesifikasi OpenAPI + contract test | L4 | lanjut |
-| BE-013 | Login dengan GitHub | Alur OAuth 2.0 Authorization Code + PKCE | L4 | lanjut |
-| BE-014 | Cache dengan Redis | Cache-aside, TTL, invalidasi | L4 | lanjut |
-| BE-015 | GraphQL Secukupnya | Skema, resolver, DataLoader untuk N+1 | L5 | lanjut |
+| ID | Judul | Ringkasan | Level | Repo | Status |
+|---|---|---|---|---|---|
+| BE-001 | Server Tanpa Framework | Satu endpoint dengan `node:http` yang membalas JSON dan status code yang benar, sebelum memakai Hono | L2 | Latihan | v1 |
+| BE-002 | REST API Todo | Dua tahap. Tahap 1 (J7.3): API CRUD dengan Hono, validasi `if` manual, dan format error konsisten. Tahap 2 (J7.4): validasi dirapikan dengan Zod | L3 | Latihan | v1 |
+| BE-003 | API + PostgreSQL | Menghubungkan BE-002 ke Postgres dengan migrasi (Drizzle) | L3 | Latihan | v1 |
+| BE-004 | Login dengan Session | Registrasi, login, logout, hashing argon2, cookie aman | L4 | Latihan | v1 |
+| BE-005 | Siapa Boleh Apa | RBAC dan pencegahan IDOR pada API invoice | L4 | Latihan | v1 |
+| BE-006 | Upload Gambar | Presigned URL ke object storage, validasi tipe & ukuran | L4 | Proyek | lanjut |
+| BE-007 | Paginasi & Filter | Cursor pagination, filter, sort dengan indeks | L3 | Latihan | lanjut |
+| BE-008 | Rate Limiter | Token bucket di memori lalu di Redis | L4 | Latihan | lanjut |
+| BE-009 | Webhook Pembayaran | Menerima webhook simulasi gateway: verifikasi tanda tangan, idempotensi | L4 | Latihan | lanjut |
+| BE-010 | Antrian Email | Job queue dengan retry dan dead-letter | L4 | Latihan | lanjut |
+| BE-011 | Chat Realtime | WebSocket: ruang obrolan, presence, reconnect | L4 | Latihan | lanjut |
+| BE-012 | API Terdokumentasi | Spesifikasi OpenAPI + contract test | L4 | Latihan | lanjut |
+| BE-013 | Login dengan GitHub | Alur OAuth 2.0 Authorization Code + PKCE | L4 | Proyek | lanjut |
+| BE-014 | Cache dengan Redis | Cache-aside, TTL, invalidasi | L4 | Latihan | lanjut |
+| BE-015 | GraphQL Secukupnya | Skema, resolver, DataLoader untuk N+1 | L5 | Latihan | lanjut |
 
 ### 3.7 DevOps & Infrastruktur — `OPS`
 
-| ID | Judul | Ringkasan | Level | Status |
-|---|---|---|---|---|
-| OPS-001 | Drill Linux | 20 tugas shell: permission, proses, pencarian file, SSH key | L2 | v1 |
-| OPS-002 | Bungkus dengan Docker | Dockerfile multi-stage untuk BE-003, image < 200 MB, non-root | L3 | v1 |
-| OPS-003 | Satu Perintah, Semua Jalan | Docker Compose: app + Postgres + Redis + healthcheck | L3 | v1 |
-| OPS-004 | Pipeline CI | GitHub Actions: lint, test, build, cache dependensi | L3 | v1 |
-| OPS-005 | Live dengan Domain | Deploy ke PaaS dengan free tier, sambungkan domain, aktifkan HTTPS | L3 | v1 |
-| OPS-006 | VPS dari Nol | Hardening dasar, Caddy sebagai reverse proxy, systemd/Compose | L4 | v1 |
-| OPS-007 | Secret yang Aman | Memindahkan secret dari kode ke env/secret manager, rotasi | L3 | v1 |
-| OPS-008 | Mata & Telinga | Log terstruktur, health endpoint, uptime monitor, alert | L4 | lanjut |
-| OPS-009 | Latihan Bencana | Backup terjadwal + restore ke database baru, waktu diukur | L4 | lanjut |
-| OPS-010 | Aset Secepat Kilat | Cache header, CDN, hashing nama file | L3 | lanjut |
-| OPS-011 | Infra sebagai Kode | OpenTofu untuk DNS + storage | L5 | lanjut |
-| OPS-012 | Deploy Tanpa Henti | Zero-downtime deploy + rollback otomatis saat health check gagal | L5 | lanjut |
+OPS-002 sampai OPS-012 dikerjakan di **satu repo proyek berlanjut**. Pelajar memulainya dengan aplikasi BE-003 miliknya sendiri, atau solusi referensi Upskill bila BE-003-nya belum lulus, lalu membungkus, menguji, men-*deploy*, dan merawat aplikasi yang sama sampai akhir rangkaian. Hasil akhirnya menjadi satu proyek portofolio yang utuh.
+
+| ID | Judul | Ringkasan | Level | Repo | Status |
+|---|---|---|---|---|---|
+| OPS-001 | Drill Linux | 20 tugas shell: permission, proses, pencarian file, SSH key | L2 | Latihan | v1 |
+| OPS-002 | Bungkus dengan Docker | Dockerfile multi-stage untuk BE-003, image < 200 MB, non-root | L3 | Proyek berlanjut | v1 |
+| OPS-003 | Satu Perintah, Semua Jalan | Docker Compose: app + Postgres + Redis + healthcheck | L3 | Proyek berlanjut | v1 |
+| OPS-004 | Pipeline CI | GitHub Actions: lint, test, build, cache dependensi | L3 | Proyek berlanjut | v1 |
+| OPS-005 | Live dengan Domain | Deploy ke PaaS dengan free tier, sambungkan domain, aktifkan HTTPS | L3 | Proyek berlanjut | v1 |
+| OPS-006 | VPS dari Nol | Hardening dasar, Caddy sebagai reverse proxy, systemd/Compose | L4 | Proyek berlanjut | v1 |
+| OPS-007 | Secret yang Aman | Memindahkan secret dari kode ke env/secret manager, rotasi | L3 | Proyek berlanjut | v1 |
+| OPS-008 | Mata & Telinga | Log terstruktur, health endpoint, uptime monitor, alert | L4 | Proyek berlanjut | lanjut |
+| OPS-009 | Latihan Bencana | Backup terjadwal + restore ke database baru, waktu diukur | L4 | Proyek berlanjut | lanjut |
+| OPS-010 | Aset Secepat Kilat | Cache header, CDN, hashing nama file | L3 | Proyek berlanjut | lanjut |
+| OPS-011 | Infra sebagai Kode | OpenTofu untuk DNS + storage | L5 | Proyek berlanjut | lanjut |
+| OPS-012 | Deploy Tanpa Henti | Zero-downtime deploy + rollback otomatis saat health check gagal | L5 | Proyek berlanjut | lanjut |
 
 ### 3.8 Keamanan — `SEC` (Hack & Patch)
 
 Setiap challenge berisi aplikasi kecil yang **sengaja dibuat rentan** dan hanya dijalankan di lokal atau Codespaces. Pelajar menjalankan exploit yang sudah disediakan, menulis patch, lalu autograder memastikan exploit gagal dan fitur tetap berjalan.
 
-| ID | Judul | Kerentanan | Level | Status |
-|---|---|---|---|---|
-| SEC-001 | Komentar Berbahaya | Stored XSS | L3 | v1 |
-| SEC-002 | Pencarian Bocor | SQL Injection | L3 | v1 |
-| SEC-003 | Invoice Orang Lain | IDOR / broken access control | L3 | v1 |
-| SEC-004 | Ganti Email Diam-Diam | CSRF | L4 | v1 |
-| SEC-005 | Password di Brankas Kertas | Penyimpanan password lemah + brute force | L3 | v1 |
-| SEC-006 | Kunci di Bawah Keset | Secret bocor di riwayat Git | L3 | lanjut |
-| SEC-007 | Helm Pengaman | Header keamanan & CSP | L3 | lanjut |
-| SEC-008 | Paket Beracun | Dependensi rentan, audit, lockfile | L4 | lanjut |
-| SEC-009 | Pratinjau Tautan | SSRF | L4 | lanjut |
-| SEC-010 | Peta Ancaman | Threat modeling aplikasi booking (rubrik) | L4 | lanjut |
+| ID | Judul | Kerentanan | Level | Repo | Status |
+|---|---|---|---|---|---|
+| SEC-001 | Komentar Berbahaya | Stored XSS | L3 | Latihan | v1 |
+| SEC-002 | Pencarian Bocor | SQL Injection | L3 | Latihan | v1 |
+| SEC-003 | Invoice Orang Lain | IDOR / broken access control | L3 | Latihan | v1 |
+| SEC-004 | Ganti Email Diam-Diam | CSRF | L4 | Latihan | v1 |
+| SEC-005 | Password di Brankas Kertas | Penyimpanan password lemah + brute force | L3 | Latihan | v1 |
+| SEC-006 | Kunci di Bawah Keset | Secret bocor di riwayat Git | L3 | Proyek | lanjut |
+| SEC-007 | Helm Pengaman | Header keamanan & CSP | L3 | Latihan | lanjut |
+| SEC-008 | Paket Beracun | Dependensi rentan, audit, lockfile | L4 | Latihan | lanjut |
+| SEC-009 | Pratinjau Tautan | SSRF | L4 | Latihan | lanjut |
+| SEC-010 | Peta Ancaman | Threat modeling aplikasi booking (rubrik) | L4 | Latihan | lanjut |
 
 ### 3.9 Testing & Kualitas — `TST`
 
-| ID | Judul | Ringkasan | Level | Status |
-|---|---|---|---|---|
-| TST-001 | Tes Pertama | Unit test 10 fungsi utilitas dengan Vitest, lolos mutation score minimum | L2 | v1 |
-| TST-002 | API Teruji | Integration test BE-003 dengan database tes | L3 | lanjut |
-| TST-003 | Alur Checkout | E2E Playwright untuk FE-031, tanpa tes yang flaky | L3 | v1 |
-| TST-004 | Mata Piksel | Visual regression + axe untuk 5 halaman | L3 | v1 |
-| TST-005 | Uji Beban | Skenario k6, laporan p95/p99, satu bottleneck ditemukan | L4 | lanjut |
-| TST-006 | Reviewer Andal | Mereview PR yang disediakan (berisi 7 masalah), lalu menulis komentar yang membangun | L3 | v1 |
+| ID | Judul | Ringkasan | Level | Repo | Status |
+|---|---|---|---|---|---|
+| TST-001 | Tes Pertama | Unit test 10 fungsi utilitas dengan Vitest, lolos mutation score minimum | L2 | Latihan | v1 |
+| TST-002 | API Teruji | Integration test BE-003 dengan database tes | L3 | Latihan | lanjut |
+| TST-003 | Alur Checkout | E2E Playwright untuk FE-031, tanpa tes yang flaky | L3 | Latihan | v1 |
+| TST-004 | Mata Piksel | Visual regression + axe untuk 5 halaman | L3 | Latihan | v1 |
+| TST-005 | Uji Beban | Skenario k6, laporan p95/p99, satu bottleneck ditemukan | L4 | Latihan | lanjut |
+| TST-006 | Reviewer Andal | Mereview PR yang disediakan (berisi 7 masalah), lalu menulis komentar yang membangun | L3 | Proyek | v1 |
 
 ### 3.10 System Design — `SD`
 
