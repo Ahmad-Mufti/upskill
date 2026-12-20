@@ -14,7 +14,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 | F04 | Halaman detail challenge (hints bertahap, solusi terkunci) | 2 | Frontend Mentor, Exercism |
 | F05 | Playground frontend + Cek Jawaban | 3 | learnhypersheets, Scrimba, CS50 |
 | F06 | SQL Playground | 3 | SQLBolt, pgexercises |
-| F07 | Autograder GitHub Actions | 6 | CS50 `check50`, GitHub Classroom |
+| F07 | Autograder GitHub Actions | 2–6 | CS50 `check50`, GitHub Classroom |
 | F08 | Galeri Komponen 1:1 | 5 | m3.material.io, component.gallery |
 | F09 | Artikel + LiveDemo + Kuis | 1–5 | CSS-Tricks, Josh W. Comeau, javascript.info |
 | F10 | Mini-game konsep | 4–6 | Flexbox Froggy, CSS Diner, SQL Murder Mystery |
@@ -73,7 +73,8 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 - [ ] Halaman memuat:
   - brief, user story, spesifikasi desain (token + gambar desktop/mobile), dan kriteria penerimaan
   - tombol **Unduh starter** (.zip dibuat saat build)
-  - tombol **Buka di Playground** (FE/KMP/SQL), atau tombol **Pakai template** (domain yang memakai autograder)
+  - tombol **Pakai template** untuk mengerjakan challenge di laptop sendiri (semua domain)
+  - tombol **Coba di Playground** untuk mencoba cepat (FE/KMP/SQL)
 - [ ] **Hints bertahap**: hint dibuka satu per satu, dan jumlah hint yang dibuka tercatat di progress.
 - [ ] **Solusi terkunci**: solusi baru terbuka setelah pelajar menekan "Saya sudah mencoba" lalu mengonfirmasi. Solusi selalu disertai SOLUSI.md.
 - [ ] Ada **checklist code review** yang bisa dicentang.
@@ -81,7 +82,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 
 ### F05. Playground frontend + Cek Jawaban
 
-**User story:** Sebagai pemula, saya ingin menulis HTML/CSS/JS dan langsung melihat hasilnya tanpa instalasi, lalu mengetahui apakah jawaban saya sudah memenuhi kriteria.
+**User story:** Sebagai pemula, saya ingin mencoba HTML/CSS/JS dengan cepat sambil membaca materi, lalu mengetahui apakah arah jawaban saya sudah benar sebelum mengerjakannya di laptop.
 
 **Kriteria penerimaan:**
 - [ ] Editor tiga tab (HTML, CSS, JS) memakai CodeMirror 6, dengan syntax highlight, autocomplete dasar, dan Emmet.
@@ -89,7 +90,7 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 - [ ] Panel console menangkap `console.*` dan error dari iframe lewat `postMessage`.
 - [ ] Pekerjaan tersimpan otomatis per challenge di localStorage. Ada tombol **Reset ke starter**.
 - [ ] Hasil bisa **dibagikan lewat URL**: kode dikompresi ke hash URL, tanpa server.
-- [ ] Tombol **Cek Jawaban** menjalankan `tests.js` di dalam iframe, lalu menampilkan daftar kriteria ✅/❌ dengan pesan berbahasa Indonesia.
+- [ ] Tombol **Cek Jawaban** menjalankan `tests.js` di dalam iframe, lalu menampilkan daftar kriteria ✅/❌ dengan pesan berbahasa Indonesia. Ini umpan balik cepat. Hasil resmi challenge berasal dari autograder di repo pelajar (F07).
 - [ ] Ada mode **tampilan berdampingan**: penjelasan di kiri, editor di kanan (ala learnhypersheets/Scrimba).
 - [ ] Editor bisa dipakai sepenuhnya dengan keyboard. Tab tidak menjebak fokus: tekan Esc lalu Tab untuk keluar dari editor.
 
@@ -100,19 +101,20 @@ Setiap fitur ditulis dengan format **user story → kriteria penerimaan → fase
 **Kriteria penerimaan:**
 - [ ] PostgreSQL berjalan di browser (PGlite, WASM) dan dataset challenge dimuat otomatis.
 - [ ] Hasil query tampil sebagai tabel. Error ditampilkan dengan penjelasan singkat dalam Bahasa Indonesia untuk error yang umum.
-- [ ] Ada **Cek Jawaban** yang membandingkan hasil query pelajar dengan `expected.json`, termasuk opsi abaikan urutan.
+- [ ] Ada **Cek Jawaban** yang membandingkan hasil query pelajar dengan `expected.json`, termasuk opsi abaikan urutan. Ini umpan balik cepat. Hasil resmi challenge SQL berasal dari autograder di repo pelajar (F07).
 - [ ] Ada tombol **Reset database**. Untuk SQL-008 tersedia `EXPLAIN ANALYZE`.
 - [ ] Modul WASM baru diunduh saat halaman SQL dibuka (lazy), sehingga halaman lain tidak ikut berat.
 
 ### F07. Autograder GitHub Actions
 
-**User story:** Sebagai pelajar backend/DevOps, saya ingin mengerjakan challenge di lingkungan sungguhan (lokal atau Codespaces) dan tetap mendapat penilaian otomatis.
+**User story:** Sebagai pelajar, saya ingin mengerjakan challenge di laptop sendiri (atau Codespaces) dan tetap mendapat penilaian otomatis.
 
 **Kriteria penerimaan:**
-- [ ] Setiap challenge FW/BE/OPS/SEC/TST/BYO punya **template repository** dengan devcontainer.
+- [ ] Setiap challenge di semua domain punya **template repository**. Challenge FW/BE/OPS/SEC/TST/BYO juga dilengkapi devcontainer ([ADR 0006](adr/0006-autograder-github-actions.md)).
 - [ ] Workflow `upskill-grade.yml` menjalankan tes di repo pelajar setiap kali ada push, lalu menulis ringkasan hasil di *job summary* dan memasang badge.
 - [ ] Tes di template **tidak boleh diubah** pelajar: workflow memverifikasi checksum folder `tests/`.
 - [ ] Hasil bisa diklaim di Upskill dengan menempelkan URL repo. v1 memverifikasinya lewat GitHub API publik (status workflow terakhir). Penyimpanannya tetap lokal.
+- [ ] Pemeriksaan dilakukan sekali, hanya saat pelajar menekan "Klaim selesai". Bila batas API GitHub tercapai, situs menampilkan pesan yang ramah dan perkiraan waktu coba lagi.
 
 ### F08. Galeri Komponen 1:1
 

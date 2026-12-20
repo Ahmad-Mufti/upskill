@@ -30,7 +30,7 @@ docs/                 # blueprint (sumber kebenaran rencana)
   komponen/           # spesifikasi per komponen UI
   templates/          # template konten
   adr/                # keputusan teknis (ADR)
-challenges/           # (Fase 2+) satu folder per challenge: NNN-slug/
+challenges/           # (Fase 2+) satu folder per challenge: <id>-<slug>/, misalnya fe-001-kartu-profil/
 src/                  # (Fase 1+) situs Astro
 ```
 

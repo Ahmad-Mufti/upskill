@@ -145,7 +145,7 @@ Setiap perubahan skema **wajib** disertai fungsi migrasi `vN → vN+1`. Impor be
 
 ## 5. Autograder
 
-Challenge yang butuh lingkungan sungguhan (FW, BE, OPS, SEC, TST, BYO) memakai **template repository**:
+Semua challenge dinilai di repo pelajar ([ADR 0006](adr/0006-autograder-github-actions.md)). Template untuk FE, KMP, dan SQL dibangkitkan otomatis dari folder `challenges/<id>-<slug>/`. Challenge yang butuh lingkungan sungguhan (FW, BE, OPS, SEC, TST, BYO) memakai **template repository** di folder `templates/`:
 
 ```
 templates/be-002-rest-api-todo/

@@ -27,7 +27,7 @@ Upskill menjadi **jembatan** dari "bisa HTML" ke "siap membangun produk", dengan
 
 | Persona | Kondisi awal | Yang dibutuhkan dari Upskill |
 |---|---|---|
-| **Rina — pemula total** | Belum pernah ngoding, punya laptop dan semangat | Urutan belajar yang jelas, penjelasan yang ramah, latihan langsung di browser tanpa instalasi |
+| **Rina — pemula total** | Belum pernah ngoding, punya laptop dan semangat | Urutan belajar yang jelas, penjelasan yang ramah, panduan memasang alat di laptop langkah demi langkah, dan tempat mencoba cepat di browser |
 | **Bagus — mentok di tutorial** | Sudah menonton banyak video HTML/CSS/JS, tapi belum pernah menyelesaikan proyek sendiri | Challenge berlevel dengan brief dan desain, hints bertahap, solusi beserta alasannya |
 | **Sari — calon junior developer** | Bisa membuat website statis, mau melamar kerja | Framework, TypeScript, testing, Git workflow, portofolio, dan pemahaman system design |
 | **Dimas — solo builder / freelancer** | Bisa frontend, sering mendapat proyek klien, tapi takut di sisi backend dan deploy | Backend, database, keamanan, DevOps, checklist rilis, biaya, legal (UU PDP), dan payment gateway lokal |

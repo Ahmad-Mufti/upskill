@@ -165,7 +165,9 @@ Tujuan: pelajar siap bekerja seperti developer sungguhan sejak hari pertama.
 
 ## Jalur 7 — Backend & API
 
-Bahasa utama: **TypeScript di Node.js**, sesuai [ADR 0002](adr/0002-js-ts-end-to-end.md).
+Bahasa utama: **TypeScript di Node.js**, sesuai [ADR 0002](adr/0002-js-ts-end-to-end.md). Setiap alat diperkenalkan dengan urutan masalah → cara manual → alat, misalnya `node:http` sebelum Hono.
+
+Prasyarat J7.4: SQL dasar (J8.1–J8.3) sudah selesai, supaya pelajar memahami SQL sebelum memakai ORM.
 
 | ID | Modul | Capaian | Materi | Challenge | Status |
 |---|---|---|---|---|---|
@@ -189,6 +191,8 @@ Bahasa utama: **TypeScript di Node.js**, sesuai [ADR 0002](adr/0002-js-ts-end-to
 ---
 
 ## Jalur 8 — Database
+
+Konsep J8.1–J8.7 bisa dicoba cepat di browser (PGlite). Pelajar juga memasang PostgreSQL di laptop sendiri, lalu melihat isi tabel dengan DBeaver Community atau TablePlus ([ADR 0002](adr/0002-js-ts-end-to-end.md)). Setiap perbedaan dengan MySQL dicatat dalam kotak **"Di MySQL berbeda"**.
 
 | ID | Modul | Capaian | Materi | Challenge | Status |
 |---|---|---|---|---|---|
