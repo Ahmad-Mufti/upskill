@@ -20,3 +20,8 @@ Aturan:
 | [0010](0010-kebijakan-sumber.md) | Kebijakan sumber, kutipan & parafrase | Diusulkan |
 | [0011](0011-hosting-github-pages.md) | Host situs v1 di GitHub Pages lewat workflow GitHub Actions | Diusulkan |
 | [0012](0012-alat-mutu-dan-pencarian-situs.md) | Gunakan Pagefind, Playwright + axe, Lighthouse CI, dan lychee untuk pencarian dan mutu situs | Diusulkan |
+| [0013](0013-aplikasi-desktop-tauri.md) | Jalankan pelatihan lewat aplikasi desktop Tauri, tanpa playground | Diusulkan |
+| [0014](0014-pengujian-resmi-bertanda-tangan.md) | Uji resmi di repo pelajar dengan workflow Upskill dan bukti bertanda tangan | Diusulkan |
+| [0015](0015-kelulusan-oleh-mesin.md) | Putuskan kelulusan dengan mesin dan soal otomatis dari kode pelajar | Diusulkan |
+
+ADR 0013–0015 mengubah sebagian isi ADR 0003, 0004, 0005, dan 0006. Selama ketiganya masih *Diusulkan*, ADR lama tetap berlaku. Statusnya baru diubah setelah pemilik menerima ADR penggantinya.
