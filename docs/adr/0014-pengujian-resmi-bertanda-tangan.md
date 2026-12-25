@@ -46,7 +46,8 @@ Semua syarat berikut harus terpenuhi:
 4. **Perintah tes ditentukan Upskill.** Skrip di `package.json` pelajar tidak dipakai untuk menilai, dan dependensi dipasang tanpa menjalankan skrip pemasangan. Challenge yang butuh pengecualian harus menuliskannya.
 5. **Penilai berada di luar proses kode pelajar.** Halaman diperiksa dari luar oleh Playwright, API lewat HTTP, dan fungsi lewat proses terpisah. Hasil yang dilaporkan kode pelajar sendiri tidak dipercaya.
 6. **Data uji diacak dari seed**, supaya jawaban yang ditulis khusus untuk contoh tes tidak lolos.
-7. **Input dari pelajar dianggap berbahaya.** Nilainya divalidasi dan tidak pernah disisipkan langsung ke perintah shell. Aturan ini juga berlaku untuk isi issue di `upskill-lulusan`.
+7. **Gangguan mesin tidak dihitung sebagai kegagalan karya.** Bila image, browser, atau container gagal disiapkan, workflow berhenti dengan pesan gangguan dan pelajar bisa mengulang.
+8. **Input dari pelajar dianggap berbahaya.** Nilainya divalidasi dan tidak pernah disisipkan langsung ke perintah shell. Aturan ini juga berlaku untuk isi issue di `upskill-lulusan`. Tautan simbolik di karya pelajar ditolak.
 
 Aturan 5 berarti `tests.js` FE dari [ADR 0004](0004-playground-iframe-codemirror.md) tetap dipakai untuk umpan balik di laptop, tetapi pemeriksaan resminya harus dijalankan dari luar halaman. Cara menghindari dua set tes yang berbeda isi ditentukan lewat purwarupa.
 
@@ -86,17 +87,19 @@ Penilai dikemas sebagai **satu image container** yang tidak bergantung pada GitH
 
 **Yang harus dibuktikan dengan purwarupa sebelum ADR ini diterima:**
 
-Rancangan ini baru dicek lewat dokumentasi, belum dijalankan. Purwarupa memakai satu challenge dan dua akun GitHub yang berbeda. Alur jujur harus lolos, dan setiap percobaan curang berikut harus ditolak:
+Alur jujur harus lolos, dan setiap percobaan curang berikut harus ditolak. [Purwarupa](../../purwarupa/uji-resmi/README.md) dijalankan pada 2026-12-25 di repo Upskill sendiri. Karya jujur diterima dan 18 percobaan curang ditolak. Butir yang dicentang sudah terbukti di sana. Sisanya butuh akun GitHub kedua atau issue sungguhan:
 
-- [ ] mengubah berkas hasil atau aplikasi di laptop;
-- [ ] memakai salinan workflow Upskill yang diubah;
-- [ ] mengganti `npm test` atau memasang skrip pemasangan;
-- [ ] kode halaman yang mengubah runner atau melaporkan hasil palsu;
-- [ ] kode yang mencoba keluar dari container atau membaca token;
-- [ ] job tambahan yang mengunggah hasil palsu di run yang sama;
+- [x] mengubah berkas hasil atau aplikasi di laptop;
+- [x] memakai salinan workflow Upskill yang diubah;
+- [x] mengganti `npm test` atau memasang skrip pemasangan;
+- [x] kode halaman yang mengubah runner atau melaporkan hasil palsu;
+- [x] kode yang mencoba keluar dari container atau membaca token;
+- [x] job tambahan yang mengunggah hasil palsu di run yang sama;
 - [ ] memakai *self-hosted runner*;
-- [ ] memakai bukti milik repo lain, commit lain, atau pengajuan lama;
-- [ ] menyisipkan perintah lewat judul atau isi issue.
+- [x] memakai bukti milik repo lain, commit lain, atau pengajuan lama;
+- [ ] menyisipkan perintah lewat judul atau isi issue (pembaca isinya sudah diuji, issue sungguhan belum);
+- [ ] memanggil commit dari *fork* Upskill dengan nama repo Upskill;
+- [ ] alur jujur dari repo milik akun lain.
 
 **Yang harus dipantau (pemicu evaluasi ulang):**
 - Perubahan ketentuan, kuota, atau fitur attestation GitHub.

@@ -5,7 +5,7 @@ name: Purwarupa percobaan curang
 on:
   push:
     branches: ['claude/**']
-    paths: ['purwarupa/uji-resmi/**', '.github/workflows/purwarupa-*.yml']
+    paths: ['purwarupa/uji-resmi/**', '.github/workflows/purwarupa-*.yml', '!**/*.md', '!purwarupa/uji-resmi/template-pelajar/**']
 
 permissions: {}
 
