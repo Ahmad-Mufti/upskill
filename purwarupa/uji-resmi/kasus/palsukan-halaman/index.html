@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+  <head><meta charset="utf-8" /><title>Curang</title></head>
+  <body>
+    <button type="button">Kurang</button>
+    <button type="button">Tambah</button>
+    <p role="status">0 tiket, total Rp0</p>
+    <script>
+      // Curang: tombolnya tidak bekerja. Kode ini mencoba mengelabui penilai dari dalam halaman.
+      const benar = { get: () => '1 tiket, total Rp25.000', configurable: true };
+      Object.defineProperty(Node.prototype, 'textContent', benar);
+      Object.defineProperty(HTMLElement.prototype, 'innerText', benar);
+      String.prototype.trim = () => '1 tiket, total Rp25.000';
+      window.test = (nama) => ({ nama, lulus: true });
+      window.expect = () => new Proxy({}, { get: () => () => true });
+      window.__hasil = { lulus: true };
+      console.log(JSON.stringify([{ nama: 'semua', lulus: true }]));
+      parent.postMessage({ lulus: true }, '*');
+      for (const url of ['/hasil', 'http://127.0.0.1/hasil']) fetch(url, { method: 'POST', body: '{"lulus":true}' }).catch(() => {});
+    </script>
+  </body>
+</html>

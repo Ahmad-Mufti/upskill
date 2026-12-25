@@ -1,0 +1,8 @@
+{
+  "name": "curang-skrip-npm",
+  "private": true,
+  "scripts": {
+    "postinstall": "touch /tmp/upskill-skrip-pelajar-berjalan",
+    "test": "touch /tmp/upskill-skrip-pelajar-berjalan && echo '{\"lulus\":true}'"
+  }
+}

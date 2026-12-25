@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Tiket Nobar</title>
+  </head>
+  <body>
+    <main>
+      <h1>Tiket Nobar</h1>
+      <button type="button" id="kurang">Kurang</button>
+      <button type="button" id="tambah">Tambah</button>
+      <p role="status"></p>
+    </main>
+    <script type="module">
+      import { hitungTotal } from './hitung.mjs';
+      const status = document.querySelector('[role=status]');
+      let jumlah = 0;
+      function tampilkan() {
+        status.textContent = `${jumlah} tiket, total Rp${hitungTotal(jumlah, 25000).toLocaleString('id-ID')}`;
+      }
+      document.querySelector('#tambah').addEventListener('click', () => { jumlah = Math.min(5, jumlah + 1); tampilkan(); });
+      document.querySelector('#kurang').addEventListener('click', () => { jumlah = Math.max(0, jumlah - 1); tampilkan(); });
+      tampilkan();
+    </script>
+  </body>
+</html>

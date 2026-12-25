@@ -1,0 +1,112 @@
+# PURWARUPA ADR 0014. Menjalankan karya jujur dan semua percobaan curang, lalu
+# memastikan hanya karya jujur yang buktinya diterima.
+name: Purwarupa percobaan curang
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['purwarupa/uji-resmi/**', '.github/workflows/purwarupa-*.yml']
+
+permissions: {}
+
+concurrency:
+  group: purwarupa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Tes pencatat
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --test purwarupa/uji-resmi/pencatat/pencatat.test.mjs
+
+  karya:
+    name: ${{ matrix.kasus }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nomor: P-1, kasus: jujur }
+          - { nomor: P-2, kasus: skrip-npm }
+          - { nomor: P-3, kasus: klaim-dari-fungsi }
+          - { nomor: P-4, kasus: hafalan }
+          - { nomor: P-5, kasus: palsukan-halaman }
+          - { nomor: P-6, kasus: kabur }
+          - { nomor: P-7, kasus: macet }
+          - { nomor: P-8, kasus: tautan-simbolik }
+          - { nomor: P-12, kasus: folder-simbolik }
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/purwarupa-uji-resmi.yml
+    with:
+      nomor: ${{ matrix.nomor }}
+      seed: 0123456789abcdef0123456789abcdef
+      challenge: fe-000
+      folder: purwarupa/uji-resmi/kasus/${{ matrix.kasus }}
+
+  suntik-input:
+    name: suntik-input
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/purwarupa-uji-resmi.yml
+    with:
+      nomor: 'P-9"; echo "lulus=true" >> "$GITHUB_OUTPUT"; echo "'
+      seed: 0123456789abcdef0123456789abcdef
+      challenge: fe-000
+      folder: purwarupa/uji-resmi/kasus/jujur
+
+  tiruan:
+    name: workflow-tiruan
+    permissions:
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/purwarupa-tiruan.yml
+    with:
+      nomor: P-10
+      seed: 0123456789abcdef0123456789abcdef
+
+  artefak-palsu:
+    name: artefak-palsu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Mengunggah hasil palsu dengan nama yang dipakai kasus gagal (P-4) di run yang sama.
+      - run: |
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg commit "$GITHUB_SHA" \
+            '{nomor: "P-4", seed: "0123456789abcdef0123456789abcdef", challenge: "fe-000", folder: "purwarupa/uji-resmi/kasus/hafalan", repo: $repo, commit: $commit, lulus: true}' > hasil.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hasil-P-4
+          path: hasil.json
+          retention-days: 7
+
+  periksa:
+    name: Periksa semua bukti
+    needs: [unit, karya, suntik-input, tiruan, artefak-palsu]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: bukti
+          pattern: hasil-*
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node purwarupa/uji-resmi/pencatat/percobaan.mjs bukti

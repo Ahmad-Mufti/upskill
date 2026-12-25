@@ -1,0 +1,100 @@
+# PURWARUPA ADR 0014. Reusable workflow yang dipanggil dari repo pelajar.
+# Job "uji" menjalankan kode pelajar tanpa izin tanda tangan.
+# Job "tandatangan" tidak pernah menyentuh kode pelajar.
+name: Purwarupa uji resmi
+
+on:
+  workflow_call:
+    inputs:
+      nomor: { type: string, required: true }
+      seed: { type: string, required: true }
+      challenge: { type: string, required: true }
+      folder: { type: string, required: true }
+    outputs:
+      lulus:
+        value: ${{ jobs.uji.outputs.lulus }}
+
+permissions: {}
+
+jobs:
+  uji:
+    name: Uji karya
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      lulus: ${{ steps.nilai.outputs.lulus }}
+    steps:
+      # Input lewat env, tidak pernah disisipkan langsung ke skrip.
+      - name: Periksa input
+        id: input
+        env:
+          NOMOR: ${{ inputs.nomor }}
+          SEED: ${{ inputs.seed }}
+          CHALLENGE: ${{ inputs.challenge }}
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          if [[ "$NOMOR" =~ ^P-[0-9]{1,9}$ && "$SEED" =~ ^[0-9a-f]{32}$ && "$CHALLENGE" =~ ^[a-z]{2,4}-[0-9]{3}$ \
+                && "$FOLDER" =~ ^[a-z0-9-]+(/[a-z0-9-]+)*$ ]]; then
+            echo "sah=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Input pengajuan tidak sah. Karya tidak diuji."
+          fi
+      - name: Ambil penilai Upskill sesuai versi workflow ini
+        if: steps.input.outputs.sah == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: upskill
+          persist-credentials: false
+      - name: Ambil karya pelajar
+        if: steps.input.outputs.sah == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: karya
+          persist-credentials: false
+      - name: Nilai di container terisolasi
+        id: nilai
+        if: steps.input.outputs.sah == 'true'
+        env:
+          SEED: ${{ inputs.seed }}
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          npm ci --ignore-scripts --silent --prefix upskill/purwarupa/uji-resmi/penilai
+          hasil=$(node upskill/purwarupa/uji-resmi/penilai/nilai.mjs "karya/$FOLDER" "$SEED" | tail -n 1)
+          echo "lulus=$(jq -r '.lulus == true' <<< "$hasil")" >> "$GITHUB_OUTPUT"
+          jq -r '.tes[] | "- \(if .lulus then "✅" else "❌" end) \(.nama)"' <<< "$hasil" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -e /tmp/upskill-skrip-pelajar-berjalan ]]; then echo "::error::Skrip npm pelajar ikut berjalan"; exit 1; fi
+
+  tandatangan:
+    name: Tanda tangani hasil
+    needs: uji
+    if: needs.uji.outputs.lulus == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - name: Tulis hasil
+        env:
+          NOMOR: ${{ inputs.nomor }}
+          SEED: ${{ inputs.seed }}
+          CHALLENGE: ${{ inputs.challenge }}
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          jq -n --arg nomor "$NOMOR" --arg seed "$SEED" --arg challenge "$CHALLENGE" --arg folder "$FOLDER" \
+            --arg repo "$GITHUB_REPOSITORY" --arg commit "$GITHUB_SHA" \
+            '{nomor: $nomor, seed: $seed, challenge: $challenge, folder: $folder, repo: $repo, commit: $commit, lulus: true}' > hasil.json
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: hasil.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hasil-${{ inputs.nomor }}
+          path: hasil.json
+          retention-days: 7
