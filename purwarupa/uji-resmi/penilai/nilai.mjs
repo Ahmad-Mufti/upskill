@@ -2,7 +2,7 @@
 // Pemakaian: node nilai.mjs <folder-karya> <seed>
 // Hanya baris JSON terakhir di stdout yang dipakai workflow. Isinya tidak pernah
 // memuat teks dari kode pelajar, supaya pelajar tidak bisa menyisipkan hasil sendiri.
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { cpSync, lstatSync, mkdtempSync, readdirSync, realpathSync, rmSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -46,7 +46,7 @@ function jalankan({ mounts, perintah, masukan = '', detik, memori, tambahan = []
     proses.stderr.on('data', (d) => { if (galat.length < 1e4) galat += d; });
     proses.stdin.on('error', () => {});
     proses.stdin.end(masukan);
-    proses.on('close', (kode) => { clearTimeout(jam); selesai({ kode, keluar, galat, sebab }); });
+    proses.on('close', (kode) => { clearTimeout(jam); if (kode === 125) gangguan(`container tidak bisa dibuat. ${galat}`); selesai({ kode, keluar, galat, sebab }); });
   });
 }
 
@@ -86,7 +86,7 @@ async function ujiFungsi(karya) {
 }
 
 async function ujiHalaman(karya) {
-  const { keluar, galat, sebab } = await jalankan({
+  const { kode, keluar, galat, sebab } = await jalankan({
     mounts: [[karya, '/karya'], [SINI, '/penilai']],
     perintah: ['node', '/penilai/uji-halaman.mjs', seed],
     detik: 90, memori: '1536m',
@@ -96,14 +96,23 @@ async function ujiHalaman(karya) {
   });
   // uji-halaman.mjs milik Upskill. Kode pelajar berjalan di proses renderer Chromium
   // dan tidak bisa menulis ke stdout ini.
+  if (kode === 70) gangguan(`browser tidak bisa dibuka. ${galat}`);
   let hasil;
   try { hasil = JSON.parse(keluar); } catch { hasil = null; }
   if (!Array.isArray(hasil)) {
-    if (process.env.UPSKILL_DEBUG) console.error(galat);
     return [{ nama: 'Halaman bisa diperiksa', lulus: false, catatan: sebab ?? 'penilai halaman berhenti' }];
   }
   return hasil;
 }
+
+// Gangguan mesin bukan kesalahan pelajar, jadi workflow dibuat gagal, bukan "belum lolos".
+function gangguan(pesan) {
+  console.error(`GANGGUAN MESIN PENILAI: ${pesan}`);
+  process.exit(3);
+}
+// Image diunduh lebih dulu supaya tidak memakan batas waktu karya.
+try { execFileSync('docker', ['image', 'inspect', IMAGE], { stdio: 'ignore' }); }
+catch { try { execFileSync('docker', ['pull', '--quiet', IMAGE], { stdio: 'ignore' }); } catch { gangguan('image tidak bisa diunduh'); } }
 
 const { tujuan, masalah } = salinKarya(resolve(folderKarya));
 let tes;

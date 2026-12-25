@@ -10,7 +10,8 @@ const acak = pengacak(`${process.argv[2]}:halaman`);
 const ALAMAT = 'http://karya.test';
 const BERKAS = { '/': ['index.html', 'text/html; charset=utf-8'], '/hitung.mjs': ['hitung.mjs', 'text/javascript; charset=utf-8'] };
 
-const browser = await chromium.launch({ chromiumSandbox: true });
+// Kode 70 berarti gangguan mesin. Halaman pelajar belum dimuat di titik ini.
+const browser = await chromium.launch({ chromiumSandbox: true }).catch((e) => { console.error(e.message.slice(0, 3000)); process.exit(70); });
 const konteks = await browser.newContext({ serviceWorkers: 'block', locale: 'id-ID' });
 konteks.setDefaultTimeout(3000);
 await konteks.route('**/*', (rute) => {

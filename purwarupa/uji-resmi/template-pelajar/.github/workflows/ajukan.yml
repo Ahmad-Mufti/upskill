@@ -1,0 +1,23 @@
+name: Ajukan ke Upskill
+
+on:
+  workflow_dispatch:
+    inputs:
+      nomor: { description: 'Nomor pengajuan, misalnya P-101', required: true }
+      seed: { description: 'Seed dari Upskill (32 digit heksadesimal)', required: true }
+
+permissions: {}
+
+jobs:
+  uji:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    # Ganti VERSI dengan SHA commit Upskill yang diumumkan untuk percobaan ini.
+    uses: Ahmad-Mufti/upskill/.github/workflows/purwarupa-uji-resmi.yml@VERSI
+    with:
+      nomor: ${{ inputs.nomor }}
+      seed: ${{ inputs.seed }}
+      challenge: fe-000
+      folder: tiket

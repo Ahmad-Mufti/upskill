@@ -64,6 +64,10 @@ jobs:
           SEED: ${{ inputs.seed }}
           FOLDER: ${{ inputs.folder }}
         run: |
+          set -o pipefail
+          # Ubuntu 24.04 membatasi user namespace, padahal sandbox Chromium membutuhkannya.
+          # Mesin ini sekali pakai, jadi pembatasannya aman dimatikan di sini.
+          sudo sysctl -q kernel.apparmor_restrict_unprivileged_userns=0
           npm ci --ignore-scripts --silent --prefix upskill/purwarupa/uji-resmi/penilai
           hasil=$(node upskill/purwarupa/uji-resmi/penilai/nilai.mjs "karya/$FOLDER" "$SEED" | tail -n 1)
           echo "lulus=$(jq -r '.lulus == true' <<< "$hasil")" >> "$GITHUB_OUTPUT"
