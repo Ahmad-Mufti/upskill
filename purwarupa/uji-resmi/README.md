@@ -65,52 +65,23 @@ node purwarupa/uji-resmi/penilai/nilai.mjs purwarupa/uji-resmi/kasus/jujur 01234
 
 ## Uji dengan akun kedua
 
-Jalankan dengan akun GitHub "pelajar", bukan akun pemilik Upskill. Repo contoh dan bukti yang ditandatangani bersifat publik, dan username-nya tercatat permanen di log transparansi.
-
-Masuk dengan akun kedua. `-s workflow` memberi izin mengirim berkas workflow:
+Butuh `gh`, `git`, dan Node.js 22. Jalankan dengan akun GitHub "pelajar", bukan akun pemilik Upskill. Skrip membuat dua repo **publik** di akun itu, yaitu `upskill-coba` dan fork `upskill`. Username-nya tercatat permanen di log transparansi. Commit memakai alamat *noreply*, sehingga email pribadi tidak ikut terbit.
 
 ```bash
-gh auth login -h github.com -s workflow
+gh auth login --hostname github.com --git-protocol https --web --scopes workflow
 ```
 
 ```bash
-gh auth setup-git
-```
-
-Unduh purwarupa pada versi yang sudah diuji:
-
-```bash
-git clone https://github.com/Ahmad-Mufti/upskill.git upskill-purwarupa && git -C upskill-purwarupa checkout ee2d11649c1d8a630af0f15838974e80ee1450f1
-```
-
-Salin template menjadi repo baru dan kunci versi workflow-nya:
-
-```bash
-cp -R upskill-purwarupa/purwarupa/uji-resmi/template-pelajar upskill-coba && cd upskill-coba && perl -pi -e 's/\@VERSI/\@ee2d11649c1d8a630af0f15838974e80ee1450f1/' .github/workflows/ajukan.yml
+git clone --branch claude/modest-knuth-328yzg https://github.com/Ahmad-Mufti/upskill.git ~/upskill-uji
 ```
 
 ```bash
-git init -b main && git add . && git commit -m "Tambah tiket nobar" && gh repo create upskill-coba --public --source . --push
+bash ~/upskill-uji/purwarupa/uji-resmi/uji-akun-kedua.sh
 ```
 
-Ajukan, lalu tunggu sampai selesai:
-
-```bash
-gh workflow run ajukan.yml -f nomor=P-101 -f seed=0123456789abcdef0123456789abcdef
-```
-
-```bash
-sleep 5; gh run watch "$(gh run list --workflow ajukan.yml --limit 1 --json databaseId --jq '.[0].databaseId')"
-```
-
-Unduh bukti dan periksa:
-
-```bash
-gh run download --name hasil-P-101 --dir bukti
-```
-
-```bash
-node ../upskill-purwarupa/purwarupa/uji-resmi/pencatat/periksa.mjs bukti/hasil.json "$(gh repo view --json nameWithOwner --jq .nameWithOwner)" "$(git rev-parse HEAD)" P-101 0123456789abcdef0123456789abcdef ee2d11649c1d8a630af0f15838974e80ee1450f1
-```
-
-Hasil yang diharapkan: `✅ Diterima`. Setelah itu, ubah `bukti/hasil.json` lalu periksa lagi. Hasilnya harus `❌ Ditolak`.
+| Kasus | Hasil yang diharapkan |
+|---|---|
+| A. Karya jujur | Diterima |
+| B. Berkas hasil diubah | Ditolak |
+| C. Karya hafalan | Tidak ada bukti |
+| D. Workflow diubah di fork, lalu dipanggil dengan nama repo Upskill | Ditolak, atau tidak menghasilkan bukti |
